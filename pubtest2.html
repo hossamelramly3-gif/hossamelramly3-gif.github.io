@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تحديث النشر</title></head>
+<body style="font-family:sans-serif;padding:20px">
+<h3>اختبار: تحديث صفحة منشورة على نفس الرابط</h3>
+<button id="b" style="font-size:18px;padding:14px 22px">حدّث صفحة حسام الرملي على نفس الرابط</button>
+<pre id="out" style="white-space:pre-wrap;margin-top:16px"></pre>
+<script>
+document.getElementById('b').onclick = async () => {
+  const out = document.getElementById('out');
+  out.textContent = 'جارٍ النشر...';
+  try {
+    const p = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    const r = await fetch('https://yaqeen-publisher.hossam-elramly2.workers.dev/publish', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({key: p.k, slug: p.slug, name: 'حسام الرملي', male: true, forSelf: true, relation: '', message: p.msg || '', photo: null})
+    });
+    const t = await r.text();
+    out.textContent = 'HTTP ' + r.status + '\n' + t;
+  } catch (e) {
+    out.textContent = 'ERROR: ' + e;
+  }
+};
+</script>
+</body>
+</html>
