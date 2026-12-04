@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار النشر — يقين</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:40px 16px;background:#F7F3FC">
+<h2>اختبار نشر صفحة صدقة جارية</h2>
+<button id="b" style="font-size:20px;padding:14px 34px;border-radius:12px;background:#281B39;color:#D7AD57;border:0">انشر صفحة حسام الرملي</button>
+<pre id="out" style="text-align:left;direction:ltr;white-space:pre-wrap;word-break:break-all;background:#fff;padding:14px;border-radius:10px;margin-top:20px"></pre>
+<p id="link"></p>
+<script>
+document.getElementById('b').onclick = async () => {
+  const out = document.getElementById('out');
+  out.textContent = 'جارٍ النشر...';
+  try {
+    const key = location.hash.slice(1);
+    const r = await fetch('https://yaqeen-publisher.hossam-elramly2.workers.dev/publish', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({key: key, name: 'حسام الرملي', male: true, forSelf: true, relation: '', message: '', photo: null})
+    });
+    const t = await r.text();
+    out.textContent = 'HTTP ' + r.status + '\n' + t;
+    try { const j = JSON.parse(t); if (j.url) document.getElementById('link').innerHTML = '<a href="' + j.url + '" style="font-size:20px">افتح الصفحة المنشورة</a>'; } catch(e) {}
+  } catch(e) { out.textContent = 'خطأ: ' + e; }
+};
+</script></body></html>
