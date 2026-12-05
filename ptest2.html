@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8"><title>اختبار نشر المشغل</title></head>
+<body style="font-family:sans-serif;padding:20px">
+<h3>جارٍ اختبار نشر صفحة المشغّل…</h3>
+<pre id="out">...</pre>
+<script>
+var payload = {
+  key: "yq_ENtH0QWgbH8aerQN8YTUKbIP1cD7i_Kp",
+  section: "القراءات العشر",
+  tracks: [
+    {t: "سورة الكهف", s: "مشاري راشد العفاسي — حفص عن عاصم • مرتل", a: "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/018.mp3"},
+    {t: "سورة القيامة", s: "مشاري راشد العفاسي — حفص عن عاصم • مرتل", a: "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/075.mp3"}
+  ],
+  start: 0
+};
+fetch("https://yaqeen-publisher.hossam-elramly2.workers.dev/publish-player", {
+  method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)
+}).then(function(r){ return r.text(); }).then(function(t){
+  document.getElementById('out').textContent = t;
+  try {
+    var j = JSON.parse(t);
+    if (j.ok) document.body.innerHTML += '<p><a id="playerLink" href="' + j.url + '">' + j.url + '</a></p>';
+  } catch(e){}
+}).catch(function(e){ document.getElementById('out').textContent = 'ERR ' + e; });
+</script>
+</body></html>
