@@ -11,7 +11,8 @@ var payload = {
     {t: "سورة الكهف", s: "مشاري راشد العفاسي — حفص عن عاصم • مرتل", a: "https://server8.mp3quran.net/afs/018.mp3"},
     {t: "سورة القيامة", s: "مشاري راشد العفاسي — حفص عن عاصم • مرتل", a: "https://server8.mp3quran.net/afs/075.mp3"}
   ],
-  start: 0
+  start: 0,
+  slug: 'bqnw9bu4v9'
 };
 fetch("https://yaqeen-publisher.hossam-elramly2.workers.dev/publish-player", {
   method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)
