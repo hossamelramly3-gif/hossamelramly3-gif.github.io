@@ -103,12 +103,41 @@ footer img{width:44px;opacity:.95}
 </div>
 <audio id="au" preload="metadata"></audio>
 <script>
-var TRACKS = [{"t":"إذاعة القرآن الكريم من القاهرة","s":"","a":"https://stream.radiojar.com/8s5u5tpdtwzuv"}];
+var TRACKS = [{"t":"إذاعة القرآن الكريم من القاهرة","s":"","a":"https://yaqeen-publisher.hossam-elramly2.workers.dev/stream?u=https%3A%2F%2Fstream.radiojar.com%2F8s5u5tpdtwzuv&s=f6535d2797041448871e"}];
 var idx = 0;
 var au = document.getElementById('au');
 var seek = document.getElementById('seek');
 var dragging = false;
 var sleepEnd = 0, sleepTimer = null;
+var hls = null, wantPlay = false;
+function setSource(url, autoplay){
+  wantPlay = !!autoplay;
+  if(hls){ try { hls.destroy(); } catch(e){} hls = null; }
+  if(/\.m3u8($|\?)/i.test(url)){
+    if(au.canPlayType('application/vnd.apple.mpegurl')){
+      au.src = url;
+      if(wantPlay) au.play().catch(function(){});
+    } else if(window.Hls && Hls.isSupported()){
+      hls = new Hls();
+      hls.loadSource(url);
+      hls.attachMedia(au);
+      hls.on(Hls.Events.MANIFEST_PARSED, function(){ if(wantPlay) au.play().catch(function(){}); });
+      hls.on(Hls.Events.ERROR, function(ev, data){ if(data && data.fatal) document.getElementById('errBox').style.display = 'block'; });
+    } else if(!document.getElementById('hlsjs')){
+      var s = document.createElement('script');
+      s.id = 'hlsjs';
+      s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js';
+      s.onload = function(){ setSource(url, wantPlay); };
+      s.onerror = function(){ document.getElementById('errBox').style.display = 'block'; };
+      document.head.appendChild(s);
+    } else {
+      document.getElementById('errBox').style.display = 'block';
+    }
+  } else {
+    au.src = url;
+    if(wantPlay) au.play().catch(function(){});
+  }
+}
 function ind(s){ return String(s).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function fmt(sec){ if(!isFinite(sec) || sec < 0) sec = 0; sec = Math.floor(sec); var m = Math.floor(sec/60), s = sec % 60; return ind(m) + ':' + ind(s < 10 ? '0' + s : s); }
 function paintSeek(){
@@ -124,7 +153,6 @@ function load(i, autoplay){
   document.getElementById('ttl').textContent = t.t || 'يقين';
   document.getElementById('sub').textContent = t.s || '';
   document.title = (t.t || 'يقين') + ' | مشغّل يقين';
-  au.src = t.a;
   document.getElementById('errBox').style.display = 'none';
   seek.value = 0;
   seek.style.background = '#232327';
@@ -136,7 +164,7 @@ function load(i, autoplay){
       navigator.mediaSession.metadata = new MediaMetadata({ title: t.t || 'يقين', artist: t.s || 'تطبيق يقين', album: 'يقين — رفيق المسلم في يومه' });
     } catch(e){}
   }
-  if(autoplay){ au.play().catch(function(){}); }
+  setSource(t.a, autoplay);
 }
 function updNav(){
   document.getElementById('btnPrev').disabled = idx <= 0;
