@@ -46,6 +46,7 @@ input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;bac
 .sleep .hd .ttl{color:#F2F0F7}
 .sleep .hd .st{margin-inline-start:auto;font-size:13px;color:#ABA69C;font-weight:400}
 .sleep .hd .st button{background:none;border:none;color:#D7AD57;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;padding:0}
+.offbtn{background:#3A1420;border:1px solid #C62F3B;color:#FF9AA5;border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .schip{border:none;background:#232327;color:#F2F0F7;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .schip.on{background:#D7AD57;color:#0A1F44}
@@ -84,7 +85,7 @@ footer img{width:44px;opacity:.95}
   <div class="nextline" id="nextLine"></div>
   <div class="err" id="errBox">تعذّر تشغيل هذا الصوت من مصدره الآن — جرّب مرة تانية بعد شوية.</div>
   <div class="sleep">
-    <div class="hd"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ABA69C"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4-2.26A5.4 5.4 0 0 1 15.1 3.1 8.96 8.96 0 0 0 12 3z"/></svg><span class="ttl">مؤقّت الإطفاء</span><span class="st" id="sleepState"></span></div>
+    <div class="hd"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ABA69C"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4-2.26A5.4 5.4 0 0 1 15.1 3.1 8.96 8.96 0 0 0 12 3z"/></svg><span class="ttl">مؤقّت الإطفاء</span><span class="st" id="sleepState"></span><button class="offbtn" id="sleepOffTop" style="display:none">✕ إلغاء</button></div>
     <div class="chips" id="sleepChips">
       <button class="schip" data-min="15">١٥ دقيقة</button>
       <button class="schip" data-min="30">٣٠ دقيقة</button>
@@ -216,11 +217,13 @@ au.addEventListener('error', function(){ document.getElementById('errBox').style
 function setSleep(min){
   clearInterval(sleepTimer); sleepTimer = null; sleepEnd = 0;
   var off = document.getElementById('sleepOff');
+  var offTop = document.getElementById('sleepOffTop');
   var chips = document.querySelectorAll('#sleepChips .schip[data-min]');
   for(var i = 0; i < chips.length; i++) chips[i].className = 'schip';
-  if(!min){ document.getElementById('sleepState').textContent = ''; off.style.display = 'none'; return; }
+  if(!min){ document.getElementById('sleepState').textContent = ''; off.style.display = 'none'; offTop.style.display = 'none'; return; }
   sleepEnd = Date.now() + min * 60000;
   off.style.display = 'inline-block';
+  offTop.style.display = 'inline-block';
   for(var j = 0; j < chips.length; j++) if(+chips[j].getAttribute('data-min') === min) chips[j].className = 'schip on';
   sleepTimer = setInterval(function(){
     var left = sleepEnd - Date.now();
@@ -232,6 +235,7 @@ function setSleep(min){
 var schips = document.querySelectorAll('#sleepChips .schip[data-min]');
 for(var k = 0; k < schips.length; k++){ (function(b){ b.onclick = function(){ setSleep(+b.getAttribute('data-min')); }; })(schips[k]); }
 document.getElementById('sleepOff').onclick = function(){ setSleep(0); };
+document.getElementById('sleepOffTop').onclick = function(){ setSleep(0); };
 document.getElementById('sleepCustom').onclick = function(){
   var v = prompt('المؤقّت هيطفئ الصوت بعد كام دقيقة؟ (١ – ٦٠٠)');
   if(v === null) return;
