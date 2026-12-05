@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يقين — الصفحة بتتجهّز</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A0A0B; color: #F2F0F7; font-family: system-ui, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { text-align: center; max-width: 420px; width: 100%; }
+  .logo { width: 92px; height: 92px; margin: 0 auto 14px; display: none; }
+  .appname { font-size: 30px; font-weight: 900; color: #D7AD57; margin-bottom: 4px; }
+  .tag { font-size: 14px; color: #ABA69C; margin-bottom: 30px; }
+  .ring { width: 64px; height: 64px; margin: 0 auto 22px; border-radius: 50%; border: 5px solid #232327; border-top-color: #D7AD57; animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+  p { font-size: 15.5px; line-height: 1.9; color: #D8D2EA; }
+  .dots::after { content: ''; animation: dots 1.5s steps(4) infinite; }
+  @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+  #slow { display: none; margin-top: 18px; }
+  button { margin-top: 14px; background: #9A854F; color: #fff; border: none; font-family: inherit; font-size: 15.5px; font-weight: 800; padding: 11px 28px; border-radius: 999px; cursor: pointer; }
+  .foot { margin-top: 34px; font-size: 12.5px; color: #8a8578; line-height: 1.9; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="logo" id="logo" alt="يقين">
+  <div class="appname">يقين</div>
+  <div class="tag">رفيق المسلم في يومه</div>
+  <div class="ring" id="ring"></div>
+  <h1>الصّفحة بتتجهّز</h1>
+  <p id="msg">الصفحة دي لسه منشورة حالًا وبتتفعّل دلوقتي.<br>هتتفتح لوحدها خلال لحظات<span class="dots"></span><br>ما تقفلش الصفحة.</p>
+  <div id="slow">
+    <p>طال التفعيل عن المعتاد — ممكن الرابط محتاج دقيقة كمان، أو مكتوب ناقص.</p>
+    <button onclick="location.reload()">حدّث الصفحة</button>
+  </div>
+  <div class="foot">تطبيق يقين — برمجة وتطوير: حسام الرملي<br>صدقة جارية عن والدي رحمه الله وعن جميع أموات المسلمين</div>
+</div>
+<script>
+  // Load the app's own Cairo font + logo from the site assets when available.
+  fetch('/assets/font400.b64.txt').then(function(r){ return r.text(); }).then(function(t){
+    var st = document.createElement('style');
+    st.textContent = "@font-face{font-family:Cairo;src:url(data:font/woff2;base64," + t.trim() + ") format('woff2');font-weight:400 900}";
+    document.head.appendChild(st);
+    document.body.style.fontFamily = 'Cairo, system-ui, sans-serif';
+  }).catch(function(){});
+  fetch('/assets/logo.b64.txt').then(function(r){ return r.text(); }).then(function(t){
+    var img = document.getElementById('logo');
+    img.src = 'data:image/png;base64,' + t.trim();
+    img.style.display = 'block';
+  }).catch(function(){});
+
+  // Poll the requested URL until GitHub Pages finishes deploying it, then open it.
+  var target = location.href;
+  var tries = 0, maxTries = 45; // ~3 minutes at 4s intervals
+  function showSlow(){
+    document.getElementById('ring').style.display = 'none';
+    document.getElementById('msg').style.display = 'none';
+    document.getElementById('slow').style.display = 'block';
+  }
+  function check(){
+    tries++;
+    fetch(target, { cache: 'no-store' }).then(function(r){
+      if (r.ok) {
+        var sep = target.indexOf('?') >= 0 ? '&' : '?';
+        location.replace(target + sep + 'ready=1');
+      } else if (tries < maxTries) { setTimeout(check, 4000); }
+      else { showSlow(); }
+    }).catch(function(){
+      if (tries < maxTries) { setTimeout(check, 4000); } else { showSlow(); }
+    });
+  }
+  setTimeout(check, 2500);
+</script>
+</body>
+</html>
