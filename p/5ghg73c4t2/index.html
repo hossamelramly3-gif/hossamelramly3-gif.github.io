@@ -150,6 +150,7 @@ function paintSeek(){
 }
 function load(i, autoplay){
   idx = i;
+  if(typeof errRetries !== 'undefined') errRetries = 0;
   var t = TRACKS[i];
   document.getElementById('ttl').textContent = t.t || 'يقين';
   document.getElementById('sub').textContent = t.s || '';
@@ -192,7 +193,12 @@ function setPlayIcon(){
   document.getElementById('icoPause').style.display = p ? 'block' : 'none';
   document.getElementById('eq').className = p ? 'eq on' : 'eq';
 }
-document.getElementById('btnPlay').onclick = function(){ if(au.paused){ au.play().catch(function(){}); } else { au.pause(); } };
+document.getElementById('btnPlay').onclick = function(){
+  if(au.paused){
+    if(au.error || au.readyState === 0){ errRetries = 0; setSource(TRACKS[idx].a, true); }
+    else au.play().catch(function(){ errRetries = 0; setSource(TRACKS[idx].a, true); });
+  } else { au.pause(); }
+};
 document.getElementById('btnStop').onclick = function(){ au.pause(); try { au.currentTime = 0; } catch(e){} };
 document.getElementById('btnBack').onclick = function(){ if(isFinite(au.duration)) au.currentTime = Math.max(0, au.currentTime - 10); };
 document.getElementById('btnFwd').onclick = function(){ if(isFinite(au.duration)) au.currentTime = Math.min(au.duration, au.currentTime + 10); };
@@ -213,7 +219,23 @@ au.addEventListener('loadedmetadata', function(){ document.getElementById('tRem'
 au.addEventListener('play', setPlayIcon);
 au.addEventListener('pause', setPlayIcon);
 au.addEventListener('ended', function(){ setPlayIcon(); if(idx < TRACKS.length - 1) load(idx + 1, true); });
-au.addEventListener('error', function(){ document.getElementById('errBox').style.display = 'block'; setPlayIcon(); }, true);
+var errRetries = 0, errTimer = null;
+au.addEventListener('playing', function(){ errRetries = 0; document.getElementById('errBox').style.display = 'none'; });
+au.addEventListener('error', function(){
+  setPlayIcon();
+  // Live mounts hiccup (upstream 500s): silently reload the source a few
+  // times before showing the error — most recover within seconds.
+  if(errRetries < 6){
+    errRetries++;
+    clearTimeout(errTimer);
+    errTimer = setTimeout(function(){
+      var wasPlaying = wantPlay || !au.paused;
+      setSource(TRACKS[idx].a, wasPlaying);
+    }, 1200 * errRetries);
+  } else {
+    document.getElementById('errBox').style.display = 'block';
+  }
+}, true);
 function setSleep(min){
   clearInterval(sleepTimer); sleepTimer = null; sleepEnd = 0;
   var off = document.getElementById('sleepOff');
