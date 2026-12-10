@@ -51,23 +51,29 @@
   }).catch(function(){});
 
   // Poll the requested URL until GitHub Pages finishes deploying it, then open it.
-  var target = location.href;
-  var tries = 0, maxTries = 45; // ~3 minutes at 4s intervals
+  // Measured 2026-12-11: a fresh page took ~4 minutes to serve (commit 22:20:48Z,
+  // first 200 at ~22:24:51Z) — the old ~3-minute budget gave up before the page
+  // existed and the waiting screen stuck forever. Poll for ~12 minutes, keep
+  // polling even after showing the "slow" hint, and cache-bust every probe so a
+  // CDN-cached 404 cannot mask the deployed page.
+  var target = location.href.split('#')[0];
+  var tries = 0, maxTries = 180; // ~12 minutes at 4s intervals
   function showSlow(){
-    document.getElementById('ring').style.display = 'none';
-    document.getElementById('msg').style.display = 'none';
     document.getElementById('slow').style.display = 'block';
   }
   function check(){
     tries++;
-    fetch(target, { cache: 'no-store' }).then(function(r){
+    var sep = target.indexOf('?') >= 0 ? '&' : '?';
+    fetch(target + sep + 'cb=' + Date.now(), { cache: 'no-store' }).then(function(r){
       if (r.ok) {
-        var sep = target.indexOf('?') >= 0 ? '&' : '?';
         location.replace(target + sep + 'ready=1');
-      } else if (tries < maxTries) { setTimeout(check, 4000); }
-      else { showSlow(); }
+      } else {
+        if (tries === 45) showSlow(); // hint after ~3 min, but keep polling
+        if (tries < maxTries) { setTimeout(check, 4000); }
+      }
     }).catch(function(){
-      if (tries < maxTries) { setTimeout(check, 4000); } else { showSlow(); }
+      if (tries === 45) showSlow();
+      if (tries < maxTries) { setTimeout(check, 4000); }
     });
   }
   setTimeout(check, 2500);
