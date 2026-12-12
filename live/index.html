@@ -54,10 +54,12 @@
     border: 1.4px solid var(--gold); border-radius: 12px; padding: 6px;
   }
   .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .channel-title { text-align: center; font-size: 22px; font-weight: 900; margin-top: 8px; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  .channel-title { text-align: right; line-height: 1.2; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  .channel-title .t1 { display: block; font-size: 20px; font-weight: 900; color: #fff; }
+  .channel-title .t2 { display: block; font-size: 17px; font-weight: 900; color: var(--gold); }
   .live-badge {
     background: #C62828; color: #fff; border-radius: 999px; padding: 2px 7px;
-    font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; gap: 4px; flex: none;
+    font-size: 9.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 4px; flex: none;
   }
   .live-badge .dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: pulse 1.6s infinite; }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
@@ -208,6 +210,7 @@
 
   <div id="app" class="hidden">
     <header>
+      <h1 class="channel-title"><span class="t1">قناة يقين</span><span class="t2">للقرآن الكريم</span></h1>
       <button class="icon-btn" id="shareBtn" title="مشاركة القناة" aria-label="مشاركة القناة">⤴</button>
       <span style="flex:1"></span>
       <div class="logo-col">
@@ -215,7 +218,6 @@
         <span class="live-badge"><span class="dot"></span>مباشر</span>
       </div>
     </header>
-    <h1 class="channel-title">قناة يقين للقرآن الكريم</h1>
 
     <div class="program-bar" id="programBar">
       <div class="pb-seg pb-dark" id="pbProgram"><span>—</span></div>
@@ -237,6 +239,7 @@
     <div class="sound-hint hidden" id="soundHint">🔇 اضغط في أي مكان لتشغيل الصوت</div>
 
     <div class="player-bar" id="playerBar">
+      <button class="icon-btn" id="exitBtn" title="خروج من القناة" aria-label="خروج من القناة">✕</button>
       <button class="icon-btn" id="muteBtn" title="كتم الصوت" aria-label="كتم الصوت">🔊</button>
       <button class="play-btn" id="playBtn" title="إيقاف مؤقت" aria-label="إيقاف مؤقت أو تشغيل">⏸ إيقاف مؤقت</button>
       <button class="icon-btn" id="liveBtn" title="العودة لموضع البث الحي" aria-label="العودة لموضع البث الحي">⏺</button>
@@ -296,6 +299,14 @@
     <div class="meta" id="dhikrMeta"></div>
   </div>
 </div>
+<div class="overlay-card hidden" id="exitCard">
+  <div class="box">
+    <img src="logo.png" alt="يقين">
+    <div class="prog-name">تم الخروج من البث المباشر</div>
+    <div class="tagline">قناة يقين للقرآن الكريم — صدقة جارية</div>
+    <button class="play-btn" id="rejoinBtn" style="margin-top:14px">▶ العودة للبث</button>
+  </div>
+</div>
 
 <audio id="audio" preload="auto"></audio>
 
@@ -306,15 +317,53 @@
 'use strict';
 
 const YQ_EPOCH = { y: 2025, m: 0, d: 1 }; // 2025-01-01 منتصف ليل محلي
-const AYAH_PAUSE_SEC = 0.7;
 
-function yqPace(kind) {
-  if (kind === 'khatmaMujawwad' || kind === 'khatmaMujawwadMixed') return 0.40;
-  if (kind === 'muallim') return 0.30;
-  return 0.16;
+// فك ترميز ملف المدد الحقيقية (YQD1): مدد آيات كل مصحف
+// بالمللي ثانية (توقيتات مقاسة أو مدة ملف حقيقية موزعة).
+function parseDurationsBin(buf) {
+  const u8 = new Uint8Array(buf);
+  let o = 0;
+  const magic = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
+  o = 4;
+  if (magic !== 'YQD1') return null;
+  const rd32 = () => (u8[o++] | (u8[o++] << 8) | (u8[o++] << 16) | (u8[o++] << 24)) >>> 0;
+  const rd16 = () => u8[o++] | (u8[o++] << 8);
+  const version = rd32();
+  const count = rd16();
+  const varint = () => {
+    let v = 0, shift = 0;
+    while (true) {
+      const b = u8[o++];
+      v |= (b & 0x7F) << shift;
+      if ((b & 0x80) === 0) return v;
+      shift += 7;
+    }
+  };
+  const dec = new TextDecoder();
+  const prefix = {};
+  // أعداد آيات السور بالعد الكوفي.
+  const counts = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+  for (let m = 0; m < count; m++) {
+    const klen = u8[o++];
+    const key = dec.decode(u8.subarray(o, o + klen));
+    o += klen;
+    const surahs = [];
+    for (let s = 0; s < 114; s++) {
+      const src = u8[o++];
+      if (src === 255) { surahs.push(null); continue; }
+      const p = [0];
+      for (let a = 0; a < counts[s]; a++) p.push(p[a] + varint());
+      surahs.push(p);
+    }
+    prefix[key] = surahs;
+  }
+  return { prefix, version };
 }
 
-function createBroadcastEngine(data) {
+// محرك البث بالمدد الحقيقية — مرآة محرك التطبيق (tv_broadcast.dart)
+// حرفيًا: مقاطع كل فترة تُراكم بمددها الحقيقية حتى تمتلئ الفترة،
+// وآيات المقطع تُقرأ كاملة داخل معادها، والباقي الضئيل فاصل ذكر.
+function createBroadcastEngine(data, durations, rareDurations) {
   const programs = {};
   for (const p of data.programs) programs[p.id] = p;
   const surahs = data.surahs; // [{name, ayahs, meccan}]
@@ -322,8 +371,10 @@ function createBroadcastEngine(data) {
   const juzStarts = data.juzStarts; // [[surah, ayah]...]
   const rubStarts = data.rubStarts;
   const pools = data.pools;
-  const rareTracks = data.rare;
+  const rareTracksAll = data.rare;
   const selectedSurahs = data.selectedSurahs;
+  const durs = durations; // {prefix: {key: [prefix|null ×114]}, version}
+  const rareDur = rareDurations || {};
 
   const AYAH_COUNT = 6236;
   const cumAyahs = [0];
@@ -331,11 +382,11 @@ function createBroadcastEngine(data) {
 
   function globalAyahIndex(surah, ayah) { return cumAyahs[surah - 1] + ayah; }
   function surahAyahFromGlobal(g) {
-    g = Math.max(1, Math.min(AYAH_COUNT, g));
+    let x = Math.max(1, Math.min(AYAH_COUNT, g));
     for (let s = 1; s <= 114; s++) {
       const c = surahs[s - 1].ayahs;
-      if (g <= c) return [s, g];
-      g -= c;
+      if (x <= c) return [s, x];
+      x -= c;
     }
     return [114, 6];
   }
@@ -356,7 +407,6 @@ function createBroadcastEngine(data) {
     return rub;
   }
 
-  // ---- الجدول ----
   function dartWeekday(date) { return ((date.getDay() + 6) % 7) + 1; } // اثنين=1..أحد=7
   function isRareDay(wd) { return wd === 6 || wd === 1 || wd === 3; } // سبت/اثنين/أربعاء
   function daySlots(weekday) {
@@ -377,62 +427,21 @@ function createBroadcastEngine(data) {
     const mins = now.getHours() * 60 + now.getMinutes();
     let idx = 0;
     for (let i = 0; i < slots.length; i++) if (slots[i][0] <= mins) idx = i;
-    const mid = midnightMs(now);
-    const start = mid + slots[idx][0] * 60000;
+    // حدود بساعة الحائط (لا منتصف ليل + دقائق) كالتطبيق.
+    const wall = m => new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(m / 60), m % 60).getTime();
+    const start = wall(slots[idx][0]);
     const end = idx + 1 < slots.length
-      ? mid + slots[idx + 1][0] * 60000
+      ? wall(slots[idx + 1][0])
       : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
     return { program: programs[slots[idx][1]], start, end };
   }
   function nextSlot(now) {
     const d = typeof now === 'number' ? new Date(now) : now;
-    return slotAt(new Date(slotAt(d).end + 60000));
+    const cur = slotAt(d);
+    return slotAt(new Date(cur.end + 60000));
   }
-
-  // ---- زمن البث المتراكم ----
   const epochMs = new Date(YQ_EPOCH.y, YQ_EPOCH.m, YQ_EPOCH.d).getTime();
-  function programAirtimeAt(programId, tMs) {
-    if (tMs <= epochMs) return 0;
-    let total = 0;
-    let day = epochMs;
-    const t = new Date(tMs);
-    const lastDay = midnightMs(t);
-    while (day <= lastDay) {
-      const slots = daySlots(dartWeekday(new Date(day)));
-      for (let i = 0; i < slots.length; i++) {
-        if (slots[i][1] !== programId) continue;
-        const start = day + slots[i][0] * 60000;
-        const end = i + 1 < slots.length ? day + slots[i + 1][0] * 60000 : day + 86400000;
-        if (end <= epochMs) continue;
-        const from = Math.max(start, epochMs);
-        const to = Math.min(end, tMs);
-        if (to > from) total += (to - from) / 1000;
-      }
-      day += 86400000;
-    }
-    return total;
-  }
-  function wallTimeAtAirtime(programId, airtimeSec) {
-    let remaining = airtimeSec;
-    let day = epochMs;
-    while (true) {
-      const slots = daySlots(dartWeekday(new Date(day)));
-      for (let i = 0; i < slots.length; i++) {
-        if (slots[i][1] !== programId) continue;
-        const start = day + slots[i][0] * 60000;
-        const end = i + 1 < slots.length ? day + slots[i + 1][0] * 60000 : day + 86400000;
-        const dur = (end - start) / 1000;
-        if (remaining < dur) return start + Math.round(remaining * 1000);
-        remaining -= dur;
-      }
-      day += 86400000;
-    }
-  }
 
-  // ---- الوحدات والمدد الافتراضية ----
-  function ayahVirtualSec(kind, surah, ayah) {
-    return weights[surah - 1][ayah - 1] * yqPace(kind) + AYAH_PAUSE_SEC;
-  }
   function segmentsBetween(fromGlobal, toGlobal) {
     const out = [];
     let g = fromGlobal;
@@ -470,8 +479,10 @@ function createBroadcastEngine(data) {
         }
         return units;
       }
-      case 'fixedSurah':
-        return [[{ surah: p.fixedSurah, from: 1, to: surahs[p.fixedSurah - 1].ayahs }]];
+      case 'fixedSurah': {
+        const s = p.fixedSurah;
+        return [[{ surah: s, from: 1, to: surahs[s - 1].ayahs }]];
+      }
       case 'selected':
         return selectedSurahs.map(s => [{ surah: s, from: 1, to: surahs[s - 1].ayahs }]);
       default: {
@@ -481,19 +492,8 @@ function createBroadcastEngine(data) {
       }
     }
   }
-  function segmentSec(kind, seg) {
-    let sum = 0;
-    for (let a = seg.from; a <= seg.to; a++) sum += ayahVirtualSec(kind, seg.surah, a);
-    return sum;
-  }
-  const unitsCache = {}, cycleSecCache = {};
+  const unitsCache = {};
   function units(p) { return unitsCache[p.id] || (unitsCache[p.id] = cycleUnits(p)); }
-  function cycleDurationSec(p) {
-    if (cycleSecCache[p.id] != null) return cycleSecCache[p.id];
-    let sum = 0;
-    for (const u of units(p)) for (const seg of u) sum += segmentSec(p.kind, seg);
-    return cycleSecCache[p.id] = sum;
-  }
 
   // ---- القراء والتدوير ----
   function poolFor(p) {
@@ -531,129 +531,259 @@ function createBroadcastEngine(data) {
     const first = names[0];
     return { name: first, mushaf: pool.mushafs[first][0] };
   }
-  function khatmaItem(p, surah, ayah, cycle, epoch) {
-    const pool = poolFor(p);
-    const ayahCount = surahs[surah - 1].ayahs;
-    const g = globalAyahIndex(surah, ayah);
-    let endGlobal = globalAyahIndex(surah, ayahCount);
-    let seed = cycle * 114 + (surah - 1);
-    if (p.kind === 'khatmaJuz') {
-      const juz = juzOf(surah, ayah);
-      seed = cycle * 30 + (juz - 1);
-      const nextStart = juz < 30
-        ? globalAyahIndex(juzStarts[juz][0], juzStarts[juz][1])
-        : AYAH_COUNT + 1;
-      endGlobal = Math.max(g, Math.min(nextStart - 1, globalAyahIndex(surah, ayahCount)));
-    } else if (p.kind === 'khatmaQuarter') {
-      const rub = rubOf(surah, ayah);
-      seed = cycle * 240 + (rub - 1);
-      const nextStart = rub < 240
-        ? globalAyahIndex(rubStarts[rub][0], rubStarts[rub][1])
-        : AYAH_COUNT + 1;
-      endGlobal = Math.max(g, Math.min(nextStart - 1, globalAyahIndex(surah, ayahCount)));
-    } else if (p.kind === 'khatmaMurattal' || p.kind === 'khatmaMujawwad') {
-      seed = cycle;
+  function reciterFor(p, cur, seg) {
+    if (p.kind === 'fixedSurah') {
+      const seed = cur.cycle + monthlyPoolOffset(p.id, cur.unitEpoch, pools.murattal.names.length);
+      return pickFromPool(pools.murattal, seed, seg.surah);
     }
-    seed += monthlyPoolOffset(p.id, epoch, pool.names.length);
-    const endAyah = surahAyahFromGlobal(endGlobal)[1];
-    const pick = pickFromPool(pool, seed, surah);
-    return { reciter: pick.name, mushaf: pick.mushaf, surah, fromAyah: ayah, toAyah: endAyah };
-  }
-  function fixedSurahItem(p, cycle, epoch) {
-    const surah = p.fixedSurah;
-    const seed = cycle + monthlyPoolOffset(p.id, epoch, pools.murattal.names.length);
-    const pick = pickFromPool(pools.murattal, seed, surah);
-    return { reciter: pick.name, mushaf: pick.mushaf, surah, fromAyah: 1, toAyah: surahs[surah - 1].ayahs };
-  }
-  function selectedItem(cycleCounter, epoch) {
-    const idx = cycleCounter % selectedSurahs.length;
-    const surah = selectedSurahs[idx];
-    const seed = cycleCounter + monthlyPoolOffset('selected', epoch, pools.murattal.names.length);
-    const pick = pickFromPool(pools.murattal, seed, surah);
-    return { reciter: pick.name, mushaf: pick.mushaf, surah, fromAyah: 1, toAyah: surahs[surah - 1].ayahs };
+    if (p.kind === 'selected') {
+      const seed = cur.cycle * selectedSurahs.length + cur.unitIndex +
+        monthlyPoolOffset('selected', cur.unitEpoch, pools.murattal.names.length);
+      return pickFromPool(pools.murattal, seed, seg.surah);
+    }
+    const pool = poolFor(p);
+    let base;
+    if (p.kind === 'khatmaJuz') base = cur.cycle * 30 + cur.unitIndex;
+    else if (p.kind === 'khatmaQuarter') base = cur.cycle * 240 + cur.unitIndex;
+    else if (p.kind === 'khatmaMurattal' || p.kind === 'khatmaMujawwad') base = cur.cycle;
+    else base = cur.cycle * 114 + (seg.surah - 1);
+    const seed = base + monthlyPoolOffset(p.id, cur.unitEpoch, pool.names.length);
+    return pickFromPool(pool, seed, seg.surah);
   }
   function rareMonthOffset(epoch, length) { return length <= 1 ? 0 : (epoch * 37) % length; }
-  function rareTrackVirtualSec(t) { return t.dur > 0 ? t.dur : 600; }
+
+  // ---- المدد الحقيقية ----
+  function hasSurah(key, surah) {
+    const m = durs.prefix[key];
+    return !!m && m[surah - 1] != null;
+  }
+  function ayahDurMs(key, surah, ayah) {
+    const m = durs.prefix[key];
+    const p = m && m[surah - 1];
+    if (!p || ayah < 1 || ayah >= p.length) return 0;
+    return p[ayah] - p[ayah - 1];
+  }
+  function rangeDurMs(key, surah, from, to) {
+    const m = durs.prefix[key];
+    const p = m && m[surah - 1];
+    if (!p) return 0;
+    const f = Math.max(1, Math.min(p.length - 1, from));
+    const t = Math.max(f, Math.min(p.length - 1, to));
+    return p[t] - p[f - 1];
+  }
+  function ayahAtOffsetMs(key, surah, from, offsetMs) {
+    const m = durs.prefix[key];
+    const p = m && m[surah - 1];
+    if (!p) return [from, 0, 0];
+    const base = p[Math.max(0, Math.min(p.length - 1, from - 1))];
+    const target = base + offsetMs;
+    let a = Math.max(1, Math.min(p.length - 1, from));
+    while (a < p.length - 1 && p[a] <= target) a++;
+    return [a, target - p[a - 1], p[a] - p[a - 1]];
+  }
+  function durationKeyFor(p, pick, surah) {
+    if (hasSurah(pick.mushaf.key, surah)) return pick.mushaf.key;
+    const pool = (p.kind === 'fixedSurah' || p.kind === 'selected') ? pools.murattal : poolFor(p);
+    let best = null;
+    for (const name of pool.names) {
+      for (const m of pool.mushafs[name]) {
+        if (hasSurah(m.key, surah) && (best === null || m.key < best)) best = m.key;
+      }
+    }
+    return best || pick.mushaf.key;
+  }
+
+  // ---- محاكاة خطط الفترات ----
+  function newCursor() {
+    return { cycle: 0, unitIndex: 0, segIndex: 0, ayah: 1, unitEpoch: 0, unitStarted: false, unitStart: epochMs };
+  }
+  function cloneCursor(c) { return Object.assign({}, c); }
+  function advanceCursor(us, cur) {
+    cur.segIndex++;
+    if (cur.segIndex >= us[cur.unitIndex].length) {
+      cur.segIndex = 0;
+      cur.unitIndex++;
+      cur.unitStarted = false;
+      if (cur.unitIndex >= us.length) { cur.unitIndex = 0; cur.cycle++; }
+    }
+    cur.ayah = us[cur.unitIndex][cur.segIndex].from;
+  }
+  function planSurahSlot(p, slot, start) {
+    const us = units(p);
+    const slotMs = slot.end - slot.start;
+    const cur = cloneCursor(start);
+    const items = [];
+    let offset = 0;
+    let guard = 0;
+    while (offset < slotMs && guard++ < 10000) {
+      const seg = us[cur.unitIndex][cur.segIndex];
+      if (!cur.unitStarted) {
+        cur.unitStarted = true;
+        cur.unitStart = slot.start + offset;
+        cur.unitEpoch = monthEpochOf(cur.unitStart);
+      }
+      const pick = reciterFor(p, cur, seg);
+      const key = durationKeyFor(p, pick, seg.surah);
+      const segRemainMs = rangeDurMs(key, seg.surah, cur.ayah, seg.to);
+      if (segRemainMs <= 0) { advanceCursor(us, cur); continue; }
+      const remaining = slotMs - offset;
+      if (segRemainMs <= remaining) {
+        items.push({
+          item: { reciter: pick.name, mushaf: pick.mushaf, surah: seg.surah, fromAyah: cur.ayah, toAyah: seg.to },
+          startMs: offset, durMs: segRemainMs, unitIndex: cur.unitIndex,
+          cycle: cur.cycle, unitStart: cur.unitStart, durationKey: key,
+        });
+        offset += segRemainMs;
+        advanceCursor(us, cur);
+      } else {
+        let acc = 0;
+        let fitTo = cur.ayah - 1;
+        for (let a = cur.ayah; a <= seg.to; a++) {
+          const d = ayahDurMs(key, seg.surah, a);
+          if (d <= 0 || acc + d > remaining) break;
+          acc += d; fitTo = a;
+        }
+        if (fitTo >= cur.ayah) {
+          items.push({
+            item: { reciter: pick.name, mushaf: pick.mushaf, surah: seg.surah, fromAyah: cur.ayah, toAyah: fitTo },
+            startMs: offset, durMs: acc, unitIndex: cur.unitIndex,
+            cycle: cur.cycle, unitStart: cur.unitStart, durationKey: key,
+          });
+          offset += acc;
+          cur.ayah = fitTo + 1;
+          if (cur.ayah > seg.to) advanceCursor(us, cur);
+        }
+        break;
+      }
+    }
+    return { slot, items, fillMs: slotMs - offset, endCursor: cloneCursor(cur), endRareIndex: 0 };
+  }
+  const rareTracks = rareTracksAll.filter(t => t.dur > 0 || rareDur[t.url] != null);
+  function rareDurMs(t) { return Math.round(((rareDur[t.url] != null ? rareDur[t.url] : t.dur) || 0) * 1000); }
+  function rareTrackAt(idx, epoch) {
+    return rareTracks[(idx + rareMonthOffset(epoch, rareTracks.length)) % rareTracks.length];
+  }
+  function planRareSlot(p, slot, startIndex) {
+    const slotMs = slot.end - slot.start;
+    const items = [];
+    let idx = startIndex;
+    let offset = 0;
+    let guard = 0;
+    while (offset < slotMs && rareTracks.length && guard++ < 10000) {
+      const startWall = slot.start + offset;
+      const epoch = monthEpochOf(startWall);
+      const remaining = slotMs - offset;
+      let chosen = -1, chosenDur = 0;
+      for (let k = 0; k < rareTracks.length; k++) {
+        const cand = rareTrackAt(idx + k, epoch);
+        const d = rareDurMs(cand);
+        if (d > 0 && d <= remaining) { chosen = k; chosenDur = d; break; }
+      }
+      if (chosen < 0) break;
+      const track = rareTrackAt(idx + chosen, epoch);
+      items.push({
+        rare: track, startMs: offset, durMs: chosenDur,
+        unitIndex: idx + chosen,
+        cycle: Math.floor((idx + chosen) / rareTracks.length),
+        unitStart: startWall, rareIndex: idx + chosen,
+      });
+      offset += chosenDur;
+      idx += chosen + 1;
+    }
+    return { slot, items, fillMs: slotMs - offset, endCursor: newCursor(), endRareIndex: idx };
+  }
+  function programSlotsOn(p, y, mo, d) {
+    const date = new Date(y, mo, d);
+    const slots = daySlots(dartWeekday(date));
+    const wall = m => new Date(y, mo, d, Math.floor(m / 60), m % 60).getTime();
+    const out = [];
+    for (let i = 0; i < slots.length; i++) {
+      if (slots[i][1] !== p.id) continue;
+      const start = wall(slots[i][0]);
+      const end = i + 1 < slots.length
+        ? wall(slots[i + 1][0])
+        : new Date(y, mo, d + 1).getTime();
+      out.push({ program: p, start, end });
+    }
+    return out;
+  }
+  const plans = new Map();
+  const chainState = new Map();
+  function planFor(slot) {
+    const p = slot.program;
+    const isRare = p.kind === 'rare';
+    const chainKey = p.id + '|' + durs.version;
+    const slotKey = chainKey + '|' + slot.start;
+    const hit = plans.get(slotKey);
+    if (hit) return hit;
+    const state = chainState.get(chainKey);
+    let cursor = state ? state.cursor : newCursor();
+    let rareIndex = state ? state.rareIndex : 0;
+    const fromMs = state ? state.slotStartMs : epochMs;
+    const fromDate = new Date(fromMs);
+    let y = fromDate.getFullYear(), mo = fromDate.getMonth(), d = fromDate.getDate();
+    const td = new Date(slot.start);
+    const ty = td.getFullYear(), tmo = td.getMonth(), tdd = td.getDate();
+    let result = null;
+    while (y < ty || (y === ty && (mo < tmo || (mo === tmo && d <= tdd)))) {
+      for (const s of programSlotsOn(p, y, mo, d)) {
+        if (s.start < fromMs) continue;
+        const k = chainKey + '|' + s.start;
+        let plan = plans.get(k);
+        if (!plan) {
+          plan = isRare ? planRareSlot(p, s, rareIndex) : planSurahSlot(p, s, cursor);
+          plans.set(k, plan);
+        }
+        cursor = plan.endCursor;
+        rareIndex = plan.endRareIndex;
+        chainState.set(chainKey, { cursor, rareIndex, slotStartMs: s.end });
+        if (s.start === slot.start) result = plan;
+      }
+      const nd = new Date(y, mo, d + 1);
+      y = nd.getFullYear(); mo = nd.getMonth(); d = nd.getDate();
+    }
+    return result || (isRare ? planRareSlot(p, slot, rareIndex) : planSurahSlot(p, slot, cursor));
+  }
 
   // ---- موضع البث ----
   function broadcastPositionAt(nowMs) {
     const slot = slotAt(new Date(nowMs));
     const p = slot.program;
-    const airtime = programAirtimeAt(p.id, nowMs);
-
-    if (p.kind === 'rare') {
-      if (!rareTracks.length) {
-        return { program: p, slot, cycle: 0, unitIndex: 0, unitStart: slot.start, ayah: 1, reciterName: '' };
-      }
-      let cycleSec = 0;
-      for (const t of rareTracks) cycleSec += rareTrackVirtualSec(t);
-      const cycle = cycleSec <= 0 ? 0 : Math.floor(airtime / cycleSec);
-      let pos = airtime - cycle * cycleSec;
-      let idx = 0;
-      let dur = rareTrackVirtualSec(rareTracks[0]);
-      while (pos >= dur && idx < rareTracks.length - 1) {
-        pos -= dur; idx++; dur = rareTrackVirtualSec(rareTracks[idx]);
-      }
-      const unitStart = wallTimeAtAirtime(p.id, airtime - pos);
-      const shown = rareTracks[(idx + rareMonthOffset(monthEpochOf(unitStart), rareTracks.length)) % rareTracks.length];
-      return {
-        program: p, slot, cycle, unitIndex: idx, unitStart,
-        rareTrack: shown, rareIndex: idx,
-        offsetInTrackSec: pos, trackDurationSec: dur,
-        ayah: 1, reciterName: shown.reciter,
-        segmentFraction: dur <= 0 ? 0 : Math.max(0, Math.min(1, pos / dur)),
-      };
-    }
-
-    const us = units(p);
-    const cycleSec = cycleDurationSec(p);
-    const cycle = cycleSec <= 0 ? 0 : Math.floor(airtime / cycleSec);
-    let pos = airtime - cycle * cycleSec;
-
-    let unitIndex = 0, segIndex = 0, unitStartPos = 0;
-    outer:
-    for (let u = 0; u < us.length; u++) {
-      let unitSec = 0;
-      for (const seg of us[u]) unitSec += segmentSec(p.kind, seg);
-      if (pos < unitSec) {
-        unitIndex = u;
-        unitStartPos = airtime - pos;
-        for (let s = 0; s < us[u].length; s++) {
-          const ss = segmentSec(p.kind, us[u][s]);
-          if (pos < ss) { segIndex = s; break outer; }
-          pos -= ss;
+    const plan = planFor(slot);
+    const offsetMs = nowMs - slot.start;
+    const slotMs = slot.end - slot.start;
+    for (const it of plan.items) {
+      if (offsetMs < it.startMs + it.durMs) {
+        const inItemMs = offsetMs - it.startMs;
+        const itemEndWall = slot.start + it.startMs + it.durMs;
+        if (it.rare) {
+          return {
+            program: p, slot, cycle: it.cycle, unitIndex: it.unitIndex,
+            unitStart: it.unitStart, rareTrack: it.rare, rareIndex: it.rareIndex,
+            offsetInTrackSec: inItemMs / 1000, trackDurationSec: it.durMs / 1000,
+            ayah: 1, reciterName: it.rare.reciter, isFill: false, itemEndWall,
+            segmentFraction: it.durMs <= 0 ? 0 : Math.max(0, Math.min(1, inItemMs / it.durMs)),
+          };
         }
-        break;
+        const item = it.item;
+        const [ayah, offMs, ayahDur] = ayahAtOffsetMs(it.durationKey, item.surah, item.fromAyah, inItemMs);
+        return {
+          program: p, slot, cycle: it.cycle, unitIndex: it.unitIndex,
+          unitStart: it.unitStart, item, ayah,
+          offsetInSegmentSec: inItemMs / 1000, segmentDurationSec: it.durMs / 1000,
+          offsetInAyahSec: offMs / 1000, ayahDurationSec: ayahDur / 1000,
+          ayahFraction: ayahDur <= 0 ? 0 : Math.max(0, Math.min(1, offMs / ayahDur)),
+          reciterName: item.reciter, isFill: false, itemEndWall,
+          segmentFraction: it.durMs <= 0 ? 0 : Math.max(0, Math.min(1, inItemMs / it.durMs)),
+        };
       }
-      pos -= unitSec;
     }
-    const unitStart = wallTimeAtAirtime(p.id, unitStartPos);
-    const seg = us[unitIndex][segIndex];
-    const segSec = segmentSec(p.kind, seg);
-
-    let ayah = seg.to;
-    let acc = 0;
-    for (let a = seg.from; a <= seg.to; a++) {
-      const d = ayahVirtualSec(p.kind, seg.surah, a);
-      if (pos < acc + d) { ayah = a; break; }
-      acc += d;
-    }
-
-    const epoch = monthEpochOf(unitStart);
-    let item;
-    if (p.kind === 'fixedSurah') {
-      item = fixedSurahItem(p, cycle, epoch);
-    } else if (p.kind === 'selected') {
-      item = selectedItem(cycle * selectedSurahs.length + unitIndex, epoch);
-    } else {
-      item = khatmaItem(p, seg.surah, seg.from, cycle, epoch);
-    }
-
     return {
-      program: p, slot, cycle, unitIndex, unitStart, item, ayah,
-      offsetInSegmentSec: pos, segmentDurationSec: segSec,
-      reciterName: item.reciter,
-      segmentFraction: segSec <= 0 ? 0 : Math.max(0, Math.min(1, pos / segSec)),
+      program: p, slot, cycle: plan.endCursor.cycle,
+      unitIndex: plan.endCursor.unitIndex, unitStart: slot.start,
+      ayah: 1, reciterName: '', isFill: true,
+      fillRemainingSec: (slotMs - offsetMs) / 1000, itemEndWall: slot.end,
+      segmentFraction: 0,
     };
   }
 
@@ -663,6 +793,7 @@ function createBroadcastEngine(data) {
   }
 
   function segmentKey(pos) {
+    if (pos.isFill) return pos.program.id + '|fill|' + pos.slot.start;
     if (pos.rareTrack) return pos.program.id + '|' + pos.cycle + '|' + pos.unitIndex + '|' + pos.rareTrack.url;
     if (!pos.item) return pos.program.id + '|empty';
     return pos.program.id + '|' + pos.cycle + '|' + pos.unitIndex + '|' +
@@ -697,12 +828,12 @@ function createBroadcastEngine(data) {
   return {
     programs, surahs, broadcastPositionAt, slotAt, nextSlot, daySlots,
     khatmaPositionLabel, segmentKey, ayahStartFraction, ayahEndFraction,
-    ayahAtFraction, juzOf, rubOf, dartWeekday,
+    ayahAtFraction, juzOf, rubOf, dartWeekday, planFor,
   };
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { createBroadcastEngine };
+  module.exports = { createBroadcastEngine, parseDurationsBin };
 }
 
 </script>
@@ -986,6 +1117,19 @@ if (typeof module !== 'undefined' && module.exports) {
 
   function renderStatic(pos) {
     var p = pos.program;
+    if (pos.isFill) {
+      // فاصل آخر الفترة: اكتملت مقاطعها بمددها الحقيقية.
+      setBar(p.name, 'فاصل', 'البرنامج التالي بعد قليل');
+      $('ayahText').innerHTML = '<span style="font-family:Cairo,sans-serif;font-size:22px;font-weight:800">فاصل قصير — تبدأ التلاوة التالية في موعدها</span>';
+      resetAyahScroll();
+      $('positionLine').textContent = p.name + ' · فاصل';
+      $('meaningsBox').classList.add('hidden');
+      $('infoSurah').textContent = p.name;
+      $('infoSurahSub').textContent = 'فاصل';
+      $('infoRiwaya').textContent = '—';
+      $('infoTracking').textContent = 'فاصل';
+      return;
+    }
     var rare = pos.rareTrack;
     if (rare) {
       var rareTitle = cleanRareTitle(rare.title);
@@ -1071,6 +1215,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var npos = engine.broadcastPositionAt(next.start);
     function line(p, pr) {
       var s = pr.name;
+      if (p.isFill || !p.item && !p.rareTrack) return s;
       if (p.rareTrack) return s + ' — ' + cleanRareTitle(p.rareTrack.title) + ' · ' + p.rareTrack.reciter;
       return s + ' — ' + surahDisplayName(p.item.surah) + ' · ' + p.item.reciter;
     }
@@ -1087,7 +1232,9 @@ if (typeof module !== 'undefined' && module.exports) {
       var end = i + 1 < slots.length ? mid + slots[i + 1][0] * 60000 : mid + 86400000;
       var isNow = cur.program.id === sl[1] && cur.start === start;
       var pos = engine.broadcastPositionAt(isNow ? nowMs : start + 60000);
-      var airing = pos.rareTrack
+      var airing = pos.isFill
+        ? 'فاصل — البرنامج التالي بعد قليل'
+        : pos.rareTrack
         ? pos.rareTrack.reciter + ' — ' + cleanRareTitle(pos.rareTrack.title)
         : surahDisplayName(pos.item.surah) + (isNow ? ' · الآية ' + pos.ayah : '') + ' — ' + pos.item.reciter;
       html += '<div class="slot-row' + (isNow ? ' now' : '') + '">' +
@@ -1201,6 +1348,12 @@ if (typeof module !== 'undefined' && module.exports) {
   function schedulePreload() {
     var np = nextSegmentPos();
     if (!np) return;
+    if (np.isFill) {
+      // التالي فاصل آخر الفترة: جهّز أول مقطع في البرنامج
+      // التالي أثناء الفاصل فيبدأ في موعده بلا انتظار.
+      np = engine.broadcastPositionAt(slotEndMs + 1000);
+      if (np.isFill) return;
+    }
     var url = np.rareTrack ? np.rareTrack.url : surahUrl(np.item.mushaf, np.item.surah);
     preloadedKey = engine.segmentKey(np);
     preloadedUrl = url;
@@ -1231,6 +1384,22 @@ if (typeof module !== 'undefined' && module.exports) {
     segEnded = false; retryCount = 0;
     curPos = pos; curKey = engine.segmentKey(pos); curProgramId = pos.program.id;
     slotEndMs = pos.slot.end;
+    if (pos.isFill) {
+      // فاصل آخر الفترة بمدد حقيقية: لا صوت تلاوة، ذكر على
+      // الشاشة، والبرنامج التالي يبدأ في موعده (النبضة عند
+      // حدّ الفترة) وتجهيزه يجري أثناء الفاصل.
+      segEndWallMs = slotEndMs;
+      segStartWallMs = pos.slot.start;
+      audio.pause(); standby.pause();
+      renderStatic(pos); renderNowNext(cairoNowMs()); lastNowNextMs = cairoNowMs();
+      var np = engine.broadcastPositionAt(slotEndMs + 1000);
+      dhikrIndex = (dhikrIndex + 1) % data.interstitials.length;
+      showDhikr(np);
+      $('progressFill').style.width = '100%';
+      schedulePreload();
+      return;
+    }
+    $('dhikrCard').classList.add('hidden');
     var now = cairoNowMs();
     var durSec = pos.rareTrack ? pos.trackDurationSec : pos.segmentDurationSec;
     var offSec = pos.rareTrack ? pos.offsetInTrackSec : pos.offsetInSegmentSec;
@@ -1294,14 +1463,10 @@ if (typeof module !== 'undefined' && module.exports) {
     var np = nextSegmentPos();
     if (!np) { joinLive(true); return; }
     var progChanged = np.program.id !== curProgramId;
-    var surahChanged = np.item && curPos && curPos.item && np.item.surah !== curPos.item.surah;
+    // المقاطع متصلة بمددها الحقيقية: انتقال فوري بلا فاصل
+    // مصطنع؛ الذكر يظهر فقط في فاصل آخر الفترة الحقيقي.
     startSegment(np, 'start', segEndWallMs);
-    if (progChanged) showProgramCard(np);
-    else if (surahChanged) {
-      dhikrIndex = (dhikrIndex + 1) % data.interstitials.length;
-      showDhikr(np);
-      setTimeout(function () { $('dhikrCard').classList.add('hidden'); }, 3500);
-    }
+    if (progChanged && !np.isFill) showProgramCard(np);
   }
   function recoverAudio() {
     if (!started) return;
@@ -1349,7 +1514,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('pcTagline').textContent = p.tagline;
     var meta = p.scheduleLabel;
     if (pos.rareTrack) meta += '<br>' + pos.rareTrack.title + ' · ' + pos.rareTrack.reciter;
-    else meta += '<br>' + surahDisplayName(pos.item.surah) + ' · ' + pos.item.reciter;
+    else if (pos.item) meta += '<br>' + surahDisplayName(pos.item.surah) + ' · ' + pos.item.reciter;
     $('pcMeta').innerHTML = meta;
     $('programCard').classList.remove('hidden');
     setTimeout(function () { $('programCard').classList.add('hidden'); }, 4000);
@@ -1357,7 +1522,9 @@ if (typeof module !== 'undefined' && module.exports) {
   function showDhikr(nextPos) {
     var d = data.interstitials[dhikrIndex];
     $('dhikrText').textContent = d.text;
-    var next = nextPos.rareTrack ? nextPos.rareTrack.title : surahDisplayName(nextPos.item.surah) + ' — ' + nextPos.item.reciter;
+    var next = nextPos.rareTrack ? nextPos.rareTrack.title
+      : nextPos.item ? surahDisplayName(nextPos.item.surah) + ' — ' + nextPos.item.reciter
+      : nextPos.program.name;
     $('dhikrMeta').innerHTML = d.src + '<br>التالي بعد قليل: ' + next;
     $('dhikrCard').classList.remove('hidden');
   }
@@ -1390,6 +1557,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var pos = engine.broadcastPositionAt(now);
     if (engine.segmentKey(pos) !== curKey) { joinLive(true); return; }
     curPos = pos;
+    if (pos.isFill) return;
     if (!pos.rareTrack) {
       var a = pos.ayah;
       if (curTimings) {
@@ -1419,8 +1587,8 @@ if (typeof module !== 'undefined' && module.exports) {
     if (!started) {
       // قبل التشغيل: الشاشة تعرض موضع البث الحالي حيًا.
       var pos = engine.broadcastPositionAt(now);
-      if (engine.segmentKey(pos) !== curKey) { curPos = pos; curKey = engine.segmentKey(pos); renderStatic(pos); if (!pos.rareTrack) { displayedAyah = pos.ayah; renderAyah(pos.ayah); } }
-      else if (!pos.rareTrack && pos.ayah !== displayedAyah) { curPos = pos; displayedAyah = pos.ayah; renderAyah(pos.ayah); }
+      if (engine.segmentKey(pos) !== curKey) { curPos = pos; curKey = engine.segmentKey(pos); renderStatic(pos); if (pos.item) { displayedAyah = pos.ayah; renderAyah(pos.ayah); } }
+      else if (pos.item && pos.ayah !== displayedAyah) { curPos = pos; displayedAyah = pos.ayah; renderAyah(pos.ayah); }
       renderNowNext(now);
       return;
     }
@@ -1506,6 +1674,22 @@ if (typeof module !== 'undefined' && module.exports) {
     joinLive(false);
     setPlayLabel();
   });
+  // الخروج من شريط المشغّل نفسه: يوقف البث ويحاول إغلاق
+  // الصفحة؛ إن منع المتصفح الإغلاق (صفحة لم تُفتح بسكريبت)
+  // تظهر بطاقة الخروج مع زر العودة للبث.
+  $('exitBtn').addEventListener('click', function () {
+    userPaused = true;
+    audio.pause(); standby.pause();
+    setPlayLabel();
+    try { window.close(); } catch (e) {}
+    setTimeout(function () { $('exitCard').classList.remove('hidden'); }, 300);
+  });
+  $('rejoinBtn').addEventListener('click', function () {
+    $('exitCard').classList.add('hidden');
+    userPaused = false;
+    joinLive(false);
+    setPlayLabel();
+  });
   $('muteBtn').addEventListener('click', function () {
     userMuted = !userMuted;
     if (!userMuted) policyMuted = false;
@@ -1515,7 +1699,7 @@ if (typeof module !== 'undefined' && module.exports) {
   $('shareBtn').addEventListener('click', function () {
     var pos = engine.broadcastPositionAt(cairoNowMs());
     var text = 'تلفاز يقين المباشر — قناة يقين للقرآن الكريم\nالآن: ' + pos.program.name +
-      (pos.rareTrack ? ' — ' + cleanRareTitle(pos.rareTrack.title) : ' — ' + surahDisplayName(pos.item.surah)) +
+      (pos.rareTrack ? ' — ' + cleanRareTitle(pos.rareTrack.title) : pos.item ? ' — ' + surahDisplayName(pos.item.surah) : '') +
       ' بصوت ' + pos.reciterName + '\nاستمع للبث المباشر:';
     var url = 'https://hossamelramly3-gif.github.io/live/';
     if (navigator.share) {
@@ -1533,17 +1717,20 @@ if (typeof module !== 'undefined' && module.exports) {
     fetchJson('live_data.json'),
     fetchJson('quran_text.json'),
     fetchJson('jalalayn.json'),
+    fetch('durations.bin').then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; }),
+    fetchJson('rare_durations.json'),
   ]).then(function (res) {
     data = res[0]; quranText = res[1]; jalalayn = res[2];
-    if (!data) { $('loading').textContent = 'تعذّر تحميل بيانات البث — حدّث الصفحة'; return; }
-    engine = createBroadcastEngine(data);
+    var durations = res[3] ? parseDurationsBin(res[3]) : null;
+    if (!data || !durations) { $('loading').textContent = 'تعذّر تحميل بيانات البث — حدّث الصفحة'; return; }
+    engine = createBroadcastEngine(data, durations, res[4] || {});
     $('loading').classList.add('hidden');
     $('app').classList.remove('hidden');
     var now = cairoNowMs();
     curPos = engine.broadcastPositionAt(now);
     curKey = engine.segmentKey(curPos);
     renderStatic(curPos);
-    if (!curPos.rareTrack) { displayedAyah = curPos.ayah; renderAyah(curPos.ayah); }
+    if (curPos.item) { displayedAyah = curPos.ayah; renderAyah(curPos.ayah); }
     renderNowNext(now);
     renderToday(now);
     renderWeek(now);
