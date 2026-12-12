@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تلفاز يقين المباشر — قناة يقين للقرآن الكريم</title>
+<meta name="description" content="بث مباشر لتلاوة القرآن الكريم على مدار الساعة بنظام الختمات والبرامج: ختمة الأجزاء، تلاوات نادرة، المصحف المعلم، الروايات المتواترة — من تطبيق يقين: رفيق المسلم في يومه.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="يقين">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تلفاز يقين المباشر — قناة يقين للقرآن الكريم">
+<meta property="og:description" content="بث مباشر لتلاوة القرآن الكريم على مدار الساعة بنظام الختمات والبرامج — من تطبيق يقين: رفيق المسلم في يومه.">
+<meta property="og:url" content="https://hossamelramly3-gif.github.io/live/">
+<meta property="og:image" content="https://hossamelramly3-gif.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تلفاز يقين المباشر — قناة يقين للقرآن الكريم">
+<meta name="twitter:description" content="بث مباشر لتلاوة القرآن الكريم على مدار الساعة بنظام الختمات والبرامج — من تطبيق يقين: رفيق المسلم في يومه.">
+<meta name="twitter:image" content="https://hossamelramly3-gif.github.io/og-image.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #D7AD57; --deep: #281B39; --deeper: #201636;
+    --panel: rgba(27,18,48,.92); --panel2: rgba(0,0,0,.55);
+  }
+  body {
+    font-family: 'Cairo', sans-serif; color: #fff; min-height: 100vh;
+    background: linear-gradient(180deg, #3a2a5e 0%, #281B39 34%, #14101f 70%, #0d0a16 100%);
+    overflow-x: hidden;
+  }
+  .bg-glow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(60% 40% at 50% 0%, rgba(215,173,87,.20), transparent 70%),
+      radial-gradient(50% 35% at 85% 90%, rgba(65,48,100,.55), transparent 70%),
+      radial-gradient(45% 30% at 10% 80%, rgba(215,173,87,.10), transparent 70%);
+    animation: glowMove 26s ease-in-out infinite alternate;
+  }
+  @keyframes glowMove {
+    from { transform: translateY(-2%) scale(1); opacity: .85; }
+    to   { transform: translateY(2%) scale(1.06); opacity: 1; }
+  }
+  .wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 14px 14px 28px; }
+  header { display: flex; align-items: center; gap: 10px; }
+  .logo-box {
+    width: 54px; height: 54px; flex: none; background: var(--deep);
+    border: 1.4px solid var(--gold); border-radius: 12px; padding: 6px;
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .head-titles { flex: 1; min-width: 0; }
+  .head-titles h1 { font-size: 21px; font-weight: 900; line-height: 1.15; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  .head-titles p { color: var(--gold); font-size: 13px; font-weight: 800; }
+  .live-badge {
+    background: #C62828; color: #fff; border-radius: 999px; padding: 5px 12px;
+    font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; flex: none;
+  }
+  .live-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  .icon-btn {
+    width: 42px; height: 42px; flex: none; border-radius: 12px; cursor: pointer;
+    background: rgba(0,0,0,.4); border: 1px solid rgba(215,173,87,.65); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 19px;
+  }
+  .pills { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .pill {
+    border: 1px solid rgba(215,173,87,.75); border-radius: 999px; padding: 6px 16px;
+    font-size: 14px; font-weight: 800; background: rgba(0,0,0,.45); color: #fff;
+  }
+  .pill.filled { background: #413064; color: var(--gold); }
+  .reciter-capsule {
+    margin-top: 10px; background: rgba(0,0,0,.7); border: 1px solid rgba(215,173,87,.75);
+    border-radius: 999px; padding: 8px 16px; text-align: center;
+    font-size: 16px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ayah-card {
+    margin-top: 12px; background: var(--panel); border: 1.4px solid var(--gold);
+    border-radius: 22px; padding: 20px 18px 16px; text-align: center;
+    box-shadow: 0 14px 40px rgba(0,0,0,.45);
+  }
+  .surah-name { color: var(--gold); font-size: 26px; font-weight: 900; }
+  .surah-name::after { content: ''; display: block; width: 90px; height: 2px; background: var(--gold); margin: 8px auto 0; border-radius: 2px; }
+  .ayah-text {
+    font-family: 'Amiri Quran', serif; font-size: clamp(26px, 6.4vw, 38px);
+    line-height: 2.1; margin-top: 16px; min-height: 120px;
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
+  }
+  .ayah-num { color: var(--gold); font-size: .72em; white-space: nowrap; }
+  .position-line { color: rgba(255,255,255,.75); font-size: 13.5px; margin-top: 12px; font-weight: 700; }
+  .meanings { border-top: 1px solid rgba(215,173,87,.5); margin-top: 12px; padding-top: 10px; }
+  .meanings h3 { color: var(--gold); font-size: 16px; font-weight: 900; }
+  .meanings p { font-size: 14.5px; line-height: 1.95; margin-top: 6px; color: #f3eefc; }
+  .meanings .src { color: rgba(255,255,255,.5); font-size: 11.5px; margin-top: 4px; }
+  .progress { height: 4px; background: rgba(255,255,255,.18); border-radius: 4px; margin-top: 14px; overflow: hidden; }
+  .progress > div { height: 100%; width: 0%; background: var(--gold); border-radius: 4px; transition: width .5s linear; }
+  .player-bar {
+    margin-top: 12px; background: rgba(10,26,18,.85); border: 1px solid rgba(215,173,87,.6);
+    border-radius: 18px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-around;
+  }
+  .play-btn {
+    width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--gold); color: var(--deep); font-size: 26px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .player-bar .icon-btn { background: transparent; border: none; font-size: 23px; }
+  .info-bar {
+    margin-top: 12px; background: var(--deep); border: 1px solid rgba(215,173,87,.55);
+    border-radius: 16px; padding: 10px 8px; display: flex; text-align: center;
+  }
+  .info-bar > div { flex: 1; padding: 0 6px; }
+  .info-bar > div + div { border-inline-start: 1px solid rgba(215,173,87,.45); }
+  .info-bar .big { color: var(--gold); font-size: 16px; font-weight: 900; line-height: 1.3; }
+  .info-bar .small { color: rgba(255,255,255,.65); font-size: 11.5px; font-weight: 700; }
+  .info-bar .count { direction: ltr; unicode-bidi: embed; }
+  .now-next {
+    margin-top: 10px; background: #413064; border-radius: 14px; padding: 10px 14px;
+    font-size: 14px; font-weight: 800; line-height: 1.9;
+  }
+  .now-next .lbl { color: var(--gold); }
+  .now-next div { overflow-wrap: anywhere; }
+  .slogan { text-align: center; color: var(--gold); font-weight: 800; font-size: 13.5px; margin-top: 12px; }
+  .start-overlay {
+    margin-top: 12px; background: var(--panel); border: 1.4px solid var(--gold); border-radius: 18px;
+    padding: 18px; text-align: center;
+  }
+  .start-overlay p { font-size: 15px; font-weight: 700; line-height: 1.9; color: #f3eefc; }
+  .start-btn {
+    margin-top: 12px; background: var(--gold); color: var(--deep); border: none; cursor: pointer;
+    font-family: inherit; font-size: 18px; font-weight: 900; border-radius: 999px; padding: 12px 34px;
+  }
+  .hidden { display: none !important; }
+  .error-note { margin-top: 10px; text-align: center; color: #ffb3b3; font-size: 13px; font-weight: 700; }
+  section.schedule { margin-top: 22px; }
+  section.schedule h2 { font-size: 19px; font-weight: 900; color: #fff; margin-bottom: 10px; }
+  .slot-row {
+    display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.06);
+    border: 1px solid rgba(215,173,87,.35); border-radius: 12px; padding: 9px 12px; margin-bottom: 7px;
+    font-size: 14px;
+  }
+  .slot-row.now { background: #413064; border-color: var(--gold); }
+  .slot-row .time { color: var(--gold); font-weight: 900; direction: ltr; unicode-bidi: embed; flex: none; }
+  .slot-row .prog { font-weight: 800; flex: 1; }
+  .slot-row .rec { color: rgba(255,255,255,.7); font-size: 12.5px; font-weight: 700; }
+  .slot-row .now-tag { background: #C62828; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 900; flex: none; }
+  .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+  .week-grid .cell {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(215,173,87,.3); border-radius: 10px;
+    padding: 6px 3px; font-size: 10.5px; font-weight: 700; text-align: center; line-height: 1.5; min-height: 52px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .week-grid .cell.today { background: #413064; border-color: var(--gold); color: #fff; }
+  .week-grid .cell.head { background: transparent; border: none; color: var(--gold); font-weight: 900; min-height: 0; }
+  .week-grid .cell .t { color: var(--gold); font-size: 9.5px; direction: ltr; unicode-bidi: embed; }
+  .daily-fixed { margin-top: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(215,173,87,.35); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 2.1; font-weight: 700; }
+  .daily-fixed b { color: var(--gold); }
+  .overlay-card {
+    position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+    background: rgba(10,6,20,.55); padding: 20px;
+  }
+  .overlay-card .box {
+    background: var(--panel); border: 1.6px solid var(--gold); border-radius: 22px;
+    padding: 26px 22px; text-align: center; max-width: 420px; width: 100%;
+  }
+  .overlay-card .box img { width: 64px; height: 64px; object-fit: contain; }
+  .overlay-card .prog-name { font-size: 28px; font-weight: 900; color: var(--gold); margin-top: 8px; }
+  .overlay-card .tagline { font-size: 14.5px; font-weight: 700; line-height: 1.9; margin-top: 6px; }
+  .overlay-card .meta { font-size: 13.5px; color: rgba(255,255,255,.75); font-weight: 700; margin-top: 8px; line-height: 1.9; }
+  .overlay-card .dhikr-text { font-family: 'Amiri Quran', serif; font-size: 30px; line-height: 2; }
+  .adhan-banner {
+    position: fixed; top: 12px; inset-inline: 12px; z-index: 6; background: var(--deep);
+    border: 1.6px solid var(--gold); border-radius: 16px; padding: 12px; text-align: center;
+    font-size: 17px; font-weight: 900; color: var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  }
+  .loading { text-align: center; padding: 60px 10px; font-size: 17px; font-weight: 800; color: var(--gold); }
+  footer { margin-top: 26px; text-align: center; color: rgba(255,255,255,.6); font-size: 12.5px; line-height: 2; font-weight: 700; }
+  footer .f-logo { width: 44px; height: 44px; object-fit: contain; }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="wrap">
+  <div id="loading" class="loading">جارٍ تجهيز البث المباشر…</div>
+
+  <div id="app" class="hidden">
+    <header>
+      <div class="logo-box"><img src="logo.png" alt="يقين"></div>
+      <div class="head-titles">
+        <h1>تلفاز يقين المباشر</h1>
+        <p>قناة يقين للقرآن الكريم</p>
+      </div>
+      <span class="live-badge"><span class="dot"></span>مباشر</span>
+      <button class="icon-btn" id="shareBtn" title="مشاركة القناة" aria-label="مشاركة القناة">⤴</button>
+    </header>
+
+    <div class="pills">
+      <span class="pill filled" id="programPill">—</span>
+      <span class="pill" id="positionPill">—</span>
+    </div>
+    <div class="reciter-capsule" id="reciterCapsule">—</div>
+
+    <div class="ayah-card" id="ayahCard">
+      <div class="surah-name" id="surahName">—</div>
+      <div class="ayah-text" id="ayahText"></div>
+      <div class="position-line" id="positionLine">—</div>
+      <div class="meanings" id="meaningsBox">
+        <h3>معاني الكلمات</h3>
+        <p id="meaningsText"></p>
+        <div class="src">تفسير الجلالين — شرح موجز كلمة بكلمة</div>
+      </div>
+      <div class="progress"><div id="progressFill"></div></div>
+    </div>
+
+    <div class="start-overlay" id="startOverlay">
+      <p>البث شغال الآن في موعده على مدار الساعة.<br>اضغط تشغيل لتنضم للتلاوة الجارية من موضعها الحالي.</p>
+      <button class="start-btn" id="startBtn">▶ تشغيل البث</button>
+    </div>
+
+    <div class="player-bar hidden" id="playerBar">
+      <button class="icon-btn" id="muteBtn" title="كتم الصوت" aria-label="كتم الصوت">🔊</button>
+      <button class="play-btn" id="playBtn" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">⏸</button>
+      <button class="icon-btn" id="liveBtn" title="العودة لموضع البث الحي" aria-label="العودة لموضع البث الحي">⏺</button>
+    </div>
+    <div class="error-note hidden" id="errorNote">تعذّر تحميل التلاوة — جارٍ إعادة المحاولة تلقائيًا…</div>
+
+    <div class="info-bar">
+      <div>
+        <div class="big" id="infoSurah">—</div>
+        <div class="small" id="infoSurahSub">—</div>
+      </div>
+      <div>
+        <div class="big" id="infoRiwaya">—</div>
+        <div class="small" id="infoTracking">—</div>
+      </div>
+      <div>
+        <div class="small" id="infoPrayerLbl">باقي على صلاة</div>
+        <div class="big count" id="infoCountdown">--:--:--</div>
+        <div class="small count" id="infoClock">--:--</div>
+      </div>
+    </div>
+
+    <div class="now-next">
+      <div><span class="lbl">الآن:</span> <span id="nowLine">—</span></div>
+      <div><span class="lbl">التالي:</span> <span id="nextLine">—</span></div>
+    </div>
+
+    <div class="slogan">يقين · رفيق المسلم في يومه</div>
+
+    <section class="schedule">
+      <h2>برامج اليوم</h2>
+      <div id="todaySlots"></div>
+      <h2 style="margin-top:18px">جدول البث الأسبوعي</h2>
+      <div class="week-grid" id="weekGrid"></div>
+      <div class="daily-fixed" id="dailyFixed"></div>
+    </section>
+
+    <footer>
+      <img class="f-logo" src="logo.png" alt="يقين"><br>
+      تلفاز يقين المباشر — صدقة جارية<br>
+      تطبيق يقين: رفيق المسلم في يومه · برمجة وتطوير: حسام الرملي
+    </footer>
+  </div>
+</div>
+
+<div class="adhan-banner hidden" id="adhanBanner"></div>
+<div class="overlay-card hidden" id="programCard">
+  <div class="box">
+    <img src="logo.png" alt="يقين">
+    <div class="prog-name" id="pcName"></div>
+    <div class="tagline" id="pcTagline"></div>
+    <div class="meta" id="pcMeta"></div>
+  </div>
+</div>
+<div class="overlay-card hidden" id="dhikrCard">
+  <div class="box">
+    <img src="logo.png" alt="يقين">
+    <div class="dhikr-text" id="dhikrText"></div>
+    <div class="meta" id="dhikrMeta"></div>
+  </div>
+</div>
+
+<audio id="audio" preload="auto"></audio>
+
+<script>
+// محرك بث «تلفاز يقين المباشر» — نسخة ويب مطابقة لمحرك التطبيق
+// (tv_broadcast.dart + tv_channel.dart): نفس نقطة البداية وجدول
+// البرامج وقواعد تبديل القراء بعد الختمة وخلط التشكيلات شهريًا.
+'use strict';
+
+const YQ_EPOCH = { y: 2025, m: 0, d: 1 }; // 2025-01-01 منتصف ليل محلي
+const AYAH_PAUSE_SEC = 0.7;
+
+function yqPace(kind) {
+  if (kind === 'khatmaMujawwad' || kind === 'khatmaMujawwadMixed') return 0.40;
+  if (kind === 'muallim') return 0.30;
+  return 0.16;
+}
+
+function createBroadcastEngine(data) {
+  const programs = {};
+  for (const p of data.programs) programs[p.id] = p;
+  const surahs = data.surahs; // [{name, ayahs, meccan}]
+  const weights = data.weights;
+  const juzStarts = data.juzStarts; // [[surah, ayah]...]
+  const rubStarts = data.rubStarts;
+  const pools = data.pools;
+  const rareTracks = data.rare;
+  const selectedSurahs = data.selectedSurahs;
+
+  const AYAH_COUNT = 6236;
+  const cumAyahs = [0];
+  for (let s = 0; s < 114; s++) cumAyahs.push(cumAyahs[s] + surahs[s].ayahs);
+
+  function globalAyahIndex(surah, ayah) { return cumAyahs[surah - 1] + ayah; }
+  function surahAyahFromGlobal(g) {
+    g = Math.max(1, Math.min(AYAH_COUNT, g));
+    for (let s = 1; s <= 114; s++) {
+      const c = surahs[s - 1].ayahs;
+      if (g <= c) return [s, g];
+      g -= c;
+    }
+    return [114, 6];
+  }
+  function juzOf(surah, ayah) {
+    const g = globalAyahIndex(surah, ayah);
+    let juz = 1;
+    for (let i = 0; i < juzStarts.length; i++) {
+      if (globalAyahIndex(juzStarts[i][0], juzStarts[i][1]) <= g) juz = i + 1;
+    }
+    return juz;
+  }
+  function rubOf(surah, ayah) {
+    const g = globalAyahIndex(surah, ayah);
+    let rub = 1;
+    for (let i = 0; i < rubStarts.length; i++) {
+      if (globalAyahIndex(rubStarts[i][0], rubStarts[i][1]) <= g) rub = i + 1;
+    }
+    return rub;
+  }
+
+  // ---- الجدول ----
+  function dartWeekday(date) { return ((date.getDay() + 6) % 7) + 1; } // اثنين=1..أحد=7
+  function isRareDay(wd) { return wd === 6 || wd === 1 || wd === 3; } // سبت/اثنين/أربعاء
+  function daySlots(weekday) {
+    const nineAm = isRareDay(weekday) ? 'rare' : (weekday === 5 ? 'kahf' : 'mixed');
+    const tenPm = isRareDay(weekday) ? 'rare' : 'mujawwad';
+    return [
+      [0, 'mixed'], [300, 'juz'], [540, nineAm], [720, 'quarter'],
+      [840, 'murattal'], [900, 'muallim'], [1080, 'mutawatira'],
+      [1140, 'haramain'], [1200, 'baqarah'], [1260, 'mujawwad_mixed'],
+      [1320, tenPm], [1380, 'selected'],
+    ];
+  }
+  function midnightMs(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+  }
+  function slotAt(now) {
+    const slots = daySlots(dartWeekday(now));
+    const mins = now.getHours() * 60 + now.getMinutes();
+    let idx = 0;
+    for (let i = 0; i < slots.length; i++) if (slots[i][0] <= mins) idx = i;
+    const mid = midnightMs(now);
+    const start = mid + slots[idx][0] * 60000;
+    const end = idx + 1 < slots.length
+      ? mid + slots[idx + 1][0] * 60000
+      : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+    return { program: programs[slots[idx][1]], start, end };
+  }
+  function nextSlot(now) {
+    const d = typeof now === 'number' ? new Date(now) : now;
+    return slotAt(new Date(slotAt(d).end + 60000));
+  }
+
+  // ---- زمن البث المتراكم ----
+  const epochMs = new Date(YQ_EPOCH.y, YQ_EPOCH.m, YQ_EPOCH.d).getTime();
+  function programAirtimeAt(programId, tMs) {
+    if (tMs <= epochMs) return 0;
+    let total = 0;
+    let day = epochMs;
+    const t = new Date(tMs);
+    const lastDay = midnightMs(t);
+    while (day <= lastDay) {
+      const slots = daySlots(dartWeekday(new Date(day)));
+      for (let i = 0; i < slots.length; i++) {
+        if (slots[i][1] !== programId) continue;
+        const start = day + slots[i][0] * 60000;
+        const end = i + 1 < slots.length ? day + slots[i + 1][0] * 60000 : day + 86400000;
+        if (end <= epochMs) continue;
+        const from = Math.max(start, epochMs);
+        const to = Math.min(end, tMs);
+        if (to > from) total += (to - from) / 1000;
+      }
+      day += 86400000;
+    }
+    return total;
+  }
+  function wallTimeAtAirtime(programId, airtimeSec) {
+    let remaining = airtimeSec;
+    let day = epochMs;
+    while (true) {
+      const slots = daySlots(dartWeekday(new Date(day)));
+      for (let i = 0; i < slots.length; i++) {
+        if (slots[i][1] !== programId) continue;
+        const start = day + slots[i][0] * 60000;
+        const end = i + 1 < slots.length ? day + slots[i + 1][0] * 60000 : day + 86400000;
+        const dur = (end - start) / 1000;
+        if (remaining < dur) return start + Math.round(remaining * 1000);
+        remaining -= dur;
+      }
+      day += 86400000;
+    }
+  }
+
+  // ---- الوحدات والمدد الافتراضية ----
+  function ayahVirtualSec(kind, surah, ayah) {
+    return weights[surah - 1][ayah - 1] * yqPace(kind) + AYAH_PAUSE_SEC;
+  }
+  function segmentsBetween(fromGlobal, toGlobal) {
+    const out = [];
+    let g = fromGlobal;
+    while (g <= toGlobal) {
+      const [s, a] = surahAyahFromGlobal(g);
+      const end = globalAyahIndex(s, surahs[s - 1].ayahs);
+      const segEnd = Math.min(end, toGlobal);
+      const ea = surahAyahFromGlobal(segEnd)[1];
+      out.push({ surah: s, from: a, to: ea });
+      g = segEnd + 1;
+    }
+    return out;
+  }
+  function cycleUnits(p) {
+    switch (p.kind) {
+      case 'khatmaJuz': {
+        const units = [];
+        for (let j = 1; j <= 30; j++) {
+          const from = globalAyahIndex(juzStarts[j - 1][0], juzStarts[j - 1][1]);
+          const to = j < 30
+            ? globalAyahIndex(juzStarts[j][0], juzStarts[j][1]) - 1
+            : AYAH_COUNT;
+          units.push(segmentsBetween(from, to));
+        }
+        return units;
+      }
+      case 'khatmaQuarter': {
+        const units = [];
+        for (let r = 1; r <= 240; r++) {
+          const from = globalAyahIndex(rubStarts[r - 1][0], rubStarts[r - 1][1]);
+          const to = r < 240
+            ? globalAyahIndex(rubStarts[r][0], rubStarts[r][1]) - 1
+            : AYAH_COUNT;
+          units.push(segmentsBetween(from, to));
+        }
+        return units;
+      }
+      case 'fixedSurah':
+        return [[{ surah: p.fixedSurah, from: 1, to: surahs[p.fixedSurah - 1].ayahs }]];
+      case 'selected':
+        return selectedSurahs.map(s => [{ surah: s, from: 1, to: surahs[s - 1].ayahs }]);
+      default: {
+        const units = [];
+        for (let s = 1; s <= 114; s++) units.push([{ surah: s, from: 1, to: surahs[s - 1].ayahs }]);
+        return units;
+      }
+    }
+  }
+  function segmentSec(kind, seg) {
+    let sum = 0;
+    for (let a = seg.from; a <= seg.to; a++) sum += ayahVirtualSec(kind, seg.surah, a);
+    return sum;
+  }
+  const unitsCache = {}, cycleSecCache = {};
+  function units(p) { return unitsCache[p.id] || (unitsCache[p.id] = cycleUnits(p)); }
+  function cycleDurationSec(p) {
+    if (cycleSecCache[p.id] != null) return cycleSecCache[p.id];
+    let sum = 0;
+    for (const u of units(p)) for (const seg of u) sum += segmentSec(p.kind, seg);
+    return cycleSecCache[p.id] = sum;
+  }
+
+  // ---- القراء والتدوير ----
+  function poolFor(p) {
+    switch (p.kind) {
+      case 'khatmaMujawwad': case 'khatmaMujawwadMixed': return pools.mujawwad;
+      case 'muallim': return pools.muallim;
+      case 'mutawatira': return pools.mutawatira;
+      case 'haramain': return pools.haramain;
+      default: return pools.murattal;
+    }
+  }
+  function monthEpochOf(ms) {
+    const d = new Date(ms);
+    return d.getFullYear() * 12 + d.getMonth();
+  }
+  function monthlyPoolOffset(programId, epoch, poolLength) {
+    if (poolLength <= 1) return 0;
+    let h = 2166136261;
+    for (let i = 0; i < programId.length; i++) {
+      h = Math.imul(h ^ programId.charCodeAt(i), 16777619) & 0x3fffffff;
+    }
+    let step = 37 % poolLength;
+    if (step === 0 || (step + 1) % poolLength === 0) step = 13 % poolLength;
+    if (step === 0) step = 1;
+    return (h + epoch * step) % poolLength;
+  }
+  function pickFromPool(pool, seed, surah) {
+    const names = pool.names;
+    for (let i = 0; i < names.length; i++) {
+      const name = names[(seed + i) % names.length];
+      for (const m of pool.mushafs[name]) {
+        if (m.surahs.includes(surah)) return { name, mushaf: m };
+      }
+    }
+    const first = names[0];
+    return { name: first, mushaf: pool.mushafs[first][0] };
+  }
+  function khatmaItem(p, surah, ayah, cycle, epoch) {
+    const pool = poolFor(p);
+    const ayahCount = surahs[surah - 1].ayahs;
+    const g = globalAyahIndex(surah, ayah);
+    let endGlobal = globalAyahIndex(surah, ayahCount);
+    let seed = cycle * 114 + (surah - 1);
+    if (p.kind === 'khatmaJuz') {
+      const juz = juzOf(surah, ayah);
+      seed = cycle * 30 + (juz - 1);
+      const nextStart = juz < 30
+        ? globalAyahIndex(juzStarts[juz][0], juzStarts[juz][1])
+        : AYAH_COUNT + 1;
+      endGlobal = Math.max(g, Math.min(nextStart - 1, globalAyahIndex(surah, ayahCount)));
+    } else if (p.kind === 'khatmaQuarter') {
+      const rub = rubOf(surah, ayah);
+      seed = cycle * 240 + (rub - 1);
+      const nextStart = rub < 240
+        ? globalAyahIndex(rubStarts[rub][0], rubStarts[rub][1])
+        : AYAH_COUNT + 1;
+      endGlobal = Math.max(g, Math.min(nextStart - 1, globalAyahIndex(surah, ayahCount)));
+    } else if (p.kind === 'khatmaMurattal' || p.kind === 'khatmaMujawwad') {
+      seed = cycle;
+    }
+    seed += monthlyPoolOffset(p.id, epoch, pool.names.length);
+    const endAyah = surahAyahFromGlobal(endGlobal)[1];
+    const pick = pickFromPool(pool, seed, surah);
+    return { reciter: pick.name, mushaf: pick.mushaf, surah, fromAyah: ayah, toAyah: endAyah };
+  }
+  function fixedSurahItem(p, cycle, epoch) {
+    const surah = p.fixedSurah;
+    const seed = cycle + monthlyPoolOffset(p.id, epoch, pools.murattal.names.length);
+    const pick = pickFromPool(pools.murattal, seed, surah);
+    return { reciter: pick.name, mushaf: pick.mushaf, surah, fromAyah: 1, toAyah: surahs[surah - 1].ayahs };
+  }
+  function selectedItem(cycleCounter, epoch) {
+    const idx = cycleCounter % selectedSurahs.length;
+    const surah = selectedSurahs[idx];
+    const seed = cycleCounter + monthlyPoolOffset('selected', epoch, pools.murattal.names.length);
+    const pick = pickFromPool(pools.murattal, seed, surah);
+    return { reciter: pick.name, mushaf: pick.mushaf, surah, fromAyah: 1, toAyah: surahs[surah - 1].ayahs };
+  }
+  function rareMonthOffset(epoch, length) { return length <= 1 ? 0 : (epoch * 37) % length; }
+  function rareTrackVirtualSec(t) { return t.dur > 0 ? t.dur : 600; }
+
+  // ---- موضع البث ----
+  function broadcastPositionAt(nowMs) {
+    const slot = slotAt(new Date(nowMs));
+    const p = slot.program;
+    const airtime = programAirtimeAt(p.id, nowMs);
+
+    if (p.kind === 'rare') {
+      if (!rareTracks.length) {
+        return { program: p, slot, cycle: 0, unitIndex: 0, unitStart: slot.start, ayah: 1, reciterName: '' };
+      }
+      let cycleSec = 0;
+      for (const t of rareTracks) cycleSec += rareTrackVirtualSec(t);
+      const cycle = cycleSec <= 0 ? 0 : Math.floor(airtime / cycleSec);
+      let pos = airtime - cycle * cycleSec;
+      let idx = 0;
+      let dur = rareTrackVirtualSec(rareTracks[0]);
+      while (pos >= dur && idx < rareTracks.length - 1) {
+        pos -= dur; idx++; dur = rareTrackVirtualSec(rareTracks[idx]);
+      }
+      const unitStart = wallTimeAtAirtime(p.id, airtime - pos);
+      const shown = rareTracks[(idx + rareMonthOffset(monthEpochOf(unitStart), rareTracks.length)) % rareTracks.length];
+      return {
+        program: p, slot, cycle, unitIndex: idx, unitStart,
+        rareTrack: shown, rareIndex: idx,
+        offsetInTrackSec: pos, trackDurationSec: dur,
+        ayah: 1, reciterName: shown.reciter,
+        segmentFraction: dur <= 0 ? 0 : Math.max(0, Math.min(1, pos / dur)),
+      };
+    }
+
+    const us = units(p);
+    const cycleSec = cycleDurationSec(p);
+    const cycle = cycleSec <= 0 ? 0 : Math.floor(airtime / cycleSec);
+    let pos = airtime - cycle * cycleSec;
+
+    let unitIndex = 0, segIndex = 0, unitStartPos = 0;
+    outer:
+    for (let u = 0; u < us.length; u++) {
+      let unitSec = 0;
+      for (const seg of us[u]) unitSec += segmentSec(p.kind, seg);
+      if (pos < unitSec) {
+        unitIndex = u;
+        unitStartPos = airtime - pos;
+        for (let s = 0; s < us[u].length; s++) {
+          const ss = segmentSec(p.kind, us[u][s]);
+          if (pos < ss) { segIndex = s; break outer; }
+          pos -= ss;
+        }
+        break;
+      }
+      pos -= unitSec;
+    }
+    const unitStart = wallTimeAtAirtime(p.id, unitStartPos);
+    const seg = us[unitIndex][segIndex];
+    const segSec = segmentSec(p.kind, seg);
+
+    let ayah = seg.to;
+    let acc = 0;
+    for (let a = seg.from; a <= seg.to; a++) {
+      const d = ayahVirtualSec(p.kind, seg.surah, a);
+      if (pos < acc + d) { ayah = a; break; }
+      acc += d;
+    }
+
+    const epoch = monthEpochOf(unitStart);
+    let item;
+    if (p.kind === 'fixedSurah') {
+      item = fixedSurahItem(p, cycle, epoch);
+    } else if (p.kind === 'selected') {
+      item = selectedItem(cycle * selectedSurahs.length + unitIndex, epoch);
+    } else {
+      item = khatmaItem(p, seg.surah, seg.from, cycle, epoch);
+    }
+
+    return {
+      program: p, slot, cycle, unitIndex, unitStart, item, ayah,
+      offsetInSegmentSec: pos, segmentDurationSec: segSec,
+      reciterName: item.reciter,
+      segmentFraction: segSec <= 0 ? 0 : Math.max(0, Math.min(1, pos / segSec)),
+    };
+  }
+
+  function khatmaPositionLabel(p, surah, ayah) {
+    if (p.kind === 'khatmaQuarter') return 'الربع ' + rubOf(surah, ayah) + ' من 240';
+    return 'الجزء ' + juzOf(surah, ayah) + ' من 30';
+  }
+
+  function segmentKey(pos) {
+    if (pos.rareTrack) return pos.program.id + '|' + pos.cycle + '|' + pos.unitIndex + '|' + pos.rareTrack.url;
+    if (!pos.item) return pos.program.id + '|empty';
+    return pos.program.id + '|' + pos.cycle + '|' + pos.unitIndex + '|' +
+      pos.item.surah + '|' + pos.item.fromAyah + '|' + pos.item.toAyah + '|' + pos.item.reciter;
+  }
+
+  // كسور أوزان الآيات داخل سورة (للتتبع التقريبي وضبط الموضع).
+  function ayahStartFraction(surah, ayah) {
+    const w = weights[surah - 1];
+    let total = 0; for (const x of w) total += x;
+    if (total <= 0) return 0;
+    let before = 0;
+    for (let i = 0; i < ayah - 1 && i < w.length; i++) before += w[i];
+    return Math.max(0, Math.min(1, before / total));
+  }
+  function ayahEndFraction(surah, ayah) {
+    return ayah >= weights[surah - 1].length ? 1.0 : ayahStartFraction(surah, ayah + 1);
+  }
+  function ayahAtFraction(surah, fraction) {
+    const w = weights[surah - 1];
+    let total = 0; for (const x of w) total += x;
+    if (total <= 0) return 1;
+    let acc = 0;
+    const target = Math.max(0, Math.min(1, fraction)) * total;
+    for (let i = 0; i < w.length; i++) {
+      acc += w[i];
+      if (target < acc) return i + 1;
+    }
+    return w.length;
+  }
+
+  return {
+    programs, surahs, broadcastPositionAt, slotAt, nextSlot, daySlots,
+    khatmaPositionLabel, segmentKey, ayahStartFraction, ayahEndFraction,
+    ayahAtFraction, juzOf, rubOf, dartWeekday,
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { createBroadcastEngine };
+}
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var audio = $('audio');
+  var engine = null, data = null, quranText = null, jalalayn = null;
+  var started = false, userPaused = false, advancing = false;
+  var curKey = null, curPos = null, curTimings = null, curFrom = 1, curTo = 1, curSurah = 0;
+  var dhikrIndex = 0, lastPrayerKey = '';
+  var timingsCache = {};
+  var prayer = null; // {name, timeMs, list}
+
+  function toArabicIndic(n) {
+    return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
+  function pad3(n) { return String(n).padStart(3, '0'); }
+  function fmtClock(ms) {
+    var d = new Date(ms);
+    var h = d.getHours(), m = d.getMinutes();
+    var suffix = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return String(h12).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ' ' + suffix;
+  }
+  function fmtCountdown(ms) {
+    if (ms < 0) ms = 0;
+    var s = Math.floor(ms / 1000);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+
+  // ---------- مواقيت الصلاة (طريقة الهيئة المصرية، حساب محلي) ----------
+  function prayerTimes(date, lat, lng, tzHours) {
+    var D = Math.PI / 180;
+    function fix(a) { a = a % 360; return a < 0 ? a + 360 : a; }
+    function dsin(d) { return Math.sin(d * D); }
+    function dcos(d) { return Math.cos(d * D); }
+    function dtan(d) { return Math.tan(d * D); }
+    function darcsin(x) { return Math.asin(x) / D; }
+    function darccos(x) { return Math.acos(x) / D; }
+    function darctan2(y, x) { return Math.atan2(y, x) / D; }
+    function darccot(x) { return Math.atan(1 / x) / D; }
+    var year = date.getFullYear(), month = date.getMonth() + 1, day = date.getDate();
+    var jd = (function () {
+      var y = year, m = month;
+      if (m <= 2) { y -= 1; m += 12; }
+      var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + B - 1524.5;
+    })() - lng / (15 * 24);
+    function sunPos(jd) {
+      var Dd = jd - 2451545.0;
+      var g = fix(357.529 + 0.98560028 * Dd);
+      var q = fix(280.459 + 0.98564736 * Dd);
+      var L = fix(q + 1.915 * dsin(g) + 0.020 * dsin(2 * g));
+      var e = 23.439 - 0.00000036 * Dd;
+      var RA = darctan2(dcos(e) * dsin(L), dcos(L)) / 15;
+      var eqt = q / 15 - fix(RA * 15) / 15;
+      if (eqt > 12) eqt -= 24;
+      var decl = darcsin(dsin(e) * dsin(L));
+      return { decl: decl, eqt: eqt };
+    }
+    var sp = sunPos(jd);
+    var dhuhr = 12 + tzHours - lng / 15 - sp.eqt;
+    function hourAngle(angle) {
+      var cosH = (-dsin(angle) - dsin(sp.decl) * dsin(lat)) / (dcos(sp.decl) * dcos(lat));
+      cosH = Math.max(-1, Math.min(1, cosH));
+      return darccos(cosH) / 15;
+    }
+    function asrTime() {
+      var angle = -darccot(1 + dtan(Math.abs(lat - sp.decl)));
+      return dhuhr + hourAngle(angle);
+    }
+    var times = {
+      fajr: dhuhr - hourAngle(19.5),
+      sunrise: dhuhr - hourAngle(0.833),
+      dhuhr: dhuhr,
+      asr: asrTime(),
+      maghrib: dhuhr + hourAngle(0.833),
+      isha: dhuhr + hourAngle(17.5),
+    };
+    var out = {};
+    for (var k in times) {
+      var t = times[k];
+      var hh = Math.floor(t), mm = Math.floor((t - hh) * 60), ss = Math.floor(((t - hh) * 60 - mm) * 60);
+      out[k] = new Date(year, month - 1, day, hh, mm, ss).getTime();
+    }
+    return out;
+  }
+  var PRAYER_NAMES = { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+  function computePrayer(nowMs) {
+    var coords = window.__yqCoords || { lat: 30.0444, lng: 31.2357 };
+    var tz = -new Date(nowMs).getTimezoneOffset() / 60;
+    var today = prayerTimes(new Date(nowMs), coords.lat, coords.lng, tz);
+    var list = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].map(function (k) {
+      return { key: k, name: PRAYER_NAMES[k], time: today[k] };
+    });
+    var next = null;
+    for (var i = 0; i < list.length; i++) if (list[i].time > nowMs) { next = list[i]; break; }
+    if (!next) {
+      var tomorrow = prayerTimes(new Date(nowMs + 86400000), coords.lat, coords.lng, tz);
+      next = { key: 'fajr', name: PRAYER_NAMES.fajr, time: tomorrow.fajr };
+    }
+    // الصلاة الجارية الآن (لتنبيه الأذان): آخر وقت دخل خلال 25 ثانية.
+    var entered = null;
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].key !== 'sunrise' && nowMs >= list[j].time && nowMs < list[j].time + 25000) entered = list[j];
+    }
+    return { next: next, entered: entered };
+  }
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      window.__yqCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    }, function () {}, { timeout: 4000 });
+  }
+
+  // ---------- التوقيتات ----------
+  function buildTimings(map, ayahCount) {
+    var starts = [], ends = [];
+    for (var a = 1; a <= ayahCount; a++) {
+      if (!map[a]) return null;
+      starts.push(map[a][0]); ends.push(map[a][1]);
+    }
+    var prevEnd = -1;
+    for (var i = 0; i < ayahCount; i++) {
+      if (starts[i] < 0 || ends[i] <= starts[i] || starts[i] < prevEnd) return null;
+      prevEnd = ends[i];
+    }
+    return { starts: starts, ends: ends };
+  }
+  function timingsValidFor(t, ayahCount, durationMs) {
+    if (!t || t.starts.length !== ayahCount) return false;
+    if (durationMs) {
+      var diff = Math.abs(durationMs - t.ends[t.ends.length - 1]);
+      var tol = Math.max(3000, durationMs * 0.02);
+      if (diff > tol) return false;
+    }
+    return true;
+  }
+  function ayahAtMs(t, ms) {
+    for (var i = 0; i < t.starts.length; i++) if (ms < t.ends[i]) return i + 1;
+    return t.starts.length;
+  }
+  function fetchJson(url) {
+    return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function loadTimings(mushaf, surah, ayahCount) {
+    var key = (mushaf.key || mushaf.code || '') + '_' + surah;
+    if (timingsCache[key]) return Promise.resolve(timingsCache[key]);
+    var p = Promise.resolve(null);
+    if (mushaf.v4 && mushaf.code) {
+      p = fetchJson('https://api.mp3quran.net/v4/recitations/' + mushaf.code + '/surahs/' + surah + '/ayah-timings')
+        .then(function (d) {
+          if (!d || !d.data || !Array.isArray(d.data.ayahs)) return null;
+          var map = {};
+          d.data.ayahs.forEach(function (e) { if (e[0] >= 1) map[e[0]] = [e[1], e[2]]; });
+          return buildTimings(map, ayahCount);
+        });
+    }
+    return p.then(function (t) {
+      if (t) return t;
+      if (mushaf.v3) {
+        return fetchJson('https://www.mp3quran.net/api/v3/ayat_timing?read=' + mushaf.v3 + '&sura=' + surah + '&lang=ar')
+          .then(function (d) {
+            if (!Array.isArray(d)) return null;
+            var map = {};
+            d.forEach(function (e) { if (e.ayah >= 1) map[e.ayah] = [e.start_time, e.end_time]; });
+            return buildTimings(map, ayahCount);
+          });
+      }
+      return null;
+    }).then(function (t) {
+      if (t) return t;
+      if (mushaf.gen && mushaf.gen.indexOf(surah) >= 0) {
+        return fetchJson('timings/' + mushaf.key + '_' + pad3(surah) + '.json')
+          .then(function (d) {
+            if (!Array.isArray(d)) return null;
+            var map = {};
+            d.forEach(function (e) { if (e[0] >= 1) map[e[0]] = [e[1], e[2]]; });
+            return buildTimings(map, ayahCount);
+          });
+      }
+      return null;
+    }).then(function (t) { timingsCache[key] = t; return t; });
+  }
+
+  // ---------- العرض ----------
+  function surahDisplayName(s) {
+    var n = engine.surahs[s - 1].name.replace(/[ٱٰ]/g, 'ا');
+    return 'سورة ' + n.replace(/^سورة\s*/, '');
+  }
+  function renderStatic(pos) {
+    var p = pos.program;
+    $('programPill').textContent = p.name;
+    var rare = pos.rareTrack;
+    if (rare) {
+      $('positionPill').textContent = 'تلاوات نادرة';
+      $('reciterCapsule').textContent = rare.reciter;
+      $('surahName').textContent = rare.title;
+      $('ayahText').innerHTML = '<span style="font-family:Cairo,sans-serif;font-size:22px;font-weight:800">تلاوة نادرة من كنوز كبار القراء</span>';
+      $('positionLine').textContent = rare.title;
+      $('meaningsBox').classList.add('hidden');
+      $('infoSurah').textContent = 'تلاوات نادرة';
+      $('infoSurahSub').textContent = rare.title;
+      $('infoRiwaya').textContent = rare.reciter;
+      $('infoTracking').textContent = 'تلاوة كاملة';
+      return;
+    }
+    $('meaningsBox').classList.remove('hidden');
+    var item = pos.item;
+    $('positionPill').textContent = engine.khatmaPositionLabel(p, item.surah, pos.ayah);
+    $('reciterCapsule').textContent = item.reciter;
+    $('surahName').textContent = surahDisplayName(item.surah);
+    $('infoSurah').textContent = surahDisplayName(item.surah);
+    $('infoSurahSub').textContent = 'السورة ' + item.surah + ' · ' + (engine.surahs[item.surah - 1].meccan ? 'مكية' : 'مدنية');
+    $('infoRiwaya').textContent = item.mushaf.label;
+  }
+  function renderAyah(ayah) {
+    var pos = curPos;
+    if (!pos || pos.rareTrack) return;
+    var item = pos.item;
+    var text = (quranText && quranText[item.surah - 1] && quranText[item.surah - 1][ayah - 1]) || '';
+    $('ayahText').innerHTML = '';
+    var span = document.createElement('span');
+    span.textContent = text;
+    var num = document.createElement('span');
+    num.className = 'ayah-num';
+    num.textContent = '﴿' + toArabicIndic(ayah) + '﴾';
+    $('ayahText').appendChild(span);
+    $('ayahText').appendChild(num);
+    var ayahCount = engine.surahs[item.surah - 1].ayahs;
+    $('positionLine').textContent = surahDisplayName(item.surah) + ' — الآية ' + ayah + ' من ' + ayahCount +
+      ' · ' + engine.khatmaPositionLabel(pos.program, item.surah, ayah);
+    $('positionPill').textContent = engine.khatmaPositionLabel(pos.program, item.surah, ayah);
+    var m = (jalalayn && jalalayn[item.surah - 1] && jalalayn[item.surah - 1][ayah - 1]) || '';
+    $('meaningsText').textContent = m;
+    $('meaningsBox').classList.toggle('hidden', !m);
+  }
+  function renderNowNext(nowMs) {
+    var pos = engine.broadcastPositionAt(nowMs);
+    var next = engine.nextSlot(nowMs);
+    var npos = engine.broadcastPositionAt(next.start);
+    function line(p, pr) {
+      var s = pr.name;
+      if (p.rareTrack) return s + ' — ' + p.rareTrack.title + ' · ' + p.rareTrack.reciter;
+      return s + ' — ' + surahDisplayName(p.item.surah) + ' · ' + p.item.reciter;
+    }
+    $('nowLine').textContent = line(pos, pos.program);
+    $('nextLine').textContent = line(npos, next.program) + ' · ' + fmtClock(next.start);
+  }
+  function renderToday(nowMs) {
+    var now = new Date(nowMs);
+    var slots = engine.daySlots(engine.dartWeekday(now));
+    var cur = engine.slotAt(now);
+    var html = '';
+    slots.forEach(function (sl, i) {
+      var start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() + sl[0] * 60000;
+      var pos = engine.broadcastPositionAt(start);
+      var isNow = cur.program.id === sl[1] && cur.start === start;
+      html += '<div class="slot-row' + (isNow ? ' now' : '') + '">' +
+        '<span class="time">' + fmtClock(start) + '</span>' +
+        '<span class="prog">' + engine.programs[sl[1]].name + '</span>' +
+        '<span class="rec">' + (pos.reciterName || '') + '</span>' +
+        (isNow ? '<span class="now-tag">مباشر الآن</span>' : '') + '</div>';
+    });
+    $('todaySlots').innerHTML = html;
+  }
+  function renderWeek(nowMs) {
+    var now = new Date(nowMs);
+    var todayWd = engine.dartWeekday(now);
+    var dayNames = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+    // أعمدة من السبت إلى الجمعة (weekday: سبت=6، أحد=7، اثنين=1...)
+    var cols = [6, 7, 1, 2, 3, 4, 5];
+    var periods = [300, 540, 900, 1140, 1320];
+    var html = '<div class="cell head"></div>';
+    cols.forEach(function (wd, i) {
+      html += '<div class="cell head' + (wd === todayWd ? ' today' : '') + '">' + dayNames[i] + '</div>';
+    });
+    periods.forEach(function (mins) {
+      html += '<div class="cell head"><span class="t">' + fmtClock(new Date(2026, 0, 1, Math.floor(mins / 60), mins % 60).getTime()) + '</span></div>';
+      cols.forEach(function (wd) {
+        var slots = engine.daySlots(wd);
+        var prog = null;
+        slots.forEach(function (sl) { if (sl[0] <= mins) prog = sl[1]; });
+        html += '<div class="cell' + (wd === todayWd ? ' today' : '') + '">' + engine.programs[prog].name + '</div>';
+      });
+    });
+    $('weekGrid').innerHTML = html;
+    $('dailyFixed').innerHTML =
+      '<b>برامج يومية ثابتة:</b> ختمة الأجزاء 5:00 ص · ختمة الأرباع 12:00 م · الختمات المرتلة 2:00 م · ' +
+      'المصحف المعلم 3:00 ع · الروايات المتواترة 6:00 م · تلاوات من الحرمين 7:00 م · سورة البقرة 8:00 م · ' +
+      'الختمة المنوعة المجودة 9:00 م · تلاوات مختارة 11:00 م · سورة الكهف الجمعة 9:00 ص · ' +
+      'تلاوات نادرة السبت والاثنين والأربعاء 9:00 ص و10:00 م';
+  }
+
+  // ---------- التشغيل ----------
+  function surahUrl(mushaf, surah) { return mushaf.server + pad3(surah) + '.mp3'; }
+  function expectedSeekSec(pos, durationSec) {
+    if (pos.rareTrack) return durationSec * pos.segmentFraction;
+    var item = pos.item;
+    if (curTimings) {
+      var segStart = curTimings.starts[item.fromAyah - 1];
+      var segEnd = curTimings.ends[item.toAyah - 1];
+      return (segStart + (segEnd - segStart) * pos.segmentFraction) / 1000;
+    }
+    var f = engine.ayahStartFraction(item.surah, item.fromAyah) +
+      (engine.ayahEndFraction(item.surah, item.toAyah) - engine.ayahStartFraction(item.surah, item.fromAyah)) * pos.segmentFraction;
+    return durationSec * f;
+  }
+  function playPosition(pos, showCard) {
+    curPos = pos;
+    curKey = engine.segmentKey(pos);
+    renderStatic(pos);
+    renderNowNext(Date.now());
+    if (showCard) showProgramCard(pos);
+    var url, ayahCount = 0;
+    if (pos.rareTrack) {
+      url = pos.rareTrack.url;
+      curTimings = null; curSurah = 0;
+    } else {
+      url = surahUrl(pos.item.mushaf, pos.item.surah);
+      ayahCount = engine.surahs[pos.item.surah - 1].ayahs;
+      curFrom = pos.item.fromAyah; curTo = pos.item.toAyah; curSurah = pos.item.surah;
+      renderAyah(pos.ayah);
+    }
+    $('errorNote').classList.add('hidden');
+    var timingsPromise = pos.rareTrack
+      ? Promise.resolve(null)
+      : loadTimings(pos.item.mushaf, pos.item.surah, ayahCount);
+    audio.src = url;
+    audio.load();
+    var onMeta = function () {
+      audio.removeEventListener('loadedmetadata', onMeta);
+      timingsPromise.then(function (t) {
+        curTimings = timingsValidFor(t, ayahCount, audio.duration * 1000) ? t : null;
+        $('infoTracking').textContent = pos.rareTrack ? 'تلاوة كاملة' : (curTimings ? 'تتبع دقيق' : 'تتبع تقريبي');
+        try { audio.currentTime = expectedSeekSec(pos, audio.duration); } catch (e) {}
+        if (started && !userPaused) audio.play().catch(function () {});
+      });
+    };
+    audio.addEventListener('loadedmetadata', onMeta);
+    if (started && !userPaused) audio.play().catch(function () {});
+  }
+  function resync(fromFinish) {
+    if (advancing) return;
+    advancing = true;
+    var now = Date.now();
+    var pos = engine.broadcastPositionAt(now);
+    var key = engine.segmentKey(pos);
+    var programChanged = curPos && pos.program.id !== curPos.program.id;
+    if (!programChanged && key === curKey && !fromFinish) { curPos = pos; advancing = false; return; }
+    var surahChanged = pos.item && curPos && curPos.item && pos.item.surah !== curPos.item.surah;
+    var done = function () { playPosition(pos, programChanged); advancing = false; };
+    if (surahChanged && !programChanged && started) {
+      dhikrIndex = (dhikrIndex + 1) % data.interstitials.length;
+      showDhikr(pos);
+      setTimeout(function () { $('dhikrCard').classList.add('hidden'); done(); }, 3500);
+    } else {
+      done();
+    }
+  }
+  function showProgramCard(pos) {
+    var p = pos.program;
+    $('pcName').textContent = p.name;
+    $('pcTagline').textContent = p.tagline;
+    var meta = p.scheduleLabel;
+    if (pos.rareTrack) meta += '<br>' + pos.rareTrack.title + ' · ' + pos.rareTrack.reciter;
+    else meta += '<br>' + surahDisplayName(pos.item.surah) + ' · ' + pos.item.reciter;
+    $('pcMeta').innerHTML = meta;
+    $('programCard').classList.remove('hidden');
+    setTimeout(function () { $('programCard').classList.add('hidden'); }, 4000);
+  }
+  function showDhikr(nextPos) {
+    var d = data.interstitials[dhikrIndex];
+    $('dhikrText').textContent = d.text;
+    var next = nextPos.rareTrack ? nextPos.rareTrack.title : surahDisplayName(nextPos.item.surah) + ' — ' + nextPos.item.reciter;
+    $('dhikrMeta').innerHTML = d.src + '<br>التالي بعد قليل: ' + next;
+    $('dhikrCard').classList.remove('hidden');
+  }
+
+  audio.addEventListener('timeupdate', function () {
+    if (!curPos || !started) return;
+    var ms = audio.currentTime * 1000;
+    if (curPos.rareTrack) {
+      if (audio.duration) $('progressFill').style.width = (audio.currentTime / audio.duration * 100) + '%';
+      return;
+    }
+    var ayah;
+    if (curTimings) {
+      ayah = ayahAtMs(curTimings, ms);
+      if (ms >= curTimings.ends[curTo - 1]) { resync(true); return; }
+    } else if (audio.duration) {
+      var f = audio.currentTime / audio.duration;
+      ayah = engine.ayahAtFraction(curSurah, f);
+      if (f >= engine.ayahEndFraction(curSurah, curTo)) { resync(true); return; }
+    }
+    if (ayah) {
+      ayah = Math.max(curFrom, Math.min(curTo, ayah));
+      if (ayah !== curPos.ayah) { curPos.ayah = ayah; renderAyah(ayah); }
+      if (audio.duration) {
+        var frac = curTimings
+          ? (ms - curTimings.starts[curFrom - 1]) / (curTimings.ends[curTo - 1] - curTimings.starts[curFrom - 1])
+          : audio.currentTime / audio.duration;
+        $('progressFill').style.width = (Math.max(0, Math.min(1, frac)) * 100) + '%';
+      }
+    }
+  });
+  audio.addEventListener('ended', function () { resync(true); });
+  audio.addEventListener('error', function () {
+    if (!started) return;
+    $('errorNote').classList.remove('hidden');
+    setTimeout(function () { resync(true); }, 5000);
+  });
+
+  function tick() {
+    var now = Date.now();
+    $('infoClock').textContent = fmtClock(now);
+    prayer = computePrayer(now);
+    $('infoPrayerLbl').textContent = 'باقي على صلاة ' + prayer.next.name;
+    $('infoCountdown').textContent = fmtCountdown(prayer.next.time - now);
+    if (prayer.entered && lastPrayerKey !== prayer.entered.key + prayer.entered.time) {
+      lastPrayerKey = prayer.entered.key + prayer.entered.time;
+      $('adhanBanner').textContent = 'حان الآن وقت صلاة ' + prayer.entered.name;
+      $('adhanBanner').classList.remove('hidden');
+      setTimeout(function () { $('adhanBanner').classList.add('hidden'); }, 25000);
+    }
+    var pos = engine.broadcastPositionAt(now);
+    if (!started) {
+      // قبل التشغيل: الشاشة تعرض موضع البث الحالي حيًا.
+      if (engine.segmentKey(pos) !== curKey) { curPos = pos; curKey = engine.segmentKey(pos); renderStatic(pos); if (!pos.rareTrack) renderAyah(pos.ayah); }
+      else if (!pos.rareTrack && pos.ayah !== curPos.ayah) { curPos = pos; renderAyah(pos.ayah); }
+      renderNowNext(now);
+      return;
+    }
+    if (engine.segmentKey(pos) !== curKey) { resync(false); renderToday(now); return; }
+    curPos = pos;
+    // تصحيح الانحراف عن موضع البث الحي.
+    if (!userPaused && !audio.paused && audio.readyState >= 3 && !audio.seeking && audio.duration) {
+      var expected = expectedSeekSec(pos, audio.duration);
+      if (Math.abs(audio.currentTime - expected) > 4) {
+        try { audio.currentTime = expected; } catch (e) {}
+      }
+    }
+  }
+
+  // ---------- أزرار ----------
+  $('startBtn').addEventListener('click', function () {
+    started = true; userPaused = false;
+    $('startOverlay').classList.add('hidden');
+    $('playerBar').classList.remove('hidden');
+    $('playBtn').textContent = '⏸';
+    playPosition(engine.broadcastPositionAt(Date.now()), true);
+  });
+  $('playBtn').addEventListener('click', function () {
+    if (audio.paused) {
+      userPaused = false;
+      resync(false);
+      audio.play().catch(function () {});
+      $('playBtn').textContent = '⏸';
+    } else {
+      userPaused = true;
+      audio.pause();
+      $('playBtn').textContent = '▶';
+    }
+  });
+  $('liveBtn').addEventListener('click', function () {
+    userPaused = false;
+    $('playBtn').textContent = '⏸';
+    playPosition(engine.broadcastPositionAt(Date.now()), false);
+  });
+  $('muteBtn').addEventListener('click', function () {
+    audio.muted = !audio.muted;
+    $('muteBtn').textContent = audio.muted ? '🔇' : '🔊';
+  });
+  $('shareBtn').addEventListener('click', function () {
+    var pos = engine.broadcastPositionAt(Date.now());
+    var text = 'تلفاز يقين المباشر — قناة يقين للقرآن الكريم\nالآن: ' + pos.program.name +
+      (pos.rareTrack ? ' — ' + pos.rareTrack.title : ' — ' + surahDisplayName(pos.item.surah)) +
+      ' بصوت ' + pos.reciterName + '\nاستمع للبث المباشر:';
+    var url = 'https://hossamelramly3-gif.github.io/live/';
+    if (navigator.share) {
+      navigator.share({ title: 'تلفاز يقين المباشر', text: text, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + '\n' + url).then(function () {
+        $('shareBtn').textContent = '✓';
+        setTimeout(function () { $('shareBtn').textContent = '⤴'; }, 2000);
+      });
+    }
+  });
+
+  // ---------- التحميل ----------
+  Promise.all([
+    fetchJson('live_data.json'),
+    fetchJson('quran_text.json'),
+    fetchJson('jalalayn.json'),
+  ]).then(function (res) {
+    data = res[0]; quranText = res[1]; jalalayn = res[2];
+    if (!data) { $('loading').textContent = 'تعذّر تحميل بيانات البث — حدّث الصفحة'; return; }
+    engine = createBroadcastEngine(data);
+    $('loading').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    var now = Date.now();
+    curPos = engine.broadcastPositionAt(now);
+    curKey = engine.segmentKey(curPos);
+    renderStatic(curPos);
+    if (!curPos.rareTrack) renderAyah(curPos.ayah);
+    renderNowNext(now);
+    renderToday(now);
+    renderWeek(now);
+    setInterval(tick, 1000);
+    tick();
+  });
+})();
+</script>
+</body>
+</html>
