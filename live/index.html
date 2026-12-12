@@ -147,10 +147,10 @@
   .slot-row .prog { font-weight: 800; flex: 1; }
   .slot-row .rec { color: rgba(255,255,255,.7); font-size: 12.5px; font-weight: 700; }
   .slot-row .now-tag { background: #C62828; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 900; flex: none; }
-  .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+  .week-grid { display: grid; grid-template-columns: 48px repeat(7, 1fr); gap: 4px; margin-top: 8px; }
   .week-grid .cell {
     background: rgba(255,255,255,.06); border: 1px solid rgba(215,173,87,.3); border-radius: 10px;
-    padding: 6px 3px; font-size: 10.5px; font-weight: 700; text-align: center; line-height: 1.5; min-height: 52px;
+    padding: 5px 2px; font-size: 10px; font-weight: 700; text-align: center; line-height: 1.5; min-height: 52px;
     display: flex; flex-direction: column; justify-content: center;
   }
   .week-grid .cell.today { background: #413064; border-color: var(--gold); color: #fff; }
@@ -782,7 +782,7 @@ if (typeof module !== 'undefined' && module.exports) {
   var PRAYER_NAMES = { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
   function computePrayer(nowMs) {
     var coords = window.__yqCoords || { lat: 30.0444, lng: 31.2357 };
-    var tz = -new Date(nowMs).getTimezoneOffset() / 60;
+    var tz = cairoOffsetHours();
     var today = prayerTimes(new Date(nowMs), coords.lat, coords.lng, tz);
     var list = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].map(function (k) {
       return { key: k, name: PRAYER_NAMES[k], time: today[k] };
@@ -906,6 +906,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('infoSurah').textContent = surahDisplayName(item.surah);
     $('infoSurahSub').textContent = 'السورة ' + item.surah + ' · ' + (engine.surahs[item.surah - 1].meccan ? 'مكية' : 'مدنية');
     $('infoRiwaya').textContent = item.mushaf.label;
+    $('infoTracking').textContent = 'تتبع الآية';
   }
   function renderAyah(ayah) {
     var pos = curPos;
@@ -985,6 +986,26 @@ if (typeof module !== 'undefined' && module.exports) {
       'تلاوات نادرة السبت والاثنين والأربعاء 9:00 ص و10:00 م';
   }
 
+
+  // ---------- توقيت القاهرة ----------
+  // القناة تبث بتوقيت القاهرة أينما فتحها الزائر، فتطابق موضع التطبيق في مصر
+  function cairoParts(ms) {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date(ms));
+    var o = {};
+    p.forEach(function (x) { o[x.type] = x.value; });
+    return { y: +o.year, mo: +o.month, d: +o.day, h: (+o.hour) % 24, mi: +o.minute, s: +o.second };
+  }
+  function cairoNowMs() {
+    var real = Date.now();
+    var c = cairoParts(real);
+    return new Date(c.y, c.mo - 1, c.d, c.h, c.mi, c.s).getTime();
+  }
+  function cairoOffsetHours() {
+    var real = Date.now();
+    var c = cairoParts(real);
+    return Math.round((Date.UTC(c.y, c.mo - 1, c.d, c.h, c.mi, c.s) - real) / 3600000);
+  }
+
   // ---------- التشغيل ----------
   function surahUrl(mushaf, surah) { return mushaf.server + pad3(surah) + '.mp3'; }
   function expectedSeekSec(pos, durationSec) {
@@ -1003,7 +1024,7 @@ if (typeof module !== 'undefined' && module.exports) {
     curPos = pos;
     curKey = engine.segmentKey(pos);
     renderStatic(pos);
-    renderNowNext(Date.now());
+    renderNowNext(cairoNowMs());
     if (showCard) showProgramCard(pos);
     var url, ayahCount = 0;
     if (pos.rareTrack) {
@@ -1036,7 +1057,7 @@ if (typeof module !== 'undefined' && module.exports) {
   function resync(fromFinish) {
     if (advancing) return;
     advancing = true;
-    var now = Date.now();
+    var now = cairoNowMs();
     var pos = engine.broadcastPositionAt(now);
     var key = engine.segmentKey(pos);
     var programChanged = curPos && pos.program.id !== curPos.program.id;
@@ -1105,7 +1126,7 @@ if (typeof module !== 'undefined' && module.exports) {
   });
 
   function tick() {
-    var now = Date.now();
+    var now = cairoNowMs();
     $('infoClock').textContent = fmtClock(now);
     prayer = computePrayer(now);
     $('infoPrayerLbl').textContent = 'باقي على صلاة ' + prayer.next.name;
@@ -1141,7 +1162,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('startOverlay').classList.add('hidden');
     $('playerBar').classList.remove('hidden');
     $('playBtn').textContent = '⏸';
-    playPosition(engine.broadcastPositionAt(Date.now()), true);
+    playPosition(engine.broadcastPositionAt(cairoNowMs()), true);
   });
   $('playBtn').addEventListener('click', function () {
     if (audio.paused) {
@@ -1158,14 +1179,14 @@ if (typeof module !== 'undefined' && module.exports) {
   $('liveBtn').addEventListener('click', function () {
     userPaused = false;
     $('playBtn').textContent = '⏸';
-    playPosition(engine.broadcastPositionAt(Date.now()), false);
+    playPosition(engine.broadcastPositionAt(cairoNowMs()), false);
   });
   $('muteBtn').addEventListener('click', function () {
     audio.muted = !audio.muted;
     $('muteBtn').textContent = audio.muted ? '🔇' : '🔊';
   });
   $('shareBtn').addEventListener('click', function () {
-    var pos = engine.broadcastPositionAt(Date.now());
+    var pos = engine.broadcastPositionAt(cairoNowMs());
     var text = 'تلفاز يقين المباشر — قناة يقين للقرآن الكريم\nالآن: ' + pos.program.name +
       (pos.rareTrack ? ' — ' + pos.rareTrack.title : ' — ' + surahDisplayName(pos.item.surah)) +
       ' بصوت ' + pos.reciterName + '\nاستمع للبث المباشر:';
@@ -1191,7 +1212,7 @@ if (typeof module !== 'undefined' && module.exports) {
     engine = createBroadcastEngine(data);
     $('loading').classList.add('hidden');
     $('app').classList.remove('hidden');
-    var now = Date.now();
+    var now = cairoNowMs();
     curPos = engine.broadcastPositionAt(now);
     curKey = engine.segmentKey(curPos);
     renderStatic(curPos);
