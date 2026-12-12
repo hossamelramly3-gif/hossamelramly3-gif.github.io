@@ -85,13 +85,12 @@
     border-radius: 22px; padding: 16px 16px 14px; text-align: center;
     box-shadow: 0 14px 40px rgba(0,0,0,.45);
   }
-  .surah-name { color: var(--gold); font-size: 28px; font-weight: 900; }
-  .surah-name::after { content: ''; display: block; width: 90px; height: 2px; background: var(--gold); margin: 8px auto 0; border-radius: 2px; }
-  /* منطقة الآية: الآية الطويلة تتحرك لفوق تلقائيًا مع تقدم
-     التلاوة (transform من JS)، والقصيرة ثابتة في المنتصف. */
+  /* منطقة الآية: الكارت يبدأ بالآية مباشرة (اسم السورة في
+     شريط المعلومات وسطر الموضع)، والآية الطويلة تتحرك لفوق
+     تلقائيًا مع تقدم التلاوة (transform من JS). */
   .ayah-viewport {
-    height: min(48vh, 400px); min-height: 220px; overflow: hidden;
-    margin-top: 10px; position: relative;
+    height: min(54vh, 460px); min-height: 220px; overflow: hidden;
+    position: relative;
   }
   .ayah-text {
     font-family: 'Amiri Quran', 'Scheherazade New', serif; font-size: clamp(26px, 6.4vw, 38px);
@@ -103,7 +102,7 @@
   .meanings { border-top: 1px solid rgba(215,173,87,.5); margin-top: 12px; padding-top: 10px; }
   .meanings h3 { color: var(--gold); font-size: 16px; font-weight: 900; }
   .meanings p { font-size: 14.5px; line-height: 1.95; margin-top: 6px; color: #f3eefc; }
-  .meanings .src { color: rgba(255,255,255,.5); font-size: 11.5px; margin-top: 4px; }
+  .meanings .src { color: var(--gold); font-size: 13.5px; font-weight: 800; margin-top: 6px; }
   .progress { height: 4px; background: rgba(255,255,255,.18); border-radius: 4px; margin-top: 14px; overflow: hidden; }
   .progress > div { height: 100%; width: 0%; background: var(--gold); border-radius: 4px; transition: width .5s linear; }
   .player-bar {
@@ -222,7 +221,6 @@
     </div>
 
     <div class="ayah-card" id="ayahCard">
-      <div class="surah-name" id="surahName">—</div>
       <div class="ayah-viewport" id="ayahViewport"><div class="ayah-text" id="ayahText"></div></div>
       <div class="position-line" id="positionLine">—</div>
       <div class="meanings" id="meaningsBox">
@@ -989,7 +987,6 @@ if (typeof module !== 'undefined' && module.exports) {
     if (rare) {
       var rareTitle = cleanRareTitle(rare.title);
       setBar(p.name, 'تلاوات نادرة', rare.reciter);
-      $('surahName').textContent = rareTitle;
       $('ayahText').innerHTML = '<span style="font-family:Cairo,sans-serif;font-size:22px;font-weight:800">تلاوة نادرة من كنوز كبار القراء</span>';
       resetAyahScroll();
       $('positionLine').textContent = rareTitle;
@@ -1003,7 +1000,6 @@ if (typeof module !== 'undefined' && module.exports) {
     $('meaningsBox').classList.remove('hidden');
     var item = pos.item;
     setBar(p.name, engine.khatmaPositionLabel(p, item.surah, pos.ayah), item.reciter);
-    $('surahName').textContent = surahDisplayName(item.surah);
     $('infoSurah').textContent = surahDisplayName(item.surah);
     $('infoSurahSub').textContent = 'السورة ' + item.surah + ' · ' + (engine.surahs[item.surah - 1].meccan ? 'مكية' : 'مدنية');
     $('infoRiwaya').textContent = item.mushaf.label;
@@ -1206,7 +1202,26 @@ if (typeof module !== 'undefined' && module.exports) {
     preloadedKey = engine.segmentKey(np);
     preloadedUrl = url;
     if (standby.dataset.url !== url) { standby.src = url; standby.dataset.url = url; standby.load(); }
-    if (!np.rareTrack) loadTimings(np.item.mushaf, np.item.surah, engine.surahs[np.item.surah - 1].ayahs);
+    if (np.rareTrack) return;
+    // ضبط الاحتياطي على بداية المقطع التالي فور توفر بياناته:
+    // التخزين المؤقت يتجمع حول نقطة البدء الفعلية (قد تكون
+    // منتصف الملف في مقاطع الأجزاء والأرباع)، فلا قفزة إلى
+    // منطقة غير مخزنة عند التبديل — وهي مصدر التقطيع عند
+    // حدود المقاطع.
+    var ayahCount = engine.surahs[np.item.surah - 1].ayahs;
+    var seekStandby = function (t) {
+      if (standby.dataset.url !== url || !standby.duration) return;
+      var valid = timingsValidFor(t, ayahCount, standby.duration * 1000) ? t : null;
+      var target = segmentAudioRange(np, valid, standby.duration).start;
+      if (Math.abs(standby.currentTime - target) > 0.35) {
+        try { standby.currentTime = target; } catch (e) {}
+      }
+    };
+    if (standby.readyState >= 1) loadTimings(np.item.mushaf, np.item.surah, ayahCount).then(seekStandby);
+    else standby.addEventListener('loadedmetadata', function h() {
+      standby.removeEventListener('loadedmetadata', h);
+      loadTimings(np.item.mushaf, np.item.surah, ayahCount).then(seekStandby);
+    });
   }
   function startSegment(pos, mode, segStartWall) {
     var token = ++segToken;
@@ -1231,7 +1246,10 @@ if (typeof module !== 'undefined' && module.exports) {
     $('errorNote').classList.add('hidden');
     var timingsPromise = pos.rareTrack ? Promise.resolve(null) : loadTimings(pos.item.mushaf, pos.item.surah, ayahCount);
     var el = audio;
-    if (preloadedUrl === url && standby.dataset.url === url && standby.readyState >= 2) {
+    // الاحتياطي بدأ التحميل قبل الحدّ فهو دائمًا أسبق من
+    // إعادة تحميل المشغّل الجاري من الصفر، حتى لو لم يبلغ
+    // readyState 2 بعد — التبديل به يلغي فجوة الانتقال.
+    if (preloadedUrl === url && standby.dataset.url === url) {
       el = standby;
       var tmp = audio; audio = standby; standby = tmp;
       standby.pause();
@@ -1246,7 +1264,11 @@ if (typeof module !== 'undefined' && module.exports) {
         var target = mode === 'live'
           ? liveSeekSec(pos, curTimings, el.duration)
           : segmentAudioRange(pos, curTimings, el.duration).start;
-        try { el.currentTime = target; } catch (e) {}
+        // الاحتياطي مضبوط أصلًا على بداية المقطع: لا قفزة
+        // زائدة تعيد التخزين إن كان الموضع صحيحًا فعلًا.
+        if (Math.abs(el.currentTime - target) > 0.35) {
+          try { el.currentTime = target; } catch (e) {}
+        }
         if (started && !userPaused) playWithPolicy(el);
         updateDisplayFromAudio();
         schedulePreload();
