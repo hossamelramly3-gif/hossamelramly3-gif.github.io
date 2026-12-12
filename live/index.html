@@ -1201,6 +1201,8 @@ if (typeof module !== 'undefined' && module.exports) {
     renderWeek(now);
     setInterval(tick, 1000);
     tick();
+  }).catch(function () {
+    $('loading').textContent = 'تعذّر تحميل بيانات البث — حدّث الصفحة';
   });
 })();
 </script>
