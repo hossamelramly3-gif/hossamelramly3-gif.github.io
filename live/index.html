@@ -698,8 +698,17 @@ if (typeof module !== 'undefined' && module.exports) {
   var $ = function (id) { return document.getElementById(id); };
   var audio = $('audio');
   var engine = null, data = null, quranText = null, jalalayn = null;
-  var started = false, userPaused = false, advancing = false;
+  var started = false, userPaused = false;
   var curKey = null, curPos = null, curTimings = null, curFrom = 1, curTo = 1, curSurah = 0;
+  // حالة التشغيل: الآية المعروضة تُشتق دائمًا من موضع الصوت الفعلي،
+  // وتصحيح الانحراف للأمام فقط وبفاصل أدنى بين تصحيحين.
+  var segToken = 0, displayedAyah = 0, segEnded = false;
+  var segStartWallMs = 0, segEndWallMs = 0, slotEndMs = 0, curProgramId = null;
+  var lastCorrectionMs = 0, lastNowNextMs = 0, retryCount = 0;
+  var preloadedKey = null, preloadedUrl = null;
+  var standby = document.createElement('audio');
+  standby.preload = 'auto';
+  document.body.appendChild(standby);
   var dhikrIndex = 0, lastPrayerKey = '';
   var timingsCache = {};
   var prayer = null; // {name, timeMs, list}
@@ -1007,69 +1016,173 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   // ---------- التشغيل ----------
+  // الصوت هو المرجع: الآية المعروضة تُقرأ من audio.currentTime عبر
+  // التوقيتات المقاسة (أو كسور أوزان الآيات عند غيابها)، والمقاطع تتعاقب
+  // عند نهايتها الصوتية الفعلية، وتبديل البرامج عند حدود فترات البث.
+  // تصحيح الانحراف عن موضع البث الحي: للأمام فقط، عند تأخر واضح
+  // (>30 ثانية)، وبفاصل أدنى 30 ثانية بين تصحيحين — فلا تكرار لآية أبدًا.
   function surahUrl(mushaf, surah) { return mushaf.server + pad3(surah) + '.mp3'; }
-  function expectedSeekSec(pos, durationSec) {
-    if (pos.rareTrack) return durationSec * pos.segmentFraction;
+  function segmentAudioRange(pos, timings, durationSec) {
+    if (pos.rareTrack) return { start: 0, end: durationSec || 0 };
     var item = pos.item;
-    if (curTimings) {
-      var segStart = curTimings.starts[item.fromAyah - 1];
-      var segEnd = curTimings.ends[item.toAyah - 1];
-      return (segStart + (segEnd - segStart) * pos.segmentFraction) / 1000;
-    }
-    var f = engine.ayahStartFraction(item.surah, item.fromAyah) +
-      (engine.ayahEndFraction(item.surah, item.toAyah) - engine.ayahStartFraction(item.surah, item.fromAyah)) * pos.segmentFraction;
-    return durationSec * f;
+    if (timings) return { start: timings.starts[item.fromAyah - 1] / 1000, end: timings.ends[item.toAyah - 1] / 1000 };
+    var f0 = engine.ayahStartFraction(item.surah, item.fromAyah);
+    var f1 = engine.ayahEndFraction(item.surah, item.toAyah);
+    return { start: durationSec * f0, end: durationSec * f1 };
   }
-  function playPosition(pos, showCard) {
-    curPos = pos;
-    curKey = engine.segmentKey(pos);
-    renderStatic(pos);
-    renderNowNext(cairoNowMs());
-    if (showCard) showProgramCard(pos);
+  function liveSeekSec(pos, timings, durationSec) {
+    var r = segmentAudioRange(pos, timings, durationSec);
+    return r.start + (r.end - r.start) * pos.segmentFraction;
+  }
+  function ayahFromAudio() {
+    if (!curPos || curPos.rareTrack) return 0;
+    var a;
+    if (curTimings) a = ayahAtMs(curTimings, audio.currentTime * 1000);
+    else if (audio.duration) a = engine.ayahAtFraction(curSurah, audio.currentTime / audio.duration);
+    else return 0;
+    return Math.max(curFrom, Math.min(curTo, a));
+  }
+  function updateDisplayFromAudio() {
+    if (!curPos || !started) return;
+    if (curPos.rareTrack) {
+      if (audio.duration) $('progressFill').style.width = (audio.currentTime / audio.duration * 100) + '%';
+      return;
+    }
+    var a = ayahFromAudio();
+    if (a && a !== displayedAyah) { displayedAyah = a; curPos.ayah = a; renderAyah(a); }
+    if (audio.duration) {
+      var r = segmentAudioRange(curPos, curTimings, audio.duration);
+      var frac = r.end > r.start ? (audio.currentTime - r.start) / (r.end - r.start) : 0;
+      $('progressFill').style.width = (Math.max(0, Math.min(1, frac)) * 100) + '%';
+      if (!segEnded && !audio.paused && audio.readyState >= 2 && r.end > 0 && audio.currentTime >= r.end - 0.15) {
+        advanceSegment();
+      }
+    }
+  }
+  function nextSegmentPos() {
+    var now = cairoNowMs();
+    if (now >= slotEndMs - 500) return null;
+    var p = engine.broadcastPositionAt(segEndWallMs + 1000);
+    if (engine.segmentKey(p) === curKey) return null;
+    return p;
+  }
+  function schedulePreload() {
+    var np = nextSegmentPos();
+    if (!np) return;
+    var url = np.rareTrack ? np.rareTrack.url : surahUrl(np.item.mushaf, np.item.surah);
+    preloadedKey = engine.segmentKey(np);
+    preloadedUrl = url;
+    if (standby.dataset.url !== url) { standby.src = url; standby.dataset.url = url; standby.load(); }
+    if (!np.rareTrack) loadTimings(np.item.mushaf, np.item.surah, engine.surahs[np.item.surah - 1].ayahs);
+  }
+  function startSegment(pos, mode, segStartWall) {
+    var token = ++segToken;
+    segEnded = false; retryCount = 0;
+    curPos = pos; curKey = engine.segmentKey(pos); curProgramId = pos.program.id;
+    slotEndMs = pos.slot.end;
+    var now = cairoNowMs();
+    var durSec = pos.rareTrack ? pos.trackDurationSec : pos.segmentDurationSec;
+    var offSec = pos.rareTrack ? pos.offsetInTrackSec : pos.offsetInSegmentSec;
+    segStartWallMs = mode === 'live' ? now - offSec * 1000 : (segStartWall != null ? segStartWall : now - offSec * 1000);
+    segEndWallMs = segStartWallMs + durSec * 1000;
+    renderStatic(pos); renderNowNext(now); lastNowNextMs = now;
     var url, ayahCount = 0;
     if (pos.rareTrack) {
-      url = pos.rareTrack.url;
-      curTimings = null; curSurah = 0;
+      url = pos.rareTrack.url; curTimings = null; curSurah = 0; displayedAyah = 0;
     } else {
       url = surahUrl(pos.item.mushaf, pos.item.surah);
       ayahCount = engine.surahs[pos.item.surah - 1].ayahs;
       curFrom = pos.item.fromAyah; curTo = pos.item.toAyah; curSurah = pos.item.surah;
-      renderAyah(pos.ayah);
+      displayedAyah = pos.ayah; renderAyah(pos.ayah);
     }
     $('errorNote').classList.add('hidden');
-    var timingsPromise = pos.rareTrack
-      ? Promise.resolve(null)
-      : loadTimings(pos.item.mushaf, pos.item.surah, ayahCount);
-    audio.src = url;
-    audio.load();
-    var onMeta = function () {
-      audio.removeEventListener('loadedmetadata', onMeta);
+    var timingsPromise = pos.rareTrack ? Promise.resolve(null) : loadTimings(pos.item.mushaf, pos.item.surah, ayahCount);
+    var el = audio;
+    if (preloadedUrl === url && standby.dataset.url === url && standby.readyState >= 2) {
+      el = standby;
+      var tmp = audio; audio = standby; standby = tmp;
+      standby.pause();
+    }
+    if (el.dataset.url !== url) { el.src = url; el.dataset.url = url; el.load(); }
+    var begin = function () {
+      if (token !== segToken) return;
       timingsPromise.then(function (t) {
-        curTimings = timingsValidFor(t, ayahCount, audio.duration * 1000) ? t : null;
+        if (token !== segToken) return;
+        curTimings = timingsValidFor(t, ayahCount, el.duration * 1000) ? t : null;
         $('infoTracking').textContent = pos.rareTrack ? 'تلاوة كاملة' : (curTimings ? 'تتبع دقيق' : 'تتبع تقريبي');
-        try { audio.currentTime = expectedSeekSec(pos, audio.duration); } catch (e) {}
-        if (started && !userPaused) audio.play().catch(function () {});
+        var target = mode === 'live'
+          ? liveSeekSec(pos, curTimings, el.duration)
+          : segmentAudioRange(pos, curTimings, el.duration).start;
+        try { el.currentTime = target; } catch (e) {}
+        if (started && !userPaused) el.play().catch(function () {});
+        updateDisplayFromAudio();
+        schedulePreload();
       });
     };
-    audio.addEventListener('loadedmetadata', onMeta);
-    if (started && !userPaused) audio.play().catch(function () {});
+    if (el.readyState >= 1) begin();
+    else el.addEventListener('loadedmetadata', function h() { el.removeEventListener('loadedmetadata', h); begin(); });
+    if (started && !userPaused && el.readyState >= 2) el.play().catch(function () {});
   }
-  function resync(fromFinish) {
-    if (advancing) return;
-    advancing = true;
+  function joinLive(showCard) {
+    var pos = engine.broadcastPositionAt(cairoNowMs());
+    if (showCard) showProgramCard(pos);
+    startSegment(pos, 'live');
+  }
+  function advanceSegment() {
+    if (segEnded) return;
+    segEnded = true;
     var now = cairoNowMs();
-    var pos = engine.broadcastPositionAt(now);
-    var key = engine.segmentKey(pos);
-    var programChanged = curPos && pos.program.id !== curPos.program.id;
-    if (!programChanged && key === curKey && !fromFinish) { curPos = pos; advancing = false; return; }
-    var surahChanged = pos.item && curPos && curPos.item && pos.item.surah !== curPos.item.surah;
-    var done = function () { playPosition(pos, programChanged); advancing = false; };
-    if (surahChanged && !programChanged && started) {
+    if (now >= slotEndMs - 500) { joinLive(true); renderToday(now); return; }
+    var np = nextSegmentPos();
+    if (!np) { joinLive(true); return; }
+    var progChanged = np.program.id !== curProgramId;
+    var surahChanged = np.item && curPos && curPos.item && np.item.surah !== curPos.item.surah;
+    startSegment(np, 'start', segEndWallMs);
+    if (progChanged) showProgramCard(np);
+    else if (surahChanged) {
       dhikrIndex = (dhikrIndex + 1) % data.interstitials.length;
-      showDhikr(pos);
-      setTimeout(function () { $('dhikrCard').classList.add('hidden'); done(); }, 3500);
-    } else {
-      done();
+      showDhikr(np);
+      setTimeout(function () { $('dhikrCard').classList.add('hidden'); }, 3500);
+    }
+  }
+  function recoverAudio() {
+    if (!started) return;
+    if (retryCount >= 3) {
+      $('errorNote').classList.remove('hidden');
+      setTimeout(function () { joinLive(false); }, 4000);
+      return;
+    }
+    retryCount++;
+    var saved = audio.currentTime;
+    var token = segToken;
+    $('errorNote').classList.remove('hidden');
+    setTimeout(function () {
+      if (token !== segToken) return;
+      audio.load();
+      audio.addEventListener('loadedmetadata', function h() {
+        audio.removeEventListener('loadedmetadata', h);
+        if (token !== segToken) return;
+        try { audio.currentTime = saved; } catch (e) {}
+        if (!userPaused) audio.play().catch(function () {});
+        $('errorNote').classList.add('hidden');
+      });
+    }, 2500 * retryCount);
+  }
+  function driftCheck(now) {
+    if (userPaused || audio.paused || audio.seeking || audio.readyState < 3 || !audio.duration || segEnded) return;
+    if (now - lastCorrectionMs < 30000) return;
+    var live = engine.broadcastPositionAt(now);
+    if (live.program.id !== curProgramId) return;
+    if (engine.segmentKey(live) === curKey) {
+      var expected = liveSeekSec(live, curTimings, audio.duration);
+      var lag = expected - audio.currentTime;
+      if (lag > 30) {
+        try { audio.currentTime = expected; } catch (e) {}
+        lastCorrectionMs = now;
+      }
+    } else if (now - segEndWallMs > 60000) {
+      lastCorrectionMs = now;
+      joinLive(false);
     }
   }
   function showProgramCard(pos) {
@@ -1090,40 +1203,19 @@ if (typeof module !== 'undefined' && module.exports) {
     $('dhikrMeta').innerHTML = d.src + '<br>التالي بعد قليل: ' + next;
     $('dhikrCard').classList.remove('hidden');
   }
-
-  audio.addEventListener('timeupdate', function () {
-    if (!curPos || !started) return;
-    var ms = audio.currentTime * 1000;
-    if (curPos.rareTrack) {
-      if (audio.duration) $('progressFill').style.width = (audio.currentTime / audio.duration * 100) + '%';
-      return;
-    }
-    var ayah;
-    if (curTimings) {
-      ayah = ayahAtMs(curTimings, ms);
-      if (ms >= curTimings.ends[curTo - 1]) { resync(true); return; }
-    } else if (audio.duration) {
-      var f = audio.currentTime / audio.duration;
-      ayah = engine.ayahAtFraction(curSurah, f);
-      if (f >= engine.ayahEndFraction(curSurah, curTo)) { resync(true); return; }
-    }
-    if (ayah) {
-      ayah = Math.max(curFrom, Math.min(curTo, ayah));
-      if (ayah !== curPos.ayah) { curPos.ayah = ayah; renderAyah(ayah); }
-      if (audio.duration) {
-        var frac = curTimings
-          ? (ms - curTimings.starts[curFrom - 1]) / (curTimings.ends[curTo - 1] - curTimings.starts[curFrom - 1])
-          : audio.currentTime / audio.duration;
-        $('progressFill').style.width = (Math.max(0, Math.min(1, frac)) * 100) + '%';
-      }
-    }
-  });
-  audio.addEventListener('ended', function () { resync(true); });
-  audio.addEventListener('error', function () {
-    if (!started) return;
-    $('errorNote').classList.remove('hidden');
-    setTimeout(function () { resync(true); }, 5000);
-  });
+  function bindAudio(el) {
+    el.addEventListener('timeupdate', function () { if (el === audio) updateDisplayFromAudio(); });
+    el.addEventListener('ended', function () {
+      if (el !== audio || !started) return;
+      var r = segmentAudioRange(curPos, curTimings, audio.duration);
+      if (r.end > 0 && audio.currentTime < r.end - 3) { recoverAudio(); return; }
+      advanceSegment();
+    });
+    el.addEventListener('error', function () { if (el === audio) recoverAudio(); });
+  }
+  bindAudio(audio);
+  bindAudio(standby);
+  setInterval(function () { if (started) updateDisplayFromAudio(); }, 250);
 
   function tick() {
     var now = cairoNowMs();
@@ -1137,23 +1229,19 @@ if (typeof module !== 'undefined' && module.exports) {
       $('adhanBanner').classList.remove('hidden');
       setTimeout(function () { $('adhanBanner').classList.add('hidden'); }, 25000);
     }
-    var pos = engine.broadcastPositionAt(now);
     if (!started) {
       // قبل التشغيل: الشاشة تعرض موضع البث الحالي حيًا.
-      if (engine.segmentKey(pos) !== curKey) { curPos = pos; curKey = engine.segmentKey(pos); renderStatic(pos); if (!pos.rareTrack) renderAyah(pos.ayah); }
-      else if (!pos.rareTrack && pos.ayah !== curPos.ayah) { curPos = pos; renderAyah(pos.ayah); }
+      var pos = engine.broadcastPositionAt(now);
+      if (engine.segmentKey(pos) !== curKey) { curPos = pos; curKey = engine.segmentKey(pos); renderStatic(pos); if (!pos.rareTrack) { displayedAyah = pos.ayah; renderAyah(pos.ayah); } }
+      else if (!pos.rareTrack && pos.ayah !== displayedAyah) { curPos = pos; displayedAyah = pos.ayah; renderAyah(pos.ayah); }
       renderNowNext(now);
       return;
     }
-    if (engine.segmentKey(pos) !== curKey) { resync(false); renderToday(now); return; }
-    curPos = pos;
-    // تصحيح الانحراف عن موضع البث الحي.
-    if (!userPaused && !audio.paused && audio.readyState >= 3 && !audio.seeking && audio.duration) {
-      var expected = expectedSeekSec(pos, audio.duration);
-      if (Math.abs(audio.currentTime - expected) > 4) {
-        try { audio.currentTime = expected; } catch (e) {}
-      }
-    }
+    if (!userPaused && now >= slotEndMs - 200) { joinLive(true); renderToday(now); return; }
+    driftCheck(now);
+    var np = nextSegmentPos();
+    if (np && engine.segmentKey(np) !== preloadedKey) schedulePreload();
+    if (now - lastNowNextMs > 15000) { renderNowNext(now); lastNowNextMs = now; }
   }
 
   // ---------- أزرار ----------
@@ -1162,13 +1250,12 @@ if (typeof module !== 'undefined' && module.exports) {
     $('startOverlay').classList.add('hidden');
     $('playerBar').classList.remove('hidden');
     $('playBtn').textContent = '⏸';
-    playPosition(engine.broadcastPositionAt(cairoNowMs()), true);
+    joinLive(true);
   });
   $('playBtn').addEventListener('click', function () {
     if (audio.paused) {
       userPaused = false;
-      resync(false);
-      audio.play().catch(function () {});
+      joinLive(false);
       $('playBtn').textContent = '⏸';
     } else {
       userPaused = true;
@@ -1179,10 +1266,11 @@ if (typeof module !== 'undefined' && module.exports) {
   $('liveBtn').addEventListener('click', function () {
     userPaused = false;
     $('playBtn').textContent = '⏸';
-    playPosition(engine.broadcastPositionAt(cairoNowMs()), false);
+    joinLive(false);
   });
   $('muteBtn').addEventListener('click', function () {
     audio.muted = !audio.muted;
+    standby.muted = audio.muted;
     $('muteBtn').textContent = audio.muted ? '🔇' : '🔊';
   });
   $('shareBtn').addEventListener('click', function () {
@@ -1216,7 +1304,7 @@ if (typeof module !== 'undefined' && module.exports) {
     curPos = engine.broadcastPositionAt(now);
     curKey = engine.segmentKey(curPos);
     renderStatic(curPos);
-    if (!curPos.rareTrack) renderAyah(curPos.ayah);
+    if (!curPos.rareTrack) { displayedAyah = curPos.ayah; renderAyah(curPos.ayah); }
     renderNowNext(now);
     renderToday(now);
     renderWeek(now);
