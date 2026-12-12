@@ -22,7 +22,7 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -79,6 +79,7 @@
   .pb-seg span { white-space: nowrap; }
   .pb-dark { background: #201636; color: var(--gold); }
   .pb-mid { background: #413064; color: #fff; }
+  .pb-gold { background: var(--gold); color: #281B39; }
   .ayah-card {
     margin-top: 8px; background: var(--panel); border: 1.4px solid var(--gold);
     border-radius: 22px; padding: 16px 16px 14px; text-align: center;
@@ -93,7 +94,7 @@
     margin-top: 10px; position: relative;
   }
   .ayah-text {
-    font-family: 'Amiri Quran', serif; font-size: clamp(26px, 6.4vw, 38px);
+    font-family: 'Amiri Quran', 'Scheherazade New', serif; font-size: clamp(26px, 6.4vw, 38px);
     line-height: 2.1; text-align: center; will-change: transform;
     transition: transform .3s linear;
   }
@@ -189,7 +190,7 @@
   .overlay-card .prog-name { font-size: 28px; font-weight: 900; color: var(--gold); margin-top: 8px; }
   .overlay-card .tagline { font-size: 14.5px; font-weight: 700; line-height: 1.9; margin-top: 6px; }
   .overlay-card .meta { font-size: 13.5px; color: rgba(255,255,255,.75); font-weight: 700; margin-top: 8px; line-height: 1.9; }
-  .overlay-card .dhikr-text { font-family: 'Amiri Quran', serif; font-size: 30px; line-height: 2; }
+  .overlay-card .dhikr-text { font-family: 'Amiri Quran', 'Scheherazade New', serif; font-size: 30px; line-height: 2; }
   .adhan-banner {
     position: fixed; top: 12px; inset-inline: 12px; z-index: 6; background: var(--deep);
     border: 1.6px solid var(--gold); border-radius: 16px; padding: 12px; text-align: center;
@@ -217,7 +218,7 @@
     <div class="program-bar" id="programBar">
       <div class="pb-seg pb-dark" id="pbProgram"><span>—</span></div>
       <div class="pb-seg pb-mid" id="pbJuz"><span>—</span></div>
-      <div class="pb-seg pb-dark" id="pbSheikh"><span>—</span></div>
+      <div class="pb-seg pb-gold" id="pbSheikh"><span>—</span></div>
     </div>
 
     <div class="ayah-card" id="ayahCard">
@@ -986,14 +987,15 @@ if (typeof module !== 'undefined' && module.exports) {
     var p = pos.program;
     var rare = pos.rareTrack;
     if (rare) {
+      var rareTitle = cleanRareTitle(rare.title);
       setBar(p.name, 'تلاوات نادرة', rare.reciter);
-      $('surahName').textContent = rare.title;
+      $('surahName').textContent = rareTitle;
       $('ayahText').innerHTML = '<span style="font-family:Cairo,sans-serif;font-size:22px;font-weight:800">تلاوة نادرة من كنوز كبار القراء</span>';
       resetAyahScroll();
-      $('positionLine').textContent = rare.title;
+      $('positionLine').textContent = rareTitle;
       $('meaningsBox').classList.add('hidden');
       $('infoSurah').textContent = 'تلاوات نادرة';
-      $('infoSurahSub').textContent = rare.title;
+      $('infoSurahSub').textContent = rareTitle;
       $('infoRiwaya').textContent = rare.reciter;
       $('infoTracking').textContent = 'تلاوة كاملة';
       return;
@@ -1062,13 +1064,15 @@ if (typeof module !== 'undefined' && module.exports) {
     void tx.offsetHeight;
     tx.style.transition = '';
   }
+  // عناوين التلاوات النادرة في البيانات قد تحمل لاحقة «تسجيل آخر» مكررة؛ تُعرض مرة واحدة.
+  function cleanRareTitle(t) { return String(t || '').replace(/( — تسجيل آخر)+$/, ' — تسجيل آخر'); }
   function renderNowNext(nowMs) {
     var pos = engine.broadcastPositionAt(nowMs);
     var next = engine.nextSlot(nowMs);
     var npos = engine.broadcastPositionAt(next.start);
     function line(p, pr) {
       var s = pr.name;
-      if (p.rareTrack) return s + ' — ' + p.rareTrack.title + ' · ' + p.rareTrack.reciter;
+      if (p.rareTrack) return s + ' — ' + cleanRareTitle(p.rareTrack.title) + ' · ' + p.rareTrack.reciter;
       return s + ' — ' + surahDisplayName(p.item.surah) + ' · ' + p.item.reciter;
     }
     $('nextLine').textContent = line(npos, next.program) + ' · ' + fmtClock(next.start);
@@ -1085,7 +1089,7 @@ if (typeof module !== 'undefined' && module.exports) {
       var isNow = cur.program.id === sl[1] && cur.start === start;
       var pos = engine.broadcastPositionAt(isNow ? nowMs : start + 60000);
       var airing = pos.rareTrack
-        ? pos.rareTrack.reciter + ' — ' + pos.rareTrack.title
+        ? pos.rareTrack.reciter + ' — ' + cleanRareTitle(pos.rareTrack.title)
         : surahDisplayName(pos.item.surah) + (isNow ? ' · الآية ' + pos.ayah : '') + ' — ' + pos.item.reciter;
       html += '<div class="slot-row' + (isNow ? ' now' : '') + '">' +
         '<span class="time">' + fmtClock(start) + '<br>إلى ' + fmtClock(end) + '</span>' +
@@ -1170,6 +1174,8 @@ if (typeof module !== 'undefined' && module.exports) {
   }
   function updateDisplayFromAudio() {
     if (!curPos || !started) return;
+    // الصوت ممنوع أو متعطل: الساعة تقود العرض (clockDisplay في tick).
+    if (!userPaused && audioBlocked(cairoNowMs())) return;
     if (curPos.rareTrack) {
       if (audio.duration) $('progressFill').style.width = (audio.currentTime / audio.duration * 100) + '%';
       return;
@@ -1346,6 +1352,33 @@ if (typeof module !== 'undefined' && module.exports) {
   bindAudio(standby);
   setInterval(function () { if (started) updateDisplayFromAudio(); }, 250);
 
+  // إن منع المتصفح التشغيل كليًا (حتى كاتمًا) أو تعطّل الصوت، لا تتجمد
+  // الشاشة: الآية المعروضة تتبع موضع البث الحي من الساعة، مع إعادة
+  // محاولة التشغيل دوريًا حتى يبدأ الصوت فتعود القراءة منه.
+  var lastCt = -1, lastCtMs = 0, lastPlayRetryMs = 0;
+  function audioBlocked(now) {
+    if (audio.paused) return true;
+    if (audio.currentTime !== lastCt) { lastCt = audio.currentTime; lastCtMs = now; return false; }
+    return now - lastCtMs >= 3000;
+  }
+  function clockDisplay(now) {
+    var pos = engine.broadcastPositionAt(now);
+    if (engine.segmentKey(pos) !== curKey) { joinLive(true); return; }
+    curPos = pos;
+    if (!pos.rareTrack) {
+      var a = pos.ayah;
+      if (curTimings) {
+        var totalSec = curTimings.ends[curTimings.ends.length - 1] / 1000;
+        a = ayahAtMs(curTimings, liveSeekSec(pos, curTimings, totalSec) * 1000);
+        a = Math.max(curFrom, Math.min(curTo, a));
+      }
+      if (a && a !== displayedAyah) { displayedAyah = a; curPos.ayah = a; renderAyah(a); }
+      applyAyahScroll();
+    }
+    $('progressFill').style.width = (Math.max(0, Math.min(1, pos.segmentFraction || 0)) * 100) + '%';
+    if (now - lastPlayRetryMs >= 10000) { lastPlayRetryMs = now; playWithPolicy(audio); }
+  }
+
   function tick() {
     var now = cairoNowMs();
     $('infoClock').textContent = fmtClock(now);
@@ -1367,10 +1400,15 @@ if (typeof module !== 'undefined' && module.exports) {
       return;
     }
     if (!userPaused && now >= slotEndMs - 200) { joinLive(true); renderToday(now); return; }
+    if (!userPaused && audioBlocked(now)) {
+      clockDisplay(now);
+      if (now - lastNowNextMs > 15000) { renderNowNext(now); renderToday(now); lastNowNextMs = now; }
+      return;
+    }
     driftCheck(now);
     var np = nextSegmentPos();
     if (np && engine.segmentKey(np) !== preloadedKey) schedulePreload();
-    if (now - lastNowNextMs > 15000) { renderNowNext(now); lastNowNextMs = now; }
+    if (now - lastNowNextMs > 15000) { renderNowNext(now); renderToday(now); lastNowNextMs = now; }
   }
 
   // ---------- أزرار ----------
@@ -1452,7 +1490,7 @@ if (typeof module !== 'undefined' && module.exports) {
   $('shareBtn').addEventListener('click', function () {
     var pos = engine.broadcastPositionAt(cairoNowMs());
     var text = 'تلفاز يقين المباشر — قناة يقين للقرآن الكريم\nالآن: ' + pos.program.name +
-      (pos.rareTrack ? ' — ' + pos.rareTrack.title : ' — ' + surahDisplayName(pos.item.surah)) +
+      (pos.rareTrack ? ' — ' + cleanRareTitle(pos.rareTrack.title) : ' — ' + surahDisplayName(pos.item.surah)) +
       ' بصوت ' + pos.reciterName + '\nاستمع للبث المباشر:';
     var url = 'https://hossamelramly3-gif.github.io/live/';
     if (navigator.share) {
