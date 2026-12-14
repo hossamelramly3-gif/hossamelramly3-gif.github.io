@@ -417,8 +417,8 @@ function createBroadcastEngine(data, durations, rareDurations) {
       [0, 'mixed'], [75, 'mujawwad_mixed'], [195, 'rare'], [255, 'juz'],
       [330, 'quarter'], [405, 'selected'], [465, 'murattal'], [540, nineAm],
       [600, 'haramain'], [660, 'mutawatira'], [735, 'muallim'],
-      [855, 'selected'], [915, 'baqarah'], [975, 'mixed'], [1050, 'haramain'],
-      [1110, 'mujawwad'], [1230, 'rare'], [1290, 'murattal'], [1365, 'selected'],
+      [855, 'selected'], [915, 'baqarah'], [975, weekday === 5 ? 'kahf' : 'mixed'], [1050, 'haramain'],
+      [1110, 'mujawwad'], [1230, weekday === 4 ? 'kahf' : 'rare'], [1290, 'murattal'], [1365, 'selected'],
     ];
   }
   function midnightMs(date) {
