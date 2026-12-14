@@ -166,6 +166,8 @@
   .slot-row .prog { font-weight: 800; flex: 1; min-width: 0; }
   .slot-row .prog .name { font-size: 15.5px; font-weight: 900; overflow-wrap: anywhere; }
   .slot-row .rec { color: rgba(255,255,255,.75); font-size: 12.5px; font-weight: 700; overflow-wrap: anywhere; }
+    .slot-row .names { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin-top: 4px; font-size: 12.5px; color: #6b5b8f; }
+    .slot-row .names span { border-bottom: 1px solid #eadf9e; padding: 2px 0; text-align: center; }
   .slot-row .now-tag { background: #C62828; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 900; flex: none; }
   .week-grid .cell.nowcell { outline: 2px solid #C62828; outline-offset: -2px; }
   .week-grid .cell .live-dot { color: #ff6b6b; font-size: 9px; font-weight: 900; }
@@ -411,12 +413,12 @@ function createBroadcastEngine(data, durations, rareDurations) {
   function isRareDay(wd) { return wd === 6 || wd === 1 || wd === 3; } // سبت/اثنين/أربعاء
   function daySlots(weekday) {
     const nineAm = isRareDay(weekday) ? 'rare' : (weekday === 5 ? 'kahf' : 'mixed');
-    const tenPm = isRareDay(weekday) ? 'rare' : 'mujawwad';
     return [
-      [0, 'mixed'], [300, 'juz'], [540, nineAm], [720, 'quarter'],
-      [840, 'murattal'], [900, 'muallim'], [1080, 'mutawatira'],
-      [1140, 'haramain'], [1200, 'baqarah'], [1260, 'mujawwad_mixed'],
-      [1320, tenPm], [1380, 'selected'],
+      [0, 'mixed'], [75, 'mujawwad_mixed'], [195, 'rare'], [255, 'juz'],
+      [330, 'quarter'], [405, 'selected'], [465, 'murattal'], [540, nineAm],
+      [600, 'haramain'], [660, 'mutawatira'], [735, 'muallim'],
+      [855, 'selected'], [915, 'baqarah'], [975, 'mixed'], [1050, 'haramain'],
+      [1110, 'mujawwad'], [1230, 'rare'], [1290, 'murattal'], [1365, 'selected'],
     ];
   }
   function midnightMs(date) {
@@ -523,7 +525,7 @@ function createBroadcastEngine(data, durations, rareDurations) {
   function pickFromPool(pool, seed, surah) {
     const names = pool.names;
     for (let i = 0; i < names.length; i++) {
-      const name = names[(seed + i) % names.length];
+      const name = names[(((seed + i) % names.length) + names.length) % names.length];
       for (const m of pool.mushafs[name]) {
         if (m.surahs.includes(surah)) return { name, mushaf: m };
       }
@@ -591,6 +593,246 @@ function createBroadcastEngine(data, durations, rareDurations) {
       }
     }
     return best || pick.mushaf.key;
+  }
+
+  // ---- نظام الختمات بالشهر الهجري (مرآة tv_broadcast.dart) ----
+  function khatmaOffset(p) {
+    switch (p.kind) {
+      case 'khatmaMixed': return 2;
+      case 'khatmaMurattal': return 21;
+      case 'khatmaMujawwadMixed': return 8;
+      case 'khatmaJuz': return 0;
+      case 'khatmaQuarter': return 12;
+      case 'muallim': return 16;
+      case 'mutawatira': return 5;
+      case 'khatmaMujawwad': return 24;
+      default: return 0;
+    }
+  }
+  function isKhatmaKind(kind) {
+    return ['khatmaJuz', 'khatmaMixed', 'khatmaQuarter', 'khatmaMurattal',
+      'khatmaMujawwad', 'khatmaMujawwadMixed', 'muallim', 'mutawatira'].includes(kind);
+  }
+  // أيام متصلة منذ ١ رجب ١٤٤٨ (٢٠٢٦-١٢-١٠): فرق أيام تقويمية
+  // يطابق مجموع مدد الشهور الهجرية في محرك التطبيق.
+  function hijriContinuousDay(ms) {
+    const d = new Date(ms);
+    const a = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const b = Date.UTC(2026, 11, 10);
+    return Math.round((a - b) / 86400000);
+  }
+  function khatmaDayOf(p, ms) {
+    const pos = hijriContinuousDay(ms) + khatmaOffset(p);
+    const juzIdx = ((pos % 30) + 30) % 30;
+    return { cycle: (pos - juzIdx) / 30, juz: juzIdx + 1 };
+  }
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 16777619) & 0x3fffffff;
+    }
+    return h;
+  }
+  function seededOrder(names, seed) {
+    const keyed = names.map(n => ({ k: hashSeed(seed + '|' + n), n }));
+    keyed.sort((a, b) => a.k !== b.k ? a.k - b.k : (a.n < b.n ? -1 : a.n > b.n ? 1 : 0));
+    return keyed.map(e => e.n);
+  }
+  const eligibleCache = new Map();
+  function eligibleNames(p, capacityMs) {
+    const key = p.id + '|' + capacityMs + '|' + durs.version;
+    if (eligibleCache.has(key)) return eligibleCache.get(key);
+    const pool = poolFor(p);
+    const names = pool.names;
+    const ok = [];
+    for (const name of names) {
+      let fits = true;
+      for (let j = 1; j <= 30 && fits; j++) {
+        let total = 0;
+        const from = globalAyahIndex(juzStarts[j - 1][0], juzStarts[j - 1][1]);
+        const to = j < 30 ? globalAyahIndex(juzStarts[j][0], juzStarts[j][1]) - 1 : AYAH_COUNT;
+        for (const seg of segmentsBetween(from, to)) {
+          const pick = pickFromPool(pool, names.indexOf(name), seg.surah);
+          const k2 = durationKeyFor(p, pick, seg.surah);
+          total += rangeDurMs(k2, seg.surah, seg.from, seg.to);
+          if (total > capacityMs) break;
+        }
+        if (total > capacityMs || total <= 0) fits = false;
+      }
+      if (fits) ok.push(name);
+    }
+    const out = ok.length ? ok : names;
+    eligibleCache.set(key, out);
+    return out;
+  }
+  function programCapacityMs(p) {
+    let best = 0;
+    for (let wd = 1; wd <= 7; wd++) {
+      const slots = daySlots(wd);
+      for (let i = 0; i < slots.length; i++) {
+        if (slots[i][1] !== p.id) continue;
+        const end = i + 1 < slots.length ? slots[i + 1][0] : 24 * 60;
+        const dur = (end - slots[i][0]) * 60000;
+        if (dur > best) best = dur;
+      }
+    }
+    return best;
+  }
+  function narrations() {
+    const set = new Set();
+    for (const name of pools.mutawatira.names) {
+      for (const m of pools.mutawatira.mushafs[name]) {
+        if (m.label) set.add(m.label);
+      }
+    }
+    return Array.from(set).sort();
+  }
+  function khatmaCycleReciters(p, cycle, juz) {
+    const capacity = programCapacityMs(p);
+    const seed = hashSeed(p.id + '|cycle' + cycle);
+    switch (p.kind) {
+      case 'khatmaMixed':
+        return seededOrder(eligibleNames(p, capacity), seed).slice(0, 5);
+      case 'khatmaQuarter':
+        return seededOrder(eligibleNames(p, capacity), seed).slice(0, 4);
+      case 'khatmaJuz': {
+        const order = seededOrder(eligibleNames(p, capacity), seed);
+        return [order[(juz - 1) % order.length]];
+      }
+      case 'mutawatira': {
+        const narr = narrations();
+        if (!narr.length) return [];
+        const narration = narr[cycle % narr.length];
+        const names = eligibleNames(p, capacity).filter(n =>
+          pools.mutawatira.mushafs[n].some(m => m.label === narration));
+        if (!names.length) return [];
+        return [seededOrder(names, seed)[0]];
+      }
+      default:
+        return [seededOrder(eligibleNames(p, capacity), seed)[0]];
+    }
+  }
+  function juzRanges(p, juz, reciters) {
+    const from = globalAyahIndex(juzStarts[juz - 1][0], juzStarts[juz - 1][1]);
+    const to = juz < 30 ? globalAyahIndex(juzStarts[juz][0], juzStarts[juz][1]) - 1 : AYAH_COUNT;
+    if (p.kind === 'khatmaQuarter' && reciters.length === 4) {
+      const bounds = [from];
+      for (let k = 1; k <= 3; k++) {
+        const rub = rubStarts[(juz - 1) * 8 + k * 2];
+        bounds.push(globalAyahIndex(rub[0], rub[1]));
+      }
+      bounds.push(to + 1);
+      return reciters.map((r, i) => ({ reciter: r, fromGlobal: bounds[i], toGlobal: bounds[i + 1] - 1 }));
+    }
+    const n = reciters.length;
+    const total = to - from + 1;
+    const out = [];
+    let cur = from;
+    for (let i = 0; i < n; i++) {
+      const share = Math.floor(total * (i + 1) / n) - Math.floor(total * i / n);
+      out.push({ reciter: reciters[i], fromGlobal: cur, toGlobal: cur + share - 1 });
+      cur += share;
+    }
+    return out;
+  }
+  function fillSelected(p, slot, items, offset, slotMs, seedBase, names) {
+    const pool = pools.murattal;
+    const order = seededOrder(names || pool.names, seedBase);
+    if (!order.length) return offset;
+    const surahOrder = selectedSurahs.map((_, i) => selectedSurahs[(seedBase + i) % selectedSurahs.length]);
+    let idx = 0, guard = 0;
+    while (offset < slotMs && guard++ < 10000) {
+      const surah = surahOrder[idx % surahOrder.length];
+      const name = order[idx % order.length];
+      const pick = pickFromPool(pool, pool.names.indexOf(name), surah);
+      const key = durationKeyFor(p, pick, surah);
+      const remaining = slotMs - offset;
+      let acc = 0, fitTo = 0;
+      for (let a = 1; a <= surahs[surah - 1].ayahs; a++) {
+        const d = ayahDurMs(key, surah, a);
+        if (d <= 0 || acc + d > remaining) break;
+        acc += d; fitTo = a;
+      }
+      if (fitTo === 0) break;
+      items.push({
+        item: { reciter: pick.name, mushaf: pick.mushaf, surah, fromAyah: 1, toAyah: fitTo },
+        startMs: offset, durMs: acc, unitIndex: -1, cycle: 0,
+        unitStart: slot.start + offset, durationKey: key,
+      });
+      offset += acc;
+      idx++;
+    }
+    return offset;
+  }
+  function planKhatmaSlot(p, slot) {
+    const slotMs = slot.end - slot.start;
+    const day = khatmaDayOf(p, slot.start);
+    const reciters = khatmaCycleReciters(p, day.cycle, day.juz);
+    const items = [];
+    let offset = 0;
+    const pool = poolFor(p);
+    for (const range of juzRanges(p, day.juz, reciters)) {
+      for (const seg of segmentsBetween(range.fromGlobal, range.toGlobal)) {
+        if (offset >= slotMs) break;
+        const pick = pickFromPool(pool, pool.names.indexOf(range.reciter), seg.surah);
+        const key = durationKeyFor(p, pick, seg.surah);
+        const remaining = slotMs - offset;
+        let acc = 0, fitTo = seg.from - 1;
+        for (let a = seg.from; a <= seg.to; a++) {
+          const d = ayahDurMs(key, seg.surah, a);
+          if (d <= 0 || acc + d > remaining) break;
+          acc += d; fitTo = a;
+        }
+        if (fitTo < seg.from) continue;
+        items.push({
+          item: { reciter: pick.name, mushaf: pick.mushaf, surah: seg.surah, fromAyah: seg.from, toAyah: fitTo },
+          startMs: offset, durMs: acc, unitIndex: day.juz - 1,
+          cycle: day.cycle, unitStart: slot.start, durationKey: key,
+        });
+        offset += acc;
+      }
+    }
+    offset = fillSelected(p, slot, items, offset, slotMs,
+      hashSeed(p.id + '|fill|' + slot.start));
+    const cur = newCursor();
+    cur.cycle = day.cycle;
+    cur.unitIndex = day.juz - 1;
+    return { slot, items, fillMs: slotMs - offset, endCursor: cur, endRareIndex: 0 };
+  }
+  function planRandomSlot(p, slot) {
+    const slotMs = slot.end - slot.start;
+    const pool = poolFor(p);
+    const seed = hashSeed(p.id + '|' + slot.start);
+    const names = seededOrder(pool.names, seed).slice(0, 10);
+    const items = [];
+    const offset = fillSelected(p, slot, items, 0, slotMs, seed, names);
+    return { slot, items, fillMs: slotMs - offset, endCursor: newCursor(), endRareIndex: 0 };
+  }
+  function planRareSlotNew(p, slot) {
+    const slotMs = slot.end - slot.start;
+    const items = [];
+    let offset = 0;
+    if (rareTracks.length) {
+      const seed = hashSeed('rare|' + slot.start);
+      const names = seededOrder(Array.from(new Set(rareTracks.map(t => t.reciter))), seed);
+      const reciter = names[0];
+      const mine = rareTracks.filter(t => t.reciter === reciter);
+      const startIdx = seed % mine.length;
+      for (let k = 0; k < mine.length && offset < slotMs; k++) {
+        const t = mine[(startIdx + k) % mine.length];
+        const d = rareDurMs(t);
+        if (d <= 0 || d > slotMs - offset) continue;
+        items.push({
+          rare: t, startMs: offset, durMs: d,
+          unitIndex: (startIdx + k) % mine.length, cycle: 0,
+          unitStart: slot.start + offset, rareIndex: (startIdx + k) % mine.length,
+        });
+        offset += d;
+      }
+    }
+    offset = fillSelected(p, slot, items, offset, slotMs,
+      hashSeed('rare|fill|' + slot.start));
+    return { slot, items, fillMs: slotMs - offset, endCursor: newCursor(), endRareIndex: 0 };
   }
 
   // ---- محاكاة خطط الفترات ----
@@ -716,6 +958,21 @@ function createBroadcastEngine(data, durations, rareDurations) {
     const slotKey = chainKey + '|' + slot.start;
     const hit = plans.get(slotKey);
     if (hit) return hit;
+    if (isKhatmaKind(p.kind)) {
+      const plan = planKhatmaSlot(p, slot);
+      plans.set(slotKey, plan);
+      return plan;
+    }
+    if (p.kind === 'selected' || p.kind === 'haramain') {
+      const plan = planRandomSlot(p, slot);
+      plans.set(slotKey, plan);
+      return plan;
+    }
+    if (isRare) {
+      const plan = planRareSlotNew(p, slot);
+      plans.set(slotKey, plan);
+      return plan;
+    }
     const state = chainState.get(chainKey);
     let cursor = state ? state.cursor : newCursor();
     let rareIndex = state ? state.rareIndex : 0;
@@ -731,7 +988,7 @@ function createBroadcastEngine(data, durations, rareDurations) {
         const k = chainKey + '|' + s.start;
         let plan = plans.get(k);
         if (!plan) {
-          plan = isRare ? planRareSlot(p, s, rareIndex) : planSurahSlot(p, s, cursor);
+          plan = planSurahSlot(p, s, cursor);
           plans.set(k, plan);
         }
         cursor = plan.endCursor;
@@ -742,7 +999,7 @@ function createBroadcastEngine(data, durations, rareDurations) {
       const nd = new Date(y, mo, d + 1);
       y = nd.getFullYear(); mo = nd.getMonth(); d = nd.getDate();
     }
-    return result || (isRare ? planRareSlot(p, slot, rareIndex) : planSurahSlot(p, slot, cursor));
+    return result || planSurahSlot(p, slot, cursor);
   }
 
   // ---- موضع البث ----
@@ -787,6 +1044,34 @@ function createBroadcastEngine(data, durations, rareDurations) {
     };
   }
 
+
+  function programIsMultiReciter(p) {
+    return ['khatmaMixed', 'khatmaQuarter', 'khatmaJuz', 'selected', 'haramain'].includes(p.kind);
+  }
+  function khatmaReciterNamesAt(slotStartMs) {
+    const slot = slotAt(new Date(slotStartMs));
+    const p = slot.program;
+    if (p.kind === 'rare') {
+      const plan = planFor(slot);
+      const t = plan.items.find(it => it.rare);
+      return t ? [t.rare.reciter] : [];
+    }
+    if (p.kind === 'selected' || p.kind === 'haramain') {
+      const seed = hashSeed(p.id + '|' + slot.start);
+      return seededOrder(poolFor(p).names, seed).slice(0, 10);
+    }
+    if (!isKhatmaKind(p.kind)) return [];
+    const day = khatmaDayOf(p, slot.start);
+    if (p.kind === 'khatmaJuz') {
+      const order = seededOrder(eligibleNames(p, programCapacityMs(p)),
+        hashSeed(p.id + '|cycle' + day.cycle));
+      const names = [];
+      for (let j = 1; j <= 30; j++) names.push(order[(j - 1) % order.length]);
+      return names;
+    }
+    return khatmaCycleReciters(p, day.cycle, day.juz);
+  }
+
   function khatmaPositionLabel(p, surah, ayah) {
     if (p.kind === 'khatmaQuarter') return 'الربع ' + rubOf(surah, ayah) + ' من 240';
     return 'الجزء ' + juzOf(surah, ayah) + ' من 30';
@@ -829,11 +1114,16 @@ function createBroadcastEngine(data, durations, rareDurations) {
     programs, surahs, broadcastPositionAt, slotAt, nextSlot, daySlots,
     khatmaPositionLabel, segmentKey, ayahStartFraction, ayahEndFraction,
     ayahAtFraction, juzOf, rubOf, dartWeekday, planFor,
+    programIsMultiReciter, khatmaReciterNamesAt, khatmaDayOf, isKhatmaKind,
   };
 }
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { createBroadcastEngine, parseDurationsBin };
+}
+
+}
+
 }
 
 </script>
@@ -1215,6 +1505,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var npos = engine.broadcastPositionAt(next.start);
     function line(p, pr) {
       var s = pr.name;
+      if (engine.programIsMultiReciter(pr)) return s;
       if (p.isFill || !p.item && !p.rareTrack) return s;
       if (p.rareTrack) return s + ' — ' + cleanRareTitle(p.rareTrack.title) + ' · ' + p.rareTrack.reciter;
       return s + ' — ' + surahDisplayName(p.item.surah) + ' · ' + p.item.reciter;
@@ -1237,10 +1528,24 @@ if (typeof module !== 'undefined' && module.exports) {
         : pos.rareTrack
         ? pos.rareTrack.reciter + ' — ' + cleanRareTitle(pos.rareTrack.title)
         : surahDisplayName(pos.item.surah) + (isNow ? ' · الآية ' + pos.ayah : '') + ' — ' + pos.item.reciter;
+      var prog = engine.programs[sl[1]];
+      var extra = '';
+      if (engine.isKhatmaKind(prog.kind)) {
+        var names = engine.khatmaReciterNamesAt(start);
+        var day = engine.khatmaDayOf(prog, start);
+        extra = '<br><span class="rec">الجزء ' + day.juz + ' من الختمة</span>';
+        if (names.length > 1) {
+          extra += '<span class="names">' + names.map(function (n) {
+            return '<span>' + n + '</span>';
+          }).join('') + '</span>';
+        } else if (names.length === 1) {
+          extra += '<br><span class="rec">' + names[0] + '</span>';
+        }
+      }
       html += '<div class="slot-row' + (isNow ? ' now' : '') + '">' +
         '<span class="time">' + fmtClock(start) + '<br>إلى ' + fmtClock(end) + '</span>' +
-        '<span class="prog"><span class="name">' + engine.programs[sl[1]].name + '</span><br>' +
-        '<span class="rec">' + airing + '</span></span>' +
+        '<span class="prog"><span class="name">' + prog.name + '</span><br>' +
+        '<span class="rec">' + airing + '</span>' + extra + '</span>' +
         (isNow ? '<span class="now-tag">مباشر الآن</span>' : '') + '</div>';
     });
     $('todaySlots').innerHTML = html;
@@ -1251,7 +1556,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var dayNames = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
     // أعمدة من السبت إلى الجمعة (weekday: سبت=6، أحد=7، اثنين=1...)
     var cols = [6, 7, 1, 2, 3, 4, 5];
-    var periods = [300, 540, 900, 1140, 1320];
+    var periods = [255, 540, 735, 1110, 1290];
     var nowMins = now.getHours() * 60 + now.getMinutes();
     var html = '<div class="cell head"></div>';
     cols.forEach(function (wd, i) {
