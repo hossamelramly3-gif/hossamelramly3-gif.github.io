@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ولك بالمثل — تطبيق يقين</title>
+<meta property="og:title" content="ادعُ لي في تطبيق يقين — قسم «ولك بالمثل»">
+<meta property="og:description" content="اضغط الرابط يفتح بطاقتي في التطبيق على طول، وادعي لي دعاء كامل… ولك بالمثل">
+<style>
+  body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#0A0A0B;color:#fff;
+       display:flex;min-height:100vh;align-items:center;justify-content:center}
+  .card{max-width:420px;width:92%;background:#14101F;border:1.5px solid #EAC25E;border-radius:22px;
+        padding:28px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  h1{color:#EAC25E;font-size:30px;margin:6px 0 4px}
+  .sub{color:#CFC4E8;font-size:16px;line-height:1.7;margin:8px 0}
+  .code{display:inline-block;background:#EAC25E;color:#281B39;font-weight:900;font-size:20px;
+        padding:6px 22px;border-radius:999px;margin:10px 0;letter-spacing:1px}
+  .btn{display:block;margin:12px auto;padding:15px 18px;border-radius:14px;font-size:18px;font-weight:900;
+       text-decoration:none;max-width:320px}
+  .open{background:#EAC25E;color:#281B39}
+  .dl{background:#281B39;color:#EAC25E;border:1.5px solid #EAC25E}
+  .note{color:#9B8FBF;font-size:13px;line-height:1.7;margin-top:14px}
+  .foot{color:#6E6390;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>ولك بالمثل 🤲</h1>
+  <p class="sub">ادعُ لغيرك… يصلك دعاؤه<br>صاحب البطاقة دي مستني دعاءك</p>
+  <div class="code" id="code">—</div>
+  <a class="btn open" id="openBtn" href="#">افتح البطاقة في التطبيق</a>
+  <a class="btn dl" href="https://hossamelramly3-gif.github.io/download/">حمّل تطبيق يقين</a>
+  <p class="note">لو التطبيق عندك، الضغطة هتفتح البطاقة على طول.<br>
+  لو مش عندك، حمّله الأول وبعدين اضغط الرابط تاني هتفتح البطاقة.</p>
+  <p class="foot">يقين — رفيق المسلم في يومه<br>برمجة وتطوير: حسام الرملي</p>
+</div>
+<script>
+(function(){
+  var c = new URLSearchParams(location.search).get('c') || '';
+  c = c.toUpperCase().replace(/[^A-Z0-9-]/g,'');
+  if (c) document.getElementById('code').textContent = c;
+  var intent = 'intent://walaka?c=' + encodeURIComponent(c) +
+    '#Intent;scheme=yaqeen;package=com.hossamelramly.yaqeen;end';
+  var btn = document.getElementById('openBtn');
+  btn.href = intent;
+  // محاولة فتح تلقائية بعد لحظة (لو التطبيق مثبّت هيفتح، وإلا الصفحة تفضل).
+  setTimeout(function(){ location.href = intent; }, 600);
+})();
+</script>
+</body>
+</html>
