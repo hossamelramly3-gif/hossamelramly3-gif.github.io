@@ -154,9 +154,9 @@ select{border:1.4px solid #ddd3ba;border-radius:12px;padding:10px;font-size:15px
   <section id="tab-share" class="hide">
     <div class="card">
       <h3>📲 شارك الأجر</h3>
-      <div class="mut">شارك هذه الصفحة مع أهلك وأصدقائك، فكل من دعا لصاحبها أو قرأ له قرآناً يصله الأجر بإذن الله. للمشاركة الكاملة: ابعت ملف الصفحة نفسه (HTML) كما وصلك.</div>
+      <div class="mut">شارك هذه الصفحة مع أهلك وأصدقائك، فكل من دعا لصاحبها أو قرأ له قرآناً يصله الأجر بإذن الله. شارك الرابط وستظهر صورة الفقيد واسمه معه.</div>
       <div style="height:12px"></div>
-      <button class="btn" style="width:100%;margin-bottom:10px" onclick="sharePageFile()">📄 مشاركة صفحة الويب نفسها</button>
+      <button class="btn" style="width:100%;margin-bottom:10px" onclick="sharePageFile()">🔗 مشاركة رابط الصفحة</button>
       <div class="sharegrid">
         <button class="wa" onclick="shareTo('wa')">💬 واتساب</button>
         <button class="fb" onclick="shareTo('fb')">📘 فيسبوك</button>
@@ -215,7 +215,7 @@ renderGuests();
 var pageText='صفحة صدقة جارية عن محمود الشامي — اللهم بارك في عمره وصحته وارزقه من واسع فضلك، واجعل عمله خالصًا لوجهك الكريم. ادعوا لصاحبها بالخير والبركة 🤍 (من تطبيق يقين)';
 function shareTo(w){var u='';var t=encodeURIComponent(location.href);if(w==='wa')u='https://wa.me/?text='+t;if(w==='fb')u='https://www.facebook.com/sharer/sharer.php?u='+t;if(w==='tg')u='https://t.me/share/url?url='+t;if(w==='x')u='https://twitter.com/intent/tweet?url='+t;window.open(u,'_blank');}
 function shareNative(){if(navigator.share){navigator.share({title:document.title,url:location.href});}else{copyText(location.href,'تم نسخ رابط الصفحة');}}
-function sharePageFile(){try{var blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});var f=new File([blob],'sadaqa-page.html',{type:'text/html'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:document.title});}else{toast('المتصفح لا يدعم مشاركة الملفات — ابعت ملف الصفحة من تطبيق يقين');}}catch(e){toast('غير متاح في هذا المتصفح');}}
+function sharePageFile(){shareNative();}
 function copyPageText(){copyText(pageText,'تم نسخ الدعاء — شاركه صدقةً جارية 🤍');}
 </script>
 </body>
