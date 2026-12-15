@@ -163,7 +163,7 @@ select{border:1.4px solid #ddd3ba;border-radius:12px;padding:10px;font-size:15px
         <button class="tg" onclick="shareTo('tg')">✈️ تيليجرام</button>
         <button class="x" onclick="shareTo('x')">𝕏 تويتر</button>
         <button class="cp" onclick="shareNative()">🔗 مشاركة</button>
-        <button class="cp" onclick="copyPageText()">📋 نسخ الدعاء</button>
+        <button class="cp" onclick="copyPageText()">🔗 نسخ رابط الصفحة</button>
       </div>
     </div>
   </section>
@@ -194,7 +194,7 @@ render();
 function copyText(txt,msg){if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast(msg)});}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(msg);}}
 function duaText(btn){return btn.closest('.dua').querySelector('p').textContent;}
 function copyDua(btn){copyText(duaText(btn),'✅ تم نسخ الدعاء! شاركه صدقةً جارية 🤍');}
-function shareDua(btn){var t=duaText(btn);if(navigator.share){navigator.share({text:t});}else{copyText(t,'تم نسخ الدعاء للمشاركة');}}
+function shareDua(btn){shareNative();}
 var ra=document.getElementById('radioAudio');
 function toggleRadio(){var b=document.getElementById('radioBtn');if(ra.paused){ra.play();b.textContent='⏸ إيقاف';}else{ra.pause();b.textContent='▶ استماع';}}
 var sa=document.getElementById('surahAudio');
@@ -216,7 +216,7 @@ var pageText='صفحة صدقة جارية عن محمود الشامي — ال
 function shareTo(w){var u='';var t=encodeURIComponent(location.href);if(w==='wa')u='https://wa.me/?text='+t;if(w==='fb')u='https://www.facebook.com/sharer/sharer.php?u='+t;if(w==='tg')u='https://t.me/share/url?url='+t;if(w==='x')u='https://twitter.com/intent/tweet?url='+t;window.open(u,'_blank');}
 function shareNative(){if(navigator.share){navigator.share({title:document.title,url:location.href});}else{copyText(location.href,'تم نسخ رابط الصفحة');}}
 function sharePageFile(){shareNative();}
-function copyPageText(){copyText(pageText,'تم نسخ الدعاء — شاركه صدقةً جارية 🤍');}
+function copyPageText(){copyText(location.href,'تم نسخ رابط الصفحة');}
 </script>
 </body>
 </html>
