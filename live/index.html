@@ -1072,9 +1072,20 @@ function createBroadcastEngine(data, durations, rareDurations) {
     return khatmaCycleReciters(p, day.cycle, day.juz);
   }
 
+  function arabicOrdinal(n) {
+    var units = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر', 'الثالث عشر', 'الرابع عشر', 'الخامس عشر', 'السادس عشر', 'السابع عشر', 'الثامن عشر', 'التاسع عشر'];
+    var tens = ['', '', 'العشرون', 'الثلاثون', 'الأربعون', 'الخمسون', 'الستون', 'السبعون', 'الثمانون', 'التسعون'];
+    var uot = ['', 'الحادي', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع'];
+    function u100(v) { if (v < 20) return units[v]; var t = Math.floor(v / 10), u = v % 10; return u === 0 ? tens[t] : uot[u] + ' و' + tens[t]; }
+    if (n < 100) return u100(n);
+    if (n === 100) return 'المائة';
+    if (n < 200) return 'المائة و' + u100(n - 100);
+    if (n === 200) return 'المائتان';
+    return 'المائتان و' + u100(n - 200);
+  }
   function khatmaPositionLabel(p, surah, ayah) {
-    if (p.kind === 'khatmaQuarter') return 'الربع ' + rubOf(surah, ayah) + ' من 240';
-    return 'الجزء ' + juzOf(surah, ayah) + ' من 30';
+    if (p.kind === 'khatmaQuarter') return 'الربع ' + arabicOrdinal(rubOf(surah, ayah));
+    return 'الجزء ' + arabicOrdinal(juzOf(surah, ayah));
   }
 
   function segmentKey(pos) {
