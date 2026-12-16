@@ -1084,8 +1084,8 @@ function createBroadcastEngine(data, durations, rareDurations) {
     return 'المائتان و' + u100(n - 200);
   }
   function khatmaPositionLabel(p, surah, ayah) {
-    if (p.kind === 'khatmaQuarter') return 'الربع ' + arabicOrdinal(rubOf(surah, ayah));
-    return 'الجزء ' + arabicOrdinal(juzOf(surah, ayah));
+    if (p.kind === 'khatmaQuarter') return 'الربع ' + toArabicIndic(rubOf(surah, ayah));
+    return 'الجزء ' + toArabicIndic(juzOf(surah, ayah));
   }
 
   function segmentKey(pos) {
