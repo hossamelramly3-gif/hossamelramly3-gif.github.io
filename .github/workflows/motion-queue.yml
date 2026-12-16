@@ -44,6 +44,7 @@ jobs:
           npm install --no-audit --no-fund
           node -e "const q=require('/tmp/queue.json'); const it=q.items[0]; require('fs').writeFileSync('plan.json', JSON.stringify(it.plan)); console.log(it.out_name)" > /tmp/out_name.txt
           cat /tmp/out_name.txt
+          curl -s -X POST "https://yaqeen-publisher.hossam-elramly2.workers.dev/motion/rendering" -H 'Content-Type: application/json' -d "{\"out_name\":\"$(cat /tmp/out_name.txt)\"}" || true
           npx remotion render src/index.ts YaqeenMotion out/video.mp4 --props=plan.json --concurrency=4
       - name: Publish and clear queue entry
         if: steps.queue.outputs.count != '0'
