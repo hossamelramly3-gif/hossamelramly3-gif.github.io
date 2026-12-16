@@ -1,0 +1,20 @@
+name: upload-apk
+on:
+  repository_dispatch:
+    types: [upload-apk]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apk-upload-296
+      - name: Join parts and upload release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat tmp296/part1.bin tmp296/part2.bin tmp296/part3.bin tmp296/part4.bin > yaqeen_296.apk
+          echo "67cbed40c27aef0db64ad6474e56bb28  yaqeen_296.apk" | md5sum -c -
+          gh release upload yaqeen-builds yaqeen_296.apk --clobber
