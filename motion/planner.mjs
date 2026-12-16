@@ -33,7 +33,11 @@ function kindOf(text, i) {
 }
 function trim(t, n) {
   t = t.replace(/\s+/g, ' ').trim();
-  return t.length <= n ? t : t.slice(0, n).trim() + '…';
+  if (t.length <= n) return t;
+  // قص على حد كلمة كاملة — ممنوع قص كلمة من نصها
+  const cut = t.slice(0, n + 1);
+  const at = cut.lastIndexOf(' ');
+  return (at > 8 ? cut.slice(0, at) : cut.slice(0, n)).trim() + '…';
 }
 
 const scenes = [];
@@ -48,11 +52,14 @@ groups.forEach((g, i) => {
   const text = g.map((c) => c.t).join(' ');
   const kw = g.find((c) => KIND_RULES.some(([re]) => re.test(c.t))) || g[0];
   const kwIdx = g.indexOf(kw);
-  const subCap = g[kwIdx + 1] || g.find((c) => c !== kw) || {};
+  // العنوان جملة كاملة من نص المشهد بدءًا من كلمة المفتاح، لا قصاصة
+  const fromKw = g.slice(kwIdx).map((c) => c.t).join(' ');
+  const headline = trim(fromKw, 46);
+  const rest = fromKw.slice(headline.replace(/…$/, '').length).trim();
   scenes.push({
     start: s, end: e, kind: kindOf(text, i),
-    headline: trim(kw.t, 40),
-    sub: trim(subCap.t || '', 46),
+    headline,
+    sub: trim(rest, 60),
   });
   cursor = e;
 });
