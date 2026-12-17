@@ -2050,6 +2050,15 @@ if (typeof module !== 'undefined' && module.exports) {
   // والنصوص والتفسير ومدد النادرة تُحمَّل بعده دون حجب الفتح
   // (اتصال بطيء كان يعلّق الصفحة على «جارٍ تجهيز البث»).
   var durationsCache = null;
+  window.addEventListener('error', function (e) {
+    var el = $('loading');
+    if (el && !el.classList.contains('hidden')) {
+      el.textContent = 'حدث خطأ في تجهيز البث — حدّث الصفحة';
+    }
+    var note = $('errorNote');
+    if (note) { note.textContent = 'خطأ: ' + (e.message || 'غير معروف'); note.classList.remove('hidden'); }
+  });
+  function safeRender(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }
   function showBroadcast() {
     engine = createBroadcastEngine(data, durationsCache, rareDurationsCache || {});
     $('loading').classList.add('hidden');
@@ -2057,11 +2066,11 @@ if (typeof module !== 'undefined' && module.exports) {
     var now = cairoNowMs();
     curPos = engine.broadcastPositionAt(now);
     curKey = engine.segmentKey(curPos);
-    renderStatic(curPos);
-    if (curPos.item) { displayedAyah = curPos.ayah; renderAyah(curPos.ayah); }
-    renderNowNext(now);
-    renderToday(now);
-    renderWeek(now);
+    safeRender(function () { renderStatic(curPos); });
+    if (curPos.item) { displayedAyah = curPos.ayah; safeRender(function () { renderAyah(curPos.ayah); }); }
+    safeRender(function () { renderNowNext(now); });
+    safeRender(function () { renderToday(now); });
+    safeRender(function () { renderWeek(now); });
   }
   var rareDurationsCache = null;
   Promise.all([
