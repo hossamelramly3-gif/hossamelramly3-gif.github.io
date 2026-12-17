@@ -1083,9 +1083,12 @@ function createBroadcastEngine(data, durations, rareDurations) {
     if (n === 200) return 'المائتان';
     return 'المائتان و' + u100(n - 200);
   }
+  function digitsAr(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
   function khatmaPositionLabel(p, surah, ayah) {
-    if (p.kind === 'khatmaQuarter') return 'الربع ' + toArabicIndic(rubOf(surah, ayah));
-    return 'الجزء ' + toArabicIndic(juzOf(surah, ayah));
+    if (p.kind === 'khatmaQuarter') return 'الربع ' + digitsAr(rubOf(surah, ayah));
+    return 'الجزء ' + digitsAr(juzOf(surah, ayah));
   }
 
   function segmentKey(pos) {
@@ -2098,11 +2101,11 @@ if (typeof module !== 'undefined' && module.exports) {
       var now2 = cairoNowMs();
       curPos = engine.broadcastPositionAt(now2);
       curKey = engine.segmentKey(curPos);
-      renderStatic(curPos);
-      if (curPos.item) { displayedAyah = curPos.ayah; renderAyah(curPos.ayah); }
-      renderNowNext(now2);
-      renderToday(now2);
-      renderWeek(now2);
+      safeRender(function () { renderStatic(curPos); });
+      if (curPos.item) { displayedAyah = curPos.ayah; safeRender(function () { renderAyah(curPos.ayah); }); }
+      safeRender(function () { renderNowNext(now2); });
+      safeRender(function () { renderToday(now2); });
+      safeRender(function () { renderWeek(now2); });
     }).catch(function () {});
   }).catch(function () {
     $('loading').textContent = 'تعذّر تحميل بيانات البث — حدّث الصفحة';
