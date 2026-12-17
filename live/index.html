@@ -1335,8 +1335,30 @@ if (typeof module !== 'undefined' && module.exports) {
     for (var i = 0; i < t.starts.length; i++) if (ms < t.ends[i]) return i + 1;
     return t.starts.length;
   }
+  function fetchWithTimeout(url, ms) {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (r) { if (timer) clearTimeout(timer); return r; })
+      .catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
   function fetchJson(url) {
-    return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return fetchWithTimeout(url, 25000)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () {
+        return fetchWithTimeout(url, 25000)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      });
+  }
+  function fetchBin(url) {
+    return fetchWithTimeout(url, 25000)
+      .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+      .catch(function () {
+        return fetchWithTimeout(url, 25000)
+          .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+          .catch(function () { return null; });
+      });
   }
   function loadTimings(mushaf, surah, ayahCount) {
     var key = (mushaf.key || mushaf.code || '') + '_' + surah;
@@ -2024,17 +2046,12 @@ if (typeof module !== 'undefined' && module.exports) {
   });
 
   // ---------- التحميل ----------
-  Promise.all([
-    fetchJson('live_data.json'),
-    fetchJson('quran_text.json'),
-    fetchJson('jalalayn.json'),
-    fetch('durations.bin').then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; }),
-    fetchJson('rare_durations.json'),
-  ]).then(function (res) {
-    data = res[0]; quranText = res[1]; jalalayn = res[2];
-    var durations = res[3] ? parseDurationsBin(res[3]) : null;
-    if (!data || !durations) { $('loading').textContent = 'تعذّر تحميل بيانات البث — حدّث الصفحة'; return; }
-    engine = createBroadcastEngine(data, durations, res[4] || {});
+  // مرحلتان: الأساسي (بيانات البث + المدد) يفتح البث فورًا،
+  // والنصوص والتفسير ومدد النادرة تُحمَّل بعده دون حجب الفتح
+  // (اتصال بطيء كان يعلّق الصفحة على «جارٍ تجهيز البث»).
+  var durationsCache = null;
+  function showBroadcast() {
+    engine = createBroadcastEngine(data, durationsCache, rareDurationsCache || {});
     $('loading').classList.add('hidden');
     $('app').classList.remove('hidden');
     var now = cairoNowMs();
@@ -2045,12 +2062,39 @@ if (typeof module !== 'undefined' && module.exports) {
     renderNowNext(now);
     renderToday(now);
     renderWeek(now);
+  }
+  var rareDurationsCache = null;
+  Promise.all([
+    fetchJson('live_data.json'),
+    fetchBin('durations.bin'),
+  ]).then(function (res) {
+    data = res[0];
+    durationsCache = res[1] ? parseDurationsBin(res[1]) : null;
+    if (!data || !durationsCache) { $('loading').textContent = 'تعذّر تحميل بيانات البث — حدّث الصفحة'; return; }
+    showBroadcast();
     // تشغيل تلقائي فور الفتح: ينضم للبث الحي من موضعه الحالي.
     started = true; userPaused = false;
     applyMute(); setPlayLabel();
     joinLive(true);
     setInterval(tick, 1000);
     tick();
+    // المرحلة الثانية: النصوص والتفسير ومدد النادرة.
+    Promise.all([
+      fetchJson('quran_text.json'),
+      fetchJson('jalalayn.json'),
+      fetchJson('rare_durations.json'),
+    ]).then(function (res2) {
+      quranText = res2[0]; jalalayn = res2[1]; rareDurationsCache = res2[2] || {};
+      engine = createBroadcastEngine(data, durationsCache, rareDurationsCache);
+      var now2 = cairoNowMs();
+      curPos = engine.broadcastPositionAt(now2);
+      curKey = engine.segmentKey(curPos);
+      renderStatic(curPos);
+      if (curPos.item) { displayedAyah = curPos.ayah; renderAyah(curPos.ayah); }
+      renderNowNext(now2);
+      renderToday(now2);
+      renderWeek(now2);
+    }).catch(function () {});
   }).catch(function () {
     $('loading').textContent = 'تعذّر تحميل بيانات البث — حدّث الصفحة';
   });
