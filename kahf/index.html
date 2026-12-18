@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سورة الكهف مباشر — يقين</title>
+<meta name="description" content="بث مباشر متصل لتلاوات سورة الكهف بأصوات كل القراء — يقين، رفيق المسلم في يومه">
+<meta property="og:title" content="سورة الكهف مباشر — يقين">
+<meta property="og:description" content="استمع لتلاوات سورة الكهف بثًا مباشرًا متصلًا بأصوات كل القراء">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hossamelramly3-gif.github.io/kahf/">
+<meta name="theme-color" content="#0b1026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Cairo',sans-serif;background:radial-gradient(120% 90% at 50% 0%,#1b2450 0%,#0b1026 55%,#070b1d 100%);color:#f5f5f5;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px 28px}
+  .brand{display:flex;align-items:center;gap:10px;margin-top:6px}
+  .brand img{width:44px;height:44px;border-radius:10px}
+  .brand .t{font-weight:900;font-size:22px;color:#eac25e}
+  .brand .s{font-size:12px;color:#cfd3e6}
+  .card{margin-top:22px;width:100%;max-width:520px;background:linear-gradient(160deg,#232c5e,#141b3d);border:1.4px solid #d7ad57;border-radius:26px;padding:22px 20px 20px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:900}
+  .dot{width:9px;height:9px;border-radius:50%;background:#e5484d;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{margin:10px 0 2px;font-size:32px;font-weight:900}
+  .reciter{font-size:20px;font-weight:700;color:#eac25e;min-height:30px}
+  .riwaya{font-size:13px;color:#cfd3e6;min-height:20px}
+  .play{margin:18px auto 6px;width:86px;height:86px;border-radius:50%;border:2px solid #eac25e;background:#eac25e;color:#0b1026;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .play:active{transform:scale(.96)}
+  .bar{height:8px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:14px 4px 6px}
+  .fill{height:100%;width:0%;background:#eac25e;border-radius:99px;transition:width .5s linear}
+  .times{display:flex;justify-content:space-between;font-size:12px;color:#cfd3e6;padding:0 4px}
+  .next{margin-top:12px;font-size:13px;color:#cfd3e6}
+  .next b{color:#f5f5f5}
+  .share{margin-top:16px;width:100%;padding:13px;border:none;border-radius:16px;background:#5b3a8e;color:#fff;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer}
+  .share:active{transform:scale(.98)}
+  .hint{margin-top:10px;font-size:12px;color:#9aa1c2}
+  footer{margin-top:auto;padding-top:26px;font-size:12px;color:#9aa1c2;text-align:center}
+  footer b{color:#eac25e}
+</style>
+</head>
+<body>
+  <div class="brand">
+    <img src="logo.png" alt="يقين" onerror="this.style.display='none'">
+    <div>
+      <div class="t">يقين</div>
+      <div class="s">رفيق المسلم في يومه</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="live"><span class="dot"></span> مباشر <span id="count" style="font-weight:400;color:#cfd3e6"></span></div>
+    <h1>سورة الكهف</h1>
+    <div class="reciter" id="reciter">جارٍ تجهيز البث…</div>
+    <div class="riwaya" id="riwaya"></div>
+    <button class="play" id="playBtn" aria-label="تشغيل">▶</button>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="times"><span id="elapsed">٠:٠٠</span><span id="remaining">متبقي ٠:٠٠</span></div>
+    <div class="next" id="next"></div>
+    <button class="share" id="shareBtn">مشاركة البث</button>
+    <div class="hint" id="hint">اضغط تشغيل لسماع البث في موضعه الحالي — بث متصل لا ينقطع</div>
+  </div>
+
+  <footer>صدقة جارية عن أبي رحمه الله، وعن جميع أموات المسلمين<br><b>تطوير وبرمجة: حسام الرملي</b></footer>
+
+<script>
+(function(){
+  var EPOCH = Date.parse('2026-01-01T00:00:00+02:00');
+  var reciters = [], cycle = 0, curIdx = -1;
+  var audio = new Audio();
+  audio.preload = 'auto';
+  var playing = false, userStarted = false;
+  var $ = function(id){ return document.getElementById(id); };
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/[0-9]/g, function(c){ return AR[c]; }); }
+  function fmt(sec){ sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec/60), s = sec%60; return ar(m) + ':' + ar(String(s).padStart(2,'0')); }
+  function positionAt(nowMs){
+    var t = Math.floor((nowMs - EPOCH)/1000) % cycle;
+    if (t < 0) t += cycle;
+    for (var i=0;i<reciters.length;i++){
+      var d = reciters[i].dur;
+      if (d <= 0) continue;
+      if (t < d) return {index:i, offset:t, remaining:d-t};
+      t -= d;
+    }
+    return {index:0, offset:0, remaining:0};
+  }
+  function render(){
+    if (!reciters.length) return;
+    var pos = positionAt(Date.now());
+    var r = reciters[pos.index];
+    var nxt = reciters[(pos.index+1) % reciters.length];
+    $('reciter').textContent = 'بصوت ' + r.name;
+    $('riwaya').textContent = r.riwaya || '';
+    $('count').textContent = '· ' + ar(reciters.length) + ' قارئ وراء بعضهم';
+    $('next').innerHTML = 'القارئ التالي: <b>' + nxt.name + '</b>';
+    $('elapsed').textContent = fmt(pos.offset);
+    $('remaining').textContent = 'متبقي ' + fmt(pos.remaining);
+    $('fill').style.width = (r.dur > 0 ? (pos.offset / r.dur * 100) : 0) + '%';
+    if (playing && pos.index !== curIdx) loadCurrent(pos);
+  }
+  function loadCurrent(pos){
+    pos = pos || positionAt(Date.now());
+    curIdx = pos.index;
+    var r = reciters[curIdx];
+    audio.src = r.url;
+    var seeked = false;
+    audio.oncanplay = function(){
+      if (!seeked){ seeked = true; try{ audio.currentTime = pos.offset; }catch(e){} }
+      if (playing) audio.play().catch(function(){});
+    };
+    audio.onended = function(){ if (playing) loadCurrent(); };
+    audio.onerror = function(){ if (playing) setTimeout(function(){ loadCurrent(); }, 3000); };
+    audio.load();
+  }
+  function driftCheck(){
+    if (!playing || !reciters.length || audio.readyState < 2) return;
+    var pos = positionAt(Date.now());
+    if (pos.index !== curIdx){ loadCurrent(pos); return; }
+    if (Math.abs(audio.currentTime - pos.offset) > 6){
+      try{ audio.currentTime = pos.offset; }catch(e){}
+    }
+  }
+  $('playBtn').addEventListener('click', function(){
+    if (!reciters.length) return;
+    if (!playing){
+      playing = true; userStarted = true;
+      $('playBtn').textContent = '⏸';
+      $('hint').textContent = 'البث شغال — اللي يفتح الرابط يسمع نفس الموضع';
+      loadCurrent();
+    } else {
+      playing = false;
+      $('playBtn').textContent = '▶';
+      audio.pause();
+    }
+  });
+  $('shareBtn').addEventListener('click', function(){
+    var url = 'https://hossamelramly3-gif.github.io/kahf/';
+    var r = reciters.length ? reciters[positionAt(Date.now()).index] : null;
+    var text = 'سورة الكهف مباشر — يقين' + (r ? '\nالآن بصوت ' + r.name : '') + '\nاستمع للبث المباشر: ' + url;
+    if (navigator.share){
+      navigator.share({title:'سورة الكهف مباشر — يقين', text:text, url:url}).catch(function(){});
+    } else if (navigator.clipboard){
+      navigator.clipboard.writeText(text).then(function(){
+        $('hint').textContent = 'اتنسخ رابط البث — الصقه في أي مكان';
+      });
+    }
+  });
+  fetch('kahf_live.json').then(function(r){ return r.json(); }).then(function(d){
+    reciters = (d.reciters || []).filter(function(r){ return r.url && r.dur > 0; });
+    cycle = reciters.reduce(function(a,r){ return a + r.dur; }, 0);
+    render();
+  }).catch(function(){
+    $('reciter').textContent = 'تعذّر تحميل البث — حدّث الصفحة';
+  });
+  setInterval(render, 1000);
+  setInterval(driftCheck, 15000);
+})();
+</script>
+</body>
+</html>
