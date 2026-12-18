@@ -1,0 +1,1630 @@
+{
+ "reciters": [
+  {
+   "name": "إبراهيم الأخضر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/018.mp3",
+   "dur": 2262
+  },
+  {
+   "name": "أكرم العلاقمي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/akram-alaqmi/r1/018.mp3",
+   "dur": 2008
+  },
+  {
+   "name": "ماجد العنزي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/majed-anazi/r1/018.mp3",
+   "dur": 1843
+  },
+  {
+   "name": "ماهر المعيقلي",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/maher-muaiqly/r3/018.mp3",
+   "dur": 2250
+  },
+  {
+   "name": "ماهر المعيقلي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/maher-muaiqly/r1/018.mp3",
+   "dur": 1393
+  },
+  {
+   "name": "محمد الأيراوي",
+   "riwaya": "ورش عن نافع من طريق الأزرق - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-iraoui/r1/018.mp3",
+   "dur": 2185
+  },
+  {
+   "name": "محمد الطبلاوي",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-tablawi/r2/018.mp3",
+   "dur": 4642
+  },
+  {
+   "name": "محمد الطبلاوي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/018.mp3",
+   "dur": 1857
+  },
+  {
+   "name": "محمد اللحيدان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/018.mp3",
+   "dur": 1788
+  },
+  {
+   "name": "محمد المحيسني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-muhaisni/r1/018.mp3",
+   "dur": 1464
+  },
+  {
+   "name": "محمد أيوب",
+   "riwaya": "حفص عن عاصم - تلاوة مميزة",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r2/018.mp3",
+   "dur": 1466
+  },
+  {
+   "name": "محمد أيوب",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/018.mp3",
+   "dur": 1976
+  },
+  {
+   "name": "محمد صالح عالم شاه",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/018.mp3",
+   "dur": 1623
+  },
+  {
+   "name": "محمد جبريل",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-jibreel/r1/018.mp3",
+   "dur": 1767
+  },
+  {
+   "name": "محمد صديق المنشاوي",
+   "riwaya": "حفص عن عاصم - المصحف المعلم",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/018.mp3",
+   "dur": 3814
+  },
+  {
+   "name": "محمد صديق المنشاوي",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/018.mp3",
+   "dur": 4035
+  },
+  {
+   "name": "محمد صديق المنشاوي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/018.mp3",
+   "dur": 2102
+  },
+  {
+   "name": "محمد صديق المنشاوي",
+   "riwaya": "حفص عن عاصم - تسجيل عام 1387 هـ - 1967م",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/018.mp3",
+   "dur": 2110
+  },
+  {
+   "name": "محمد عبدالكريم",
+   "riwaya": "ورش عن نافع من طريق أبي بكر الأصبهاني - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r2/018.mp3",
+   "dur": 1782
+  },
+  {
+   "name": "محمد عبدالكريم",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r1/018.mp3",
+   "dur": 1570
+  },
+  {
+   "name": "محمد عبدالحكيم سعيد العبدالله",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-abdullah/r2/018.mp3",
+   "dur": 2460
+  },
+  {
+   "name": "محمد عبدالحكيم سعيد العبدالله",
+   "riwaya": "البزي وقنبل عن ابن كثير - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-abdullah/r1/018.mp3",
+   "dur": 2169
+  },
+  {
+   "name": "محمود خليل الحصري",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r5/018.mp3",
+   "dur": 2568
+  },
+  {
+   "name": "محمود خليل الحصري",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r4/018.mp3",
+   "dur": 2551
+  },
+  {
+   "name": "محمود خليل الحصري",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r3/018.mp3",
+   "dur": 3048
+  },
+  {
+   "name": "محمود خليل الحصري",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r2/018.mp3",
+   "dur": 4180
+  },
+  {
+   "name": "محمود خليل الحصري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/018.mp3",
+   "dur": 2869
+  },
+  {
+   "name": "إدريس أبكر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/idrees-abkar/r1/018.mp3",
+   "dur": 2211
+  },
+  {
+   "name": "محمود علي البنا",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-banna/r2/018.mp3",
+   "dur": 4678
+  },
+  {
+   "name": "محمود علي البنا",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-banna/r1/018.mp3",
+   "dur": 2063
+  },
+  {
+   "name": "مشاري العفاسي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/018.mp3",
+   "dur": 1995
+  },
+  {
+   "name": "مصطفى إسماعيل",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/mustafa-ismail/r2/018.mp3",
+   "dur": 5475
+  },
+  {
+   "name": "مصطفى إسماعيل",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mustafa-ismail/r1/018.mp3",
+   "dur": 2357
+  },
+  {
+   "name": "مصطفى اللاهوني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mustafa-lahouni/r1/018.mp3",
+   "dur": 1925
+  },
+  {
+   "name": "مصطفى رعد العزاوي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mustafa-azzawi/r1/018.mp3",
+   "dur": 1839
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muftah-saltani/r5/018.mp3",
+   "dur": 1785
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muftah-saltani/r3/018.mp3",
+   "dur": 1531
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muftah-saltani/r2/018.mp3",
+   "dur": 1821
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muftah-saltani/r1/018.mp3",
+   "dur": 1680
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "شعبة  عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muftah-saltani/r4/018.mp3",
+   "dur": 1786
+  },
+  {
+   "name": "الزين محمد أحمد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/zain-ahmad/r1/018.mp3",
+   "dur": 1684
+  },
+  {
+   "name": "محمد سايد",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-saayed/r1/018.mp3",
+   "dur": 1785
+  },
+  {
+   "name": "عبدالرحمن السويّد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulrahman-suwayid/r1/018.mp3",
+   "dur": 1644
+  },
+  {
+   "name": "عبدالإله بن عون",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulelah-aoun/r1/018.mp3",
+   "dur": 1345
+  },
+  {
+   "name": "أحمد طالب بن حميد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-humaid/r1/018.mp3",
+   "dur": 2044
+  },
+  {
+   "name": "نورين محمد صديق",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/noreen-siddiq/r1/018.mp3",
+   "dur": 1778
+  },
+  {
+   "name": "ماجد الزامل",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/018.mp3",
+   "dur": 1498
+  },
+  {
+   "name": "القارئ ياسين",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/yassen-jazairi/r1/018.mp3",
+   "dur": 2108
+  },
+  {
+   "name": "ماهر شخاشيرو",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/maher-shakhashiro/r1/018.mp3",
+   "dur": 1549
+  },
+  {
+   "name": "العشري عمران",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ashri-omran/r1/018.mp3",
+   "dur": 1883
+  },
+  {
+   "name": "محمد المنشد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-monshed/r1/018.mp3",
+   "dur": 1901
+  },
+  {
+   "name": "محمود الشيمي",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-sheimy/r1/018.mp3",
+   "dur": 1996
+  },
+  {
+   "name": "ياسر سلامة",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/yasser-salama/r1/018.mp3",
+   "dur": 1758
+  },
+  {
+   "name": "خالد المهنا",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalid-mohanna/r1/018.mp3",
+   "dur": 1930
+  },
+  {
+   "name": "العيون الكوشي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/018.mp3",
+   "dur": 1906
+  },
+  {
+   "name": "عادل الكلباني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/adel-kalbani/r1/018.mp3",
+   "dur": 1442
+  },
+  {
+   "name": "موسى بلال",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/musa-bilal/r1/018.mp3",
+   "dur": 1382
+  },
+  {
+   "name": "حاتم فريد الواعر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/hatem-waer/r1/018.mp3",
+   "dur": 1917
+  },
+  {
+   "name": "إبراهيم الجرمي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ibrahim-jormy/r1/018.mp3",
+   "dur": 1987
+  },
+  {
+   "name": "محمود الرفاعي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-rifai/r1/018.mp3",
+   "dur": 1874
+  },
+  {
+   "name": "توفيق الصايغ",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/018.mp3",
+   "dur": 1746
+  },
+  {
+   "name": "إبراهيم الدوسري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ibrahim-dosari/r2/018.mp3",
+   "dur": 2338
+  },
+  {
+   "name": "إبراهيم الدوسري",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/018.mp3",
+   "dur": 2552
+  },
+  {
+   "name": "جمال شاكر عبدالله",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/jamal-abdullah/r1/018.mp3",
+   "dur": 1538
+  },
+  {
+   "name": "جمعان العصيمي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/018.mp3",
+   "dur": 1625
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/018.mp3",
+   "dur": 1506
+  },
+  {
+   "name": "معيض الحارثي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/moeedh-harthi/r1/018.mp3",
+   "dur": 1590
+  },
+  {
+   "name": "محمد رشاد الشريف",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-shareef/r1/018.mp3",
+   "dur": 1946
+  },
+  {
+   "name": "إبراهيم الجبرين",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ibrahim-jibreen/r1/018.mp3",
+   "dur": 1767
+  },
+  {
+   "name": "خالد الجليل",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalid-jalil/r1/018.mp3",
+   "dur": 1807
+  },
+  {
+   "name": "أحمد الطرابلسي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r2/018.mp3",
+   "dur": 2007
+  },
+  {
+   "name": "أحمد الطرابلسي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r1/018.mp3",
+   "dur": 2309
+  },
+  {
+   "name": "عبدالله الكندري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-kandari/r1/018.mp3",
+   "dur": 1848
+  },
+  {
+   "name": "أحمد عامر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-amer/r1/018.mp3",
+   "dur": 2039
+  },
+  {
+   "name": "أحمد الحذيفي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-hudhaifi/r1/018.mp3",
+   "dur": 1683
+  },
+  {
+   "name": "محمد عثمان خان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-khan/r1/018.mp3",
+   "dur": 1701
+  },
+  {
+   "name": "الدوكالي محمد العالم",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/dokali-alim/r1/018.mp3",
+   "dur": 1902
+  },
+  {
+   "name": "خالد القحطاني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalid-qahtani/r1/018.mp3",
+   "dur": 1737
+  },
+  {
+   "name": "الفاتح محمد الزبير",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/fateh-zubair/r1/018.mp3",
+   "dur": 1520
+  },
+  {
+   "name": "عبدالله القرافي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-qarafi/r1/018.mp3",
+   "dur": 1747
+  },
+  {
+   "name": "عبدالبديع غيلان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulbadi-ghailan/r1/018.mp3",
+   "dur": 1667
+  },
+  {
+   "name": "محمد برهجي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/018.mp3",
+   "dur": 1709
+  },
+  {
+   "name": "يوسف العيدروس",
+   "riwaya": "حفص عن عاصم - تلاوة مميزة",
+   "url": "https://cdn.mp3quran.net/audio/yousef-aidarous/r1/018.mp3",
+   "dur": 2131
+  },
+  {
+   "name": "حسن الدغريري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/018.mp3",
+   "dur": 1784
+  },
+  {
+   "name": "محمد الفقيه",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-faqih/r1/018.mp3",
+   "dur": 1575
+  },
+  {
+   "name": "جنيد آدم عبدالله",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/junaid-abdullah/r1/018.mp3",
+   "dur": 1650
+  },
+  {
+   "name": "خالد الزيادي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalid-ziyadi/r1/018.mp3",
+   "dur": 2222
+  },
+  {
+   "name": "إبراهيم الشهري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ibrahim-shahri/r1/018.mp3",
+   "dur": 1884
+  },
+  {
+   "name": "عبدالرحمن بن عبدالرزاق البدر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulrahman-badr/r1/018.mp3",
+   "dur": 1511
+  },
+  {
+   "name": "عليجان قوري حمدان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/alijon-hamdan/r1/018.mp3",
+   "dur": 2279
+  },
+  {
+   "name": "محمد الزبيدي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-zubaidi/r1/018.mp3",
+   "dur": 1840
+  },
+  {
+   "name": "عبد المجيب بنكيران",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdelmoujib-benkirane/r1/018.mp3",
+   "dur": 1744
+  },
+  {
+   "name": "طارق عبدالغني دعوب",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/tareq-daawob/r1/018.mp3",
+   "dur": 2086
+  },
+  {
+   "name": "محمد ديبيروف",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-dibirov/r1/018.mp3",
+   "dur": 1873
+  },
+  {
+   "name": "عاصم اللحیدان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/asim-luhaidan/r1/018.mp3",
+   "dur": 2011
+  },
+  {
+   "name": "محمود حرفوش",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-harfoush/r1/018.mp3",
+   "dur": 2102
+  },
+  {
+   "name": "أيمن رشدي سويد",
+   "riwaya": "حفص عن عاصم - المصحف المعلم",
+   "url": "https://server15.mp3quran.net/a-rushdi/Almusshaf-Al-Mo-lim/018.mp3",
+   "dur": 3107
+  },
+  {
+   "name": "بندر بليله",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/018.mp3",
+   "dur": 1451
+  },
+  {
+   "name": "وديع اليمني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/018.mp3",
+   "dur": 2008
+  },
+  {
+   "name": "خالد عبدالكافي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalid-abdulkafi/r1/018.mp3",
+   "dur": 1604
+  },
+  {
+   "name": "رعد محمد الكردي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/raad-kurdi/r1/018.mp3",
+   "dur": 2257
+  },
+  {
+   "name": "عبدالرحمن العوسي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulrahman-oosi/r1/018.mp3",
+   "dur": 1710
+  },
+  {
+   "name": "خالد الغامدي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalid-ghamdi/r1/018.mp3",
+   "dur": 1594
+  },
+  {
+   "name": "عبدالمجيد الأركاني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulmajeed-arkani/r1/018.mp3",
+   "dur": 1912
+  },
+  {
+   "name": "محمد خليل القارئ",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/018.mp3",
+   "dur": 1775
+  },
+  {
+   "name": "خالد الوهيبي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalid-wahaibi/r1/018.mp3",
+   "dur": 1667
+  },
+  {
+   "name": "رامي الدعيس",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/rami-duais/r1/018.mp3",
+   "dur": 1775
+  },
+  {
+   "name": "هزاع البلوشي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/hazza-balushi/r1/018.mp3",
+   "dur": 1949
+  },
+  {
+   "name": "عبدالرحمن الماجد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/018.mp3",
+   "dur": 1646
+  },
+  {
+   "name": "مروان العكري",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/marwan-akri/r1/018.mp3",
+   "dur": 1969
+  },
+  {
+   "name": "خليفة الطنيجي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/018.mp3",
+   "dur": 1782
+  },
+  {
+   "name": "محمد رفعت",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-refaat/r1/018.mp3",
+   "dur": 5168
+  },
+  {
+   "name": "عبدالله الموسى",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/018.mp3",
+   "dur": 1662
+  },
+  {
+   "name": "عبدالله الخلف",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-khalaf/r1/018.mp3",
+   "dur": 1502
+  },
+  {
+   "name": "منصور السالمي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/018.mp3",
+   "dur": 1854
+  },
+  {
+   "name": "خالد الشارخ",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalid-sharekh/r1/018.mp3",
+   "dur": 1639
+  },
+  {
+   "name": "ناصر العصفور",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/nasser-asfour/r1/018.mp3",
+   "dur": 1491
+  },
+  {
+   "name": "داود حمزة",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/018.mp3",
+   "dur": 1868
+  },
+  {
+   "name": "محمد البخيت",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-bukhait/r1/018.mp3",
+   "dur": 2010
+  },
+  {
+   "name": "ناصر الماجد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/nasser-majed/r1/018.mp3",
+   "dur": 1620
+  },
+  {
+   "name": "أحمد السويلم",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-suwailem/r1/018.mp3",
+   "dur": 1448
+  },
+  {
+   "name": "إسلام صبحي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/islam-sobhi/r1/018.mp3",
+   "dur": 1903
+  },
+  {
+   "name": "بدر التركي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/badr-turki/r1/018.mp3",
+   "dur": 1699
+  },
+  {
+   "name": "أحمد خليل شاهين",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-shaheen/r1/018.mp3",
+   "dur": 2170
+  },
+  {
+   "name": "سعد المقرن",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saad-muqrin/r1/018.mp3",
+   "dur": 1334
+  },
+  {
+   "name": "أحمد النفيس",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/018.mp3",
+   "dur": 1977
+  },
+  {
+   "name": "رشيد إفراد",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/rachid-ifrad/r1/018.mp3",
+   "dur": 3234
+  },
+  {
+   "name": "عمر الدريويز",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/omar-duraiwiz/r1/018.mp3",
+   "dur": 2146
+  },
+  {
+   "name": "عبدالعزيز العسيري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulaziz-asiri/r1/018.mp3",
+   "dur": 2900
+  },
+  {
+   "name": "يونس اسويلص",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/younes-souilass/r1/018.mp3",
+   "dur": 1961
+  },
+  {
+   "name": "أحمد ديبان",
+   "riwaya": "ورش عن نافع من طريق الأزرق - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r7/018.mp3",
+   "dur": 2404
+  },
+  {
+   "name": "أحمد ديبان",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r6/018.mp3",
+   "dur": 1732
+  },
+  {
+   "name": "أحمد ديبان",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r5/018.mp3",
+   "dur": 1780
+  },
+  {
+   "name": "أحمد ديبان",
+   "riwaya": "البزي عن ابن كثير - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r4/018.mp3",
+   "dur": 1613
+  },
+  {
+   "name": "أحمد ديبان",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r3/018.mp3",
+   "dur": 1615
+  },
+  {
+   "name": "أحمد ديبان",
+   "riwaya": "شعبة  عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r2/018.mp3",
+   "dur": 1713
+  },
+  {
+   "name": "أحمد ديبان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r1/018.mp3",
+   "dur": 1924
+  },
+  {
+   "name": "عبدالله كامل",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-kamel/r1/018.mp3",
+   "dur": 2165
+  },
+  {
+   "name": "بيشه وا قادر الكردي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/018.mp3",
+   "dur": 1711
+  },
+  {
+   "name": "رشيد بلعالية",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/rachid-belalia/r1/018.mp3",
+   "dur": 1774
+  },
+  {
+   "name": "نذير المالكي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/nadhir-maliki/r1/018.mp3",
+   "dur": 1986
+  },
+  {
+   "name": "عكاشة كميني",
+   "riwaya": "البزي عن ابن كثير - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/okasha-kameny/r2/018.mp3",
+   "dur": 1745
+  },
+  {
+   "name": "هيثم الدخين",
+   "riwaya": "حفص عن عاصم - تلاوة مميزة",
+   "url": "https://cdn.mp3quran.net/audio/haitham-dukhain/r1/018.mp3",
+   "dur": 1949
+  },
+  {
+   "name": "محمد أبو سنينة",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-abusnaina/r1/018.mp3",
+   "dur": 1980
+  },
+  {
+   "name": "محمد الأمين قنيوة",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/muhammad-qeniwa/r1/018.mp3",
+   "dur": 2045
+  },
+  {
+   "name": "محمود عبدالحكم",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-abdulhakam/r1/018.mp3",
+   "dur": 2074
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/018.mp3",
+   "dur": 1788
+  },
+  {
+   "name": "إبراهيم كشيدان",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ibrahim-kshidan/r1/018.mp3",
+   "dur": 1703
+  },
+  {
+   "name": "هاشم أبو دلال",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/hashim-abudalal/r1/018.mp3",
+   "dur": 1656
+  },
+  {
+   "name": "فؤاد الخامري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/fouad-khamiri/r1/018.mp3",
+   "dur": 1258
+  },
+  {
+   "name": "سيد أحمد هاشمي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/sayed-hashemi/r1/018.mp3",
+   "dur": 1760
+  },
+  {
+   "name": "خالد كريم محمدي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/khalid-mohammadi/r1/018.mp3",
+   "dur": 1951
+  },
+  {
+   "name": "مال الله عبدالرحمن الجابر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/malallah-jaber/r1/018.mp3",
+   "dur": 1899
+  },
+  {
+   "name": "سلمان الصديق",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/salman-siddiq/r1/018.mp3",
+   "dur": 1915
+  },
+  {
+   "name": "حسن صالح",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/hassan-saleh/r1/018.mp3",
+   "dur": 1732
+  },
+  {
+   "name": "عبدالرحمن الشحات",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulrahman-shahat/r1/018.mp3",
+   "dur": 1700
+  },
+  {
+   "name": "عيسى عمر سناكو",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/018.mp3",
+   "dur": 1769
+  },
+  {
+   "name": "صالح القريشي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saleh-quraishi/r1/018.mp3",
+   "dur": 2193
+  },
+  {
+   "name": "إبراهيم العسيري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/018.mp3",
+   "dur": 2285
+  },
+  {
+   "name": "سعد الغامدي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/018.mp3",
+   "dur": 1758
+  },
+  {
+   "name": "صالح الشمراني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saleh-shamrani/r1/018.mp3",
+   "dur": 1637
+  },
+  {
+   "name": "فيصل الهاجري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/faisal-hajri/r1/018.mp3",
+   "dur": 2028
+  },
+  {
+   "name": "أنس العمادي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/018.mp3",
+   "dur": 1713
+  },
+  {
+   "name": "عبدالكريم الحازمي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulkareem-hazmi/r1/018.mp3",
+   "dur": 1578
+  },
+  {
+   "name": "هشام الهراز",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/hicham-lharraz/r1/018.mp3",
+   "dur": 2054
+  },
+  {
+   "name": "عبدالعزيز سحيم",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdelaziz-sheim/r1/018.mp3",
+   "dur": 2157
+  },
+  {
+   "name": "سعود الشريم",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saud-shuraim/r1/018.mp3",
+   "dur": 1286
+  },
+  {
+   "name": "سهل ياسين",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/sahl-yassin/r1/018.mp3",
+   "dur": 1710
+  },
+  {
+   "name": "زكي داغستاني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/018.mp3",
+   "dur": 2805
+  },
+  {
+   "name": "سيد رمضان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/sayed-ramadan/r1/018.mp3",
+   "dur": 1871
+  },
+  {
+   "name": "شيرزاد عبدالرحمن طاهر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/018.mp3",
+   "dur": 1864
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "قالون عن نافع - بقصر المنفصل مع صلة ميم الجمع - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r10/018.mp3",
+   "dur": 1963
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "قالون عن نافع - بالجمع - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r9/018.mp3",
+   "dur": 3789
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "برواية الدوري عن أبي عمرو - بالجمع- - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r8/018.mp3",
+   "dur": 2659
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "شعبة عن عاصم - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r7/018.mp3",
+   "dur": 2101
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "حفص عن عاصم - القصر - المصحف المعلم",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r6/018.mp3",
+   "dur": 2020
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "حفص عن عاصم - بالتوسط - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r5/018.mp3",
+   "dur": 2087
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "الدوري عن أبي عمرو -التوسط- - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r4/018.mp3",
+   "dur": 1995
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "قالون عن نافع -بالقصر مع السكون- - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r3/018.mp3",
+   "dur": 1966
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r2/018.mp3",
+   "dur": 2340
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/018.mp3",
+   "dur": 1514
+  },
+  {
+   "name": "شيخ أبو بكر الشاطري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abubakr-shatri/r1/018.mp3",
+   "dur": 1830
+  },
+  {
+   "name": "صالح الصاهود",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saleh-sahood/r1/018.mp3",
+   "dur": 1849
+  },
+  {
+   "name": "صالح الهبدان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/018.mp3",
+   "dur": 1833
+  },
+  {
+   "name": "صلاح البدير",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/salah-budair/r1/018.mp3",
+   "dur": 1459
+  },
+  {
+   "name": "صلاح الهاشم",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/018.mp3",
+   "dur": 1787
+  },
+  {
+   "name": "صلاح بو خاطر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/018.mp3",
+   "dur": 1557
+  },
+  {
+   "name": "مختار الحاج",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mukhtar-haj/r1/018.mp3",
+   "dur": 2002
+  },
+  {
+   "name": "عادل ريان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/adel-rayyan/r1/018.mp3",
+   "dur": 1544
+  },
+  {
+   "name": "عبدالبارئ الثبيتي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/018.mp3",
+   "dur": 1463
+  },
+  {
+   "name": "أحمد بن علي العجمي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/018.mp3",
+   "dur": 1622
+  },
+  {
+   "name": "عبدالبارئ محمد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulbari-muhammad/r1/018.mp3",
+   "dur": 2423
+  },
+  {
+   "name": "عبدالباسط عبدالصمد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/018.mp3",
+   "dur": 2332
+  },
+  {
+   "name": "عبدالباسط عبدالصمد",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r2/018.mp3",
+   "dur": 2393
+  },
+  {
+   "name": "عبدالباسط عبدالصمد",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r1/018.mp3",
+   "dur": 4203
+  },
+  {
+   "name": "عبدالرحمن السديس",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/018.mp3",
+   "dur": 1486
+  },
+  {
+   "name": "عبدالعزيز الأحمد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/018.mp3",
+   "dur": 1209
+  },
+  {
+   "name": "عبدالعزيز الزهراني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulaziz-zahrani/r1/018.mp3",
+   "dur": 2078
+  },
+  {
+   "name": "عبدالله البعيجان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/018.mp3",
+   "dur": 1596
+  },
+  {
+   "name": "عبدالله المطرود",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/018.mp3",
+   "dur": 1874
+  },
+  {
+   "name": "أحمد الحواشي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-hawashi/r1/018.mp3",
+   "dur": 1159
+  },
+  {
+   "name": "عبدالله بصفر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-basfar/r1/018.mp3",
+   "dur": 1798
+  },
+  {
+   "name": "عبدالله خياط",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/018.mp3",
+   "dur": 1437
+  },
+  {
+   "name": "عبدالله عواد الجهني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-juhani/r1/018.mp3",
+   "dur": 1272
+  },
+  {
+   "name": "عبدالله غيلان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-ghailan/r1/018.mp3",
+   "dur": 1958
+  },
+  {
+   "name": "عبدالرشيد صوفي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/018.mp3",
+   "dur": 1679
+  },
+  {
+   "name": "عبدالرشيد صوفي",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/018.mp3",
+   "dur": 1542
+  },
+  {
+   "name": "عبدالرشيد صوفي",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r1/018.mp3",
+   "dur": 1936
+  },
+  {
+   "name": "عبدالمحسن الحارثي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/018.mp3",
+   "dur": 1679
+  },
+  {
+   "name": "عبدالمحسن القاسم",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulmohsen-qasim/r1/018.mp3",
+   "dur": 1426
+  },
+  {
+   "name": "عبدالمحسن العبيكان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulmohsen-obaikan/r1/018.mp3",
+   "dur": 1379
+  },
+  {
+   "name": "عبدالهادي أحمد كناكري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/018.mp3",
+   "dur": 1971
+  },
+  {
+   "name": "عبدالودود حنيف",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/018.mp3",
+   "dur": 1248
+  },
+  {
+   "name": "عبدالولي الأركاني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/018.mp3",
+   "dur": 1731
+  },
+  {
+   "name": "علي أبو هاشم",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ali-abuhashim/r1/018.mp3",
+   "dur": 1923
+  },
+  {
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "riwaya": "شعبة  عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r3/018.mp3",
+   "dur": 1893
+  },
+  {
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r2/018.mp3",
+   "dur": 1787
+  },
+  {
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/018.mp3",
+   "dur": 1893
+  },
+  {
+   "name": "علي جابر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/018.mp3",
+   "dur": 1740
+  },
+  {
+   "name": "علي حجاج السويسي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ali-souissi/r1/018.mp3",
+   "dur": 2479
+  },
+  {
+   "name": "عماد زهير حافظ",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/imad-hafez/r1/018.mp3",
+   "dur": 2012
+  },
+  {
+   "name": "عبدالعزيز التركي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdulaziz-turki/r1/018.mp3",
+   "dur": 1631
+  },
+  {
+   "name": "أحمد صابر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-saber/r1/018.mp3",
+   "dur": 1823
+  },
+  {
+   "name": "عمر القزابري",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/omar-kazabri/r1/018.mp3",
+   "dur": 2209
+  },
+  {
+   "name": "فارس عباد",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/018.mp3",
+   "dur": 1628
+  },
+  {
+   "name": "فهد الكندري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/fahad-kandari/r1/018.mp3",
+   "dur": 2337
+  },
+  {
+   "name": "فواز الكعبي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/fawaz-kaabi/r1/018.mp3",
+   "dur": 1585
+  },
+  {
+   "name": "لافي العوني",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/lafi-oni/r1/018.mp3",
+   "dur": 1931
+  },
+  {
+   "name": "ناصر القطامي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/nasser-qatami/r1/018.mp3",
+   "dur": 1847
+  },
+  {
+   "name": "نبيل الرفاعي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/018.mp3",
+   "dur": 1676
+  },
+  {
+   "name": "نعمة الحسان",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/018.mp3",
+   "dur": 2385
+  },
+  {
+   "name": "هاني الرفاعي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/hani-rifai/r1/018.mp3",
+   "dur": 1729
+  },
+  {
+   "name": "أحمد نعينع",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/ahmad-naina/r1/018.mp3",
+   "dur": 2149
+  },
+  {
+   "name": "وليد النائحي",
+   "riwaya": "قالون عن نافع من طريق أبي نشيط - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/waleed-naehi/r1/018.mp3",
+   "dur": 1667
+  },
+  {
+   "name": "ياسر الدوسري",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/018.mp3",
+   "dur": 1743
+  },
+  {
+   "name": "ياسر القرشي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/yasser-qurashi/r1/018.mp3",
+   "dur": 1917
+  },
+  {
+   "name": "ياسر الفيلكاوي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/yasser-faylakawi/r1/018.mp3",
+   "dur": 1940
+  },
+  {
+   "name": "ياسر المزروعي ",
+   "riwaya": "قراءة يعقوب الحضرمي بروايتي رويس وروح - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/yasser-mazrouei/r1/018.mp3",
+   "dur": 1597
+  },
+  {
+   "name": "يحيى حوا",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/yahya-hawwa/r1/018.mp3",
+   "dur": 1629
+  },
+  {
+   "name": "يوسف الشويعي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/yousef-shoaey/r1/018.mp3",
+   "dur": 1804
+  },
+  {
+   "name": "عبدالله عبدل",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/abdullah-abdal/r1/018.mp3",
+   "dur": 2131
+  },
+  {
+   "name": "أحمد خضر",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://archive.org/download/012_20221105_202211/018.mp3",
+   "dur": 1910
+  },
+  {
+   "name": "نور الدين المسلاتي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/nour-al-din-al-maslati/r1/018.mp3",
+   "dur": 1620
+  },
+  {
+   "name": "عدين شهزاد رحمن",
+   "riwaya": "إسحاق الوراق عن خلف البزار - مرتل",
+   "url": "https://archive.org/download/adeen-shahzad-rahman_ishaq/018.mp3",
+   "dur": 1809
+  },
+  {
+   "name": "عيسى محمد الشاذلي",
+   "riwaya": "ابن جماز عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy1433_g333333333333333333333335mail_002_201709/018.mp3",
+   "dur": 1646
+  },
+  {
+   "name": "علي عبد الكريم عبد الحكم",
+   "riwaya": "ابن وردان عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/alfirdwsiygfghj665563647657584763254577867854654201806/018.mp3",
+   "dur": 1486
+  },
+  {
+   "name": "أبوبكر عطية عبد المتعال",
+   "riwaya": "البزي عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/z_2019111z8_201z911z/018.mp3",
+   "dur": 1923
+  },
+  {
+   "name": "ربيع عيد جامع",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://archive.org/download/a1d11111111111111111111346134631346346364wsiy1433_gmail_002_201709/018.mp3",
+   "dur": 1782
+  },
+  {
+   "name": "هاني رضوان",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://archive.org/download/hani-radwan_eldourri/018.mp3",
+   "dur": 2376
+  },
+  {
+   "name": "إبراهيم القرجاوي",
+   "riwaya": "روح عن يعقوب - مرتل",
+   "url": "https://archive.org/download/2siy2018_gmail_002_20180824/018.mp3",
+   "dur": 1788
+  },
+  {
+   "name": "عبد الله بن محمد الحميد",
+   "riwaya": "روح عن يعقوب - مرتل",
+   "url": "https://archive.org/download/abdullah-bin-mohammed-al-hamid/018.mp3",
+   "dur": 1504
+  },
+  {
+   "name": "ياسر حسين السيد العطالي",
+   "riwaya": "روح عن يعقوب - مرتل",
+   "url": "https://archive.org/download/002_20200breytururt/018.mp3",
+   "dur": 1467
+  },
+  {
+   "name": "سيد أحمد عبد الستار حسين",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/NBV654646857685647654566468HGF65465763_gmail_002_201710/018.mp3",
+   "dur": 1978
+  },
+  {
+   "name": "شايع التميمي",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/shayaa-altamimy-shuaba/018.mp3",
+   "dur": 1850
+  },
+  {
+   "name": "محمود رشاد الشيمي",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/99999999999999999999999999999999999999999ail_002_201806/018.mp3",
+   "dur": 2414
+  },
+  {
+   "name": "هتلان بن علي الهتلان",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/shoabahtlan/018.mp3",
+   "dur": 1717
+  },
+  {
+   "name": "عثمان الطيب الأنداري",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/mahmood---othman---altayeb--alendary--by--qaloon----mp3--full--mushaf--quran--/018.mp3",
+   "dur": 1794
+  },
+  {
+   "name": "علي البراق",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/AlBarraqTN/018.mp3",
+   "dur": 2711
+  },
+  {
+   "name": "محمد سحيم",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/Al-Quran_Qaloon_tilawat_Mohammed_Sahim/018.mp3",
+   "dur": 1763
+  },
+  {
+   "name": "حسن محمد صالح",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/way2sona_20160117_2250/018.mp3",
+   "dur": 1943
+  },
+  {
+   "name": "محمد الجابري الحياني",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/Mohamed-Alhayany/018.mp3",
+   "dur": 2101
+  },
+  {
+   "name": "حمزة تكارلي الجزائري",
+   "riwaya": "ورش عن نافع بقصر البدل - مرتل",
+   "url": "https://archive.org/download/warshhamza/018.mp3",
+   "dur": 1567
+  },
+  {
+   "name": "أبو الوليد الهاشمي",
+   "riwaya": "ورش عن نافع من طريق أبي بكر الأصبهاني - مرتل",
+   "url": "https://archive.org/download/abu-al-walid-al-hashimi/018.mp3",
+   "dur": 2033
+  },
+  {
+   "name": "عبد العزيز القوري",
+   "riwaya": "ورش عن نافع من طريق الأزرق - مرتل",
+   "url": "https://archive.org/download/warshquri1/018.mp3",
+   "dur": 1792
+  },
+  {
+   "name": "عبد العلي أعنون",
+   "riwaya": "ورش عن نافع من طريق الأزرق - مرتل",
+   "url": "https://archive.org/download/abd__al3aleyy-a3noon--114-sorah---quran-warsh--alazraq-128kb/018.mp3",
+   "dur": 2593
+  },
+  {
+   "name": "عبد الرزاق الدليمي",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://archive.org/download/Al-Quran_Hafs_tajwid_abdul-Razzaq_al-Dulaimi/018.mp3",
+   "dur": 3694
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://archive.org/download/muhammad-abdul-aziz-hassan/018.mp3",
+   "dur": 1276
+  },
+  {
+   "name": "عبد الفتاح الشعشاعي",
+   "riwaya": "حفص عن عاصم - المصحف المجود (تسجيلات إذاعية - سور متاحة)",
+   "url": "https://archive.org/download/abdul-fattah-al-shashai/018.mp3",
+   "dur": 1812
+  },
+  {
+   "name": "كريم منصوري",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://archive.org/download/002_2023566666hhhhhhhhhhhhhhhhhhhhhhhhhhhhh00425/018.mp3",
+   "dur": 4280
+  },
+  {
+   "name": "أحمد تميم المراغي",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://archive.org/download/mp3quran30/018.mp3",
+   "dur": 1810
+  },
+  {
+   "name": "مصطفى غربي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://server15.mp3quran.net/m-gharbi/Rewayat-Warsh-A-n-Nafi/018.mp3",
+   "dur": 1757
+  }
+ ]
+}
