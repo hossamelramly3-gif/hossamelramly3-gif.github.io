@@ -72,10 +72,13 @@
 <script>
 (function(){
   var EPOCH = Date.parse('2026-01-01T00:00:00+02:00');
-  var reciters = [], cycle = 0, curIdx = -1;
-  var audio = new Audio();
+  var reciters = [], cycle = 0, curIdx = -1, retries = 0;
+  var audio = document.createElement('audio');
   audio.preload = 'auto';
-  var playing = false, userStarted = false;
+  audio.setAttribute('playsinline','');
+  document.body.appendChild(audio);
+  window.__kahfAudio = audio;
+  var playing = false, stallTimer = null;
   var $ = function(id){ return document.getElementById(id); };
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(n){ return String(n).replace(/[0-9]/g, function(c){ return AR[c]; }); }
@@ -91,6 +94,7 @@
     }
     return {index:0, offset:0, remaining:0};
   }
+  function status(msg){ $('hint').textContent = msg; }
   function render(){
     if (!reciters.length) return;
     var pos = positionAt(Date.now());
@@ -100,44 +104,80 @@
     $('riwaya').textContent = r.riwaya || '';
     $('count').textContent = '· ' + ar(reciters.length) + ' قارئ وراء بعضهم';
     $('next').innerHTML = 'القارئ التالي: <b>' + nxt.name + '</b>';
-    $('elapsed').textContent = fmt(pos.offset);
-    $('remaining').textContent = 'متبقي ' + fmt(pos.remaining);
-    $('fill').style.width = (r.dur > 0 ? (pos.offset / r.dur * 100) : 0) + '%';
+    var shown = (playing && audio.readyState >= 2 && !audio.paused) ? audio.currentTime : pos.offset;
+    $('elapsed').textContent = fmt(shown);
+    $('remaining').textContent = 'متبقي ' + fmt(Math.max(0, r.dur - shown));
+    $('fill').style.width = (r.dur > 0 ? (shown / r.dur * 100) : 0) + '%';
     if (playing && pos.index !== curIdx) loadCurrent(pos);
+  }
+  function armStall(){
+    clearTimeout(stallTimer);
+    stallTimer = setTimeout(function(){
+      if (playing && (audio.paused || audio.readyState < 3)) recover();
+    }, 9000);
+  }
+  function recover(){
+    if (!playing) return;
+    retries++;
+    if (retries <= 2){
+      status('جارٍ إعادة الاتصال بالبث…');
+      loadCurrent();
+    } else {
+      retries = 0;
+      var pos = positionAt(Date.now());
+      curIdx = (pos.index + 1) % reciters.length;
+      status('تعذّر تحميل تلاوة القارئ الحالي — جارٍ الانتقال للي بعده');
+      loadAt(curIdx, 0);
+    }
+  }
+  function loadAt(idx, offset){
+    curIdx = idx;
+    var r = reciters[curIdx];
+    var seekDone = false;
+    audio.onloadedmetadata = function(){
+      if (!seekDone){
+        seekDone = true;
+        try{ audio.currentTime = offset; }catch(e){}
+      }
+    };
+    audio.oncanplay = function(){
+      if (playing){
+        var p = audio.play();
+        if (p && p.catch) p.catch(function(){ status('اضغط تشغيل مرة تانية لبدء الصوت'); });
+      }
+    };
+    audio.onplaying = function(){ retries = 0; status('البث شغال — اللي يفتح الرابط يسمع نفس الموضع'); armStall(); };
+    audio.onwaiting = function(){ status('جارٍ تحميل التلاوة…'); armStall(); };
+    audio.onended = function(){ if (playing) loadCurrent(); };
+    audio.onerror = function(){ if (playing) recover(); };
+    audio.src = r.url;
+    audio.load();
+    armStall();
   }
   function loadCurrent(pos){
     pos = pos || positionAt(Date.now());
-    curIdx = pos.index;
-    var r = reciters[curIdx];
-    audio.src = r.url;
-    var seeked = false;
-    audio.oncanplay = function(){
-      if (!seeked){ seeked = true; try{ audio.currentTime = pos.offset; }catch(e){} }
-      if (playing) audio.play().catch(function(){});
-    };
-    audio.onended = function(){ if (playing) loadCurrent(); };
-    audio.onerror = function(){ if (playing) setTimeout(function(){ loadCurrent(); }, 3000); };
-    audio.load();
+    loadAt(pos.index, pos.offset);
   }
   function driftCheck(){
-    if (!playing || !reciters.length || audio.readyState < 2) return;
+    if (!playing || !reciters.length || audio.readyState < 2 || audio.paused) return;
     var pos = positionAt(Date.now());
     if (pos.index !== curIdx){ loadCurrent(pos); return; }
-    if (Math.abs(audio.currentTime - pos.offset) > 6){
+    if (Math.abs(audio.currentTime - pos.offset) > 8){
       try{ audio.currentTime = pos.offset; }catch(e){}
     }
   }
   $('playBtn').addEventListener('click', function(){
     if (!reciters.length) return;
     if (!playing){
-      playing = true; userStarted = true;
+      playing = true; retries = 0;
       $('playBtn').textContent = '⏸';
-      $('hint').textContent = 'البث شغال — اللي يفتح الرابط يسمع نفس الموضع';
+      status('جارٍ تحميل التلاوة…');
       loadCurrent();
     } else {
       playing = false;
       $('playBtn').textContent = '▶';
       audio.pause();
+      status('اضغط تشغيل لسماع البث في موضعه الحالي — بث متصل لا ينقطع');
     }
   });
   $('shareBtn').addEventListener('click', function(){
@@ -148,7 +188,7 @@
       navigator.share({title:'سورة الكهف مباشر — يقين', text:text, url:url}).catch(function(){});
     } else if (navigator.clipboard){
       navigator.clipboard.writeText(text).then(function(){
-        $('hint').textContent = 'اتنسخ رابط البث — الصقه في أي مكان';
+        status('اتنسخ رابط البث — الصقه في أي مكان');
       });
     }
   });
