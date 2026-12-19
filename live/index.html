@@ -748,7 +748,7 @@ function createBroadcastEngine(data, durations, rareDurations) {
     }
     return out;
   }
-  function fillSelected(p, slot, items, offset, slotMs, seedBase, names) {
+  function fillSelected(p, slot, items, offset, slotMs, seedBase, names, markFill) {
     const pool = pools.murattal;
     const order = seededOrder(names || pool.names, seedBase);
     if (!order.length) return offset;
@@ -770,20 +770,67 @@ function createBroadcastEngine(data, durations, rareDurations) {
       items.push({
         item: { reciter: pick.name, mushaf: pick.mushaf, surah, fromAyah: 1, toAyah: fitTo },
         startMs: offset, durMs: acc, unitIndex: -1, cycle: 0,
-        unitStart: slot.start + offset, durationKey: key,
+        unitStart: slot.start + offset, durationKey: key, isFill: !!markFill,
       });
       offset += acc;
       idx++;
     }
     return offset;
   }
+  // تكملة فترة ختمة بتلاوات مختارة لقارئ واحد بس (قرار
+  // حسام 19 ديسمبر 2026): إذا خلصت الختمة جزأها قبل
+  // معادها، يكمل قارئ واحد الوقت الباقي حتى نهاية الفترة،
+  // ولو خلصت مقاطعه يعيدها بنفس الترتيب. القارئ حتمي
+  // ببذرة (البرنامج، بداية الفترة) فيتفق الويب والتطبيق،
+  // ويُستبعد قراء جزء الفترة. سورة لا تتسع أول آياتها
+  // للباقي تُتخطى لغيرها فيبقى الباقي الضئيل فاصلًا قصيرًا.
+  function fillKhatmaSelected(p, slot, items, offset, slotMs) {
+    const pool = pools.murattal;
+    const seed = hashSeed(p.id + '|fill|' + slot.start);
+    const juzReciters = new Set(items.map(it => it.item ? it.item.reciter : ''));
+    const candidates = seededOrder(pool.names, seed).filter(n => !juzReciters.has(n));
+    if (!candidates.length) return offset;
+    const surahOrder = selectedSurahs.map((_, i) => selectedSurahs[(seed + i) % selectedSurahs.length]);
+    for (const name of candidates) {
+      const startOffset = offset;
+      const startCount = items.length;
+      let idx = 0;
+      let idlePasses = 0;
+      while (offset < slotMs && idlePasses < surahOrder.length) {
+        const surah = surahOrder[idx % surahOrder.length];
+        idx++;
+        const pick = pickFromPool(pool, pool.names.indexOf(name), surah);
+        const key = durationKeyFor(p, pick, surah);
+        const remaining = slotMs - offset;
+        let acc = 0, fitTo = 0;
+        for (let a = 1; a <= surahs[surah - 1].ayahs; a++) {
+          const d = ayahDurMs(key, surah, a);
+          if (d <= 0 || acc + d > remaining) break;
+          acc += d; fitTo = a;
+        }
+        if (fitTo === 0) { idlePasses++; continue; }
+        idlePasses = 0;
+        items.push({
+          item: { reciter: pick.name, mushaf: pick.mushaf, surah, fromAyah: 1, toAyah: fitTo },
+          startMs: offset, durMs: acc, unitIndex: -1, cycle: 0,
+          unitStart: slot.start + offset, durationKey: key, isFill: true,
+        });
+        offset += acc;
+      }
+      if (items.length > startCount || offset >= slotMs) return offset;
+      offset = startOffset;
+    }
+    return offset;
+  }
   function planKhatmaSlot(p, slot) {
     const slotMs = slot.end - slot.start;
     const day = khatmaDayOf(p, slot.start);
-    const reciters = khatmaCycleReciters(p, day.cycle, day.juz);
     const items = [];
     let offset = 0;
     const pool = poolFor(p);
+    // جزء اليوم كاملًا بقراء الدورة، ثم تكملة تلاوات
+    // مختارة لقارئ واحد حتى نهاية الفترة.
+    const reciters = khatmaCycleReciters(p, day.cycle, day.juz);
     for (const range of juzRanges(p, day.juz, reciters)) {
       for (const seg of segmentsBetween(range.fromGlobal, range.toGlobal)) {
         if (offset >= slotMs) break;
@@ -805,8 +852,9 @@ function createBroadcastEngine(data, durations, rareDurations) {
         offset += acc;
       }
     }
-    offset = fillSelected(p, slot, items, offset, slotMs,
-      hashSeed(p.id + '|fill|' + slot.start));
+    if (offset < slotMs) {
+      offset = fillKhatmaSelected(p, slot, items, offset, slotMs);
+    }
     const cur = newCursor();
     cur.cycle = day.cycle;
     cur.unitIndex = day.juz - 1;
@@ -844,7 +892,7 @@ function createBroadcastEngine(data, durations, rareDurations) {
       }
     }
     offset = fillSelected(p, slot, items, offset, slotMs,
-      hashSeed('rare|fill|' + slot.start));
+      hashSeed('rare|fill|' + slot.start), null, true);
     return { slot, items, fillMs: slotMs - offset, endCursor: newCursor(), endRareIndex: 0 };
   }
 
@@ -1043,7 +1091,10 @@ function createBroadcastEngine(data, durations, rareDurations) {
           offsetInSegmentSec: inItemMs / 1000, segmentDurationSec: it.durMs / 1000,
           offsetInAyahSec: offMs / 1000, ayahDurationSec: ayahDur / 1000,
           ayahFraction: ayahDur <= 0 ? 0 : Math.max(0, Math.min(1, offMs / ayahDur)),
-          reciterName: item.reciter, isFill: false, itemEndWall,
+          reciterName: item.reciter, isFill: false,
+          isSelectedFill: !!it.isFill,
+          displayProgramName: it.isFill ? 'تلاوات مختارة' : p.name,
+          itemEndWall,
           segmentFraction: it.durMs <= 0 ? 0 : Math.max(0, Math.min(1, inItemMs / it.durMs)),
         };
       }
@@ -1082,7 +1133,27 @@ function createBroadcastEngine(data, durations, rareDurations) {
       for (let j = 1; j <= 30; j++) names.push(order[(j - 1) % order.length]);
       return names;
     }
+    // قراء جزء اليوم فقط (بلا قارئ تكملة التلاوات المختارة).
+    const plan = planFor(slot);
+    const names = [];
+    for (const it of plan.items) {
+      if (it.isFill) continue;
+      const n = it.item ? it.item.reciter : '';
+      if (n && !names.includes(n)) names.push(n);
+    }
+    if (names.length) return names;
     return khatmaCycleReciters(p, day.cycle, day.juz);
+  }
+  // تكملة «تلاوات مختارة» في فترة: وقت بدايتها وقارئها
+  // الواحد، أو null إن لم تكن في الفترة تكملة.
+  function slotFillInfo(slotStartMs) {
+    const slot = slotAt(new Date(slotStartMs));
+    const plan = planFor(slot);
+    for (const it of plan.items) {
+      if (!it.isFill || !it.item) continue;
+      return { start: slot.start + it.startMs, reciterName: it.item.reciter };
+    }
+    return null;
   }
 
   function arabicOrdinal(n) {
@@ -1143,7 +1214,7 @@ function createBroadcastEngine(data, durations, rareDurations) {
     programs, surahs, broadcastPositionAt, slotAt, nextSlot, daySlots,
     khatmaPositionLabel, segmentKey, ayahStartFraction, ayahEndFraction,
     ayahAtFraction, juzOf, rubOf, dartWeekday, planFor,
-    programIsMultiReciter, khatmaReciterNamesAt, khatmaDayOf, isKhatmaKind,
+    programIsMultiReciter, khatmaReciterNamesAt, slotFillInfo, khatmaDayOf, isKhatmaKind,
   };
 }
 
@@ -1479,7 +1550,9 @@ if (typeof module !== 'undefined' && module.exports) {
     }
     $('meaningsBox').classList.remove('hidden');
     var item = pos.item;
-    setBar(p.name, engine.khatmaPositionLabel(p, item.surah, pos.ayah), item.reciter);
+    // أثناء تكملة التلاوات المختارة يُكتب اسمها الحقيقي
+    // لا اسم الختمة (قرار حسام 19 ديسمبر 2026).
+    setBar(pos.displayProgramName || p.name, engine.khatmaPositionLabel(p, item.surah, pos.ayah), item.reciter);
     $('infoSurah').textContent = surahDisplayName(item.surah);
     $('infoSurahSub').textContent = 'السورة ' + item.surah + ' · ' + (engine.surahs[item.surah - 1].meccan ? 'مكية' : 'مدنية');
     $('infoRiwaya').textContent = item.mushaf.label;
@@ -1583,6 +1656,11 @@ if (typeof module !== 'undefined' && module.exports) {
           }).join('') + '</span>';
         } else if (names.length === 1) {
           extra += '<br><span class="rec">' + names[0] + '</span>';
+        }
+        // سطر التكملة الصادق بعد اكتمال الجزء.
+        var fill = engine.slotFillInfo(start);
+        if (fill) {
+          extra += '<br><span class="rec">ثم تلاوات مختارة بصوت ' + fill.reciterName + ' من ' + fmtClock(fill.start) + '</span>';
         }
       }
       html += '<div class="slot-row' + (isNow ? ' now' : '') + '">' +
@@ -1811,10 +1889,11 @@ if (typeof module !== 'undefined' && module.exports) {
     var np = nextSegmentPos();
     if (!np) { joinLive(true); return; }
     var progChanged = np.program.id !== curProgramId;
+    var fillChanged = !!np.isSelectedFill !== !!(curPos && curPos.isSelectedFill);
     // المقاطع متصلة بمددها الحقيقية: انتقال فوري بلا فاصل
     // مصطنع؛ الذكر يظهر فقط في فاصل آخر الفترة الحقيقي.
     startSegment(np, 'start', segEndWallMs);
-    if (progChanged && !np.isFill) showProgramCard(np);
+    if ((progChanged || fillChanged) && !np.isFill) showProgramCard(np);
   }
   function recoverAudio() {
     if (!started) return;
@@ -1858,8 +1937,10 @@ if (typeof module !== 'undefined' && module.exports) {
   }
   function showProgramCard(pos) {
     var p = pos.program;
-    $('pcName').textContent = p.name;
-    $('pcTagline').textContent = p.tagline;
+    // بطاقة بدء التكملة باسم «تلاوات مختارة» وشعارها.
+    var fill = !!pos.isSelectedFill;
+    $('pcName').textContent = fill ? 'تلاوات مختارة' : p.name;
+    $('pcTagline').textContent = fill ? engine.programs.selected.tagline : p.tagline;
     var meta = p.scheduleLabel;
     if (pos.rareTrack) meta += '<br>' + pos.rareTrack.title + ' · ' + pos.rareTrack.reciter;
     else if (pos.item) meta += '<br>' + surahDisplayName(pos.item.surah) + ' · ' + pos.item.reciter;
@@ -2046,7 +2127,7 @@ if (typeof module !== 'undefined' && module.exports) {
   });
   $('shareBtn').addEventListener('click', function () {
     var pos = engine.broadcastPositionAt(cairoNowMs());
-    var text = 'تلفاز يقين المباشر — قناة يقين للقرآن الكريم\nالآن: ' + pos.program.name +
+    var text = 'تلفاز يقين المباشر — قناة يقين للقرآن الكريم\nالآن: ' + (pos.displayProgramName || pos.program.name) +
       (pos.rareTrack ? ' — ' + cleanRareTitle(pos.rareTrack.title) : pos.item ? ' — ' + surahDisplayName(pos.item.surah) : '') +
       ' بصوت ' + pos.reciterName + '\nاستمع للبث المباشر:';
     var url = 'https://hossamelramly3-gif.github.io/live/';
