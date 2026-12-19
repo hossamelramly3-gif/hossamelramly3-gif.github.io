@@ -595,36 +595,49 @@ function createBroadcastEngine(data, durations, rareDurations) {
     return best || pick.mushaf.key;
   }
 
-  // ---- نظام الختمات بالشهر الهجري (مرآة tv_broadcast.dart) ----
-  function khatmaOffset(p) {
-    switch (p.kind) {
-      case 'khatmaMixed': return 2;
-      case 'khatmaMurattal': return 21;
-      case 'khatmaMujawwadMixed': return 8;
-      case 'khatmaJuz': return 0;
-      case 'khatmaQuarter': return 12;
-      case 'muallim': return 16;
-      case 'mutawatira': return 5;
-      case 'khatmaMujawwad': return 24;
-      default: return 0;
-    }
-  }
+  // ---- نظام الختمات باليوم الهجري (مرآة tv_broadcast.dart) ----
+  // أمر حسام ١٩ ديسمبر ٢٠٢٦: كل الختمات الثماني في الجزء
+  // نفسه كل يوم — رقم الجزء = رقم اليوم الهجري (١٠ رجب ←
+  // الجزء العاشر في كل الختمات)، وشهر ٢٩ يومًا يتخطى الجزء
+  // ٣٠ (آخر يوم فيه الجزء ٢٩، وأول الشهر التالي الجزء ١).
+  // الدورة = مؤشر الشهر الهجري المتصل (رجب ١٤٤٨ = ٠) فتدور
+  // تشكيلات القراء شهريًا. التاريخ الهجري بتقويم أم القرى
+  // (islamic-umalqura) مطابق لحزمة hijri في التطبيق.
   function isKhatmaKind(kind) {
     return ['khatmaJuz', 'khatmaMixed', 'khatmaQuarter', 'khatmaMurattal',
       'khatmaMujawwad', 'khatmaMujawwadMixed', 'muallim', 'mutawatira'].includes(kind);
   }
-  // أيام متصلة منذ ١ رجب ١٤٤٨ (٢٠٢٦-١٢-١٠): فرق أيام تقويمية
-  // يطابق مجموع مدد الشهور الهجرية في محرك التطبيق.
-  function hijriContinuousDay(ms) {
+  const hijriFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',
+    { timeZone: 'Africa/Cairo', day: 'numeric', month: 'numeric', year: 'numeric' });
+  const hijriCache = new Map();
+  // التاريخ الهجري ليوم [ms] (ms بتوقيت القاهرة الجداري كما
+  // يبنيه cairoNowMs: سنة/شهر/يوم من قارئات Date المحلية هي
+  // تاريخ القاهرة؛ نمرّره ظهرًا UTC فيقع في اليوم نفسه
+  // بتوقيت القاهرة مهما كانت منطقة الزائر الزمنية).
+  function hijriDateOf(ms) {
     const d = new Date(ms);
-    const a = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
-    const b = Date.UTC(2026, 11, 10);
-    return Math.round((a - b) / 86400000);
+    const y = d.getFullYear(), mo = d.getMonth(), da = d.getDate();
+    const key = y + '-' + mo + '-' + da;
+    let h = hijriCache.get(key);
+    if (!h) {
+      const parts = hijriFmt.formatToParts(new Date(Date.UTC(y, mo, da, 12)));
+      h = { day: 1, month: 1, year: 1448 };
+      for (const part of parts) {
+        if (part.type === 'day') h.day = +part.value;
+        else if (part.type === 'month') h.month = +part.value;
+        else if (part.type === 'year') h.year = +part.value;
+      }
+      hijriCache.set(key, h);
+    }
+    return h;
+  }
+  function hijriMonthIndexOf(ms) {
+    const h = hijriDateOf(ms);
+    return (h.year - 1448) * 12 + (h.month - 7);
   }
   function khatmaDayOf(p, ms) {
-    const pos = hijriContinuousDay(ms) + khatmaOffset(p);
-    const juzIdx = ((pos % 30) + 30) % 30;
-    return { cycle: (pos - juzIdx) / 30, juz: juzIdx + 1 };
+    const h = hijriDateOf(ms);
+    return { cycle: (h.year - 1448) * 12 + (h.month - 7), juz: h.day };
   }
   function hashSeed(str) {
     let h = 2166136261;
@@ -1083,8 +1096,10 @@ function createBroadcastEngine(data, durations, rareDurations) {
     if (n === 200) return 'المائتان';
     return 'المائتان و' + u100(n - 200);
   }
+  // أرقام العرض إنجليزية (123) في شريط الجزء/الربع وباقي
+  // الصفحة — نص القرآن نفسه لا يُمسّ.
   function digitsAr(n) {
-    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    return String(n);
   }
   function khatmaPositionLabel(p, surah, ayah) {
     if (p.kind === 'khatmaQuarter') return 'الربع ' + digitsAr(rubOf(surah, ayah));
@@ -1157,9 +1172,6 @@ if (typeof module !== 'undefined' && module.exports) {
   var timingsCache = {};
   var prayer = null; // {name, timeMs, list}
 
-  function toArabicIndic(n) {
-    return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
-  }
   function pad3(n) { return String(n).padStart(3, '0'); }
   function fmtClock(ms) {
     var d = new Date(ms);
@@ -1483,7 +1495,7 @@ if (typeof module !== 'undefined' && module.exports) {
     span.textContent = text;
     var num = document.createElement('span');
     num.className = 'ayah-num';
-    num.textContent = '﴿' + toArabicIndic(ayah) + '﴾';
+    num.textContent = '﴿' + ayah + '﴾';
     $('ayahText').appendChild(span);
     $('ayahText').appendChild(num);
     var ayahCount = engine.surahs[item.surah - 1].ayahs;
