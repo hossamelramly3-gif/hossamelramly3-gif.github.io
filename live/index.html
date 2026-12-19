@@ -414,11 +414,11 @@ function createBroadcastEngine(data, durations, rareDurations) {
   function daySlots(weekday) {
     const nineAm = isRareDay(weekday) ? 'rare' : (weekday === 5 ? 'kahf' : 'mixed');
     return [
-      [0, 'mixed'], [75, 'mujawwad_mixed'], [195, 'rare'], [255, 'juz'],
-      [330, 'quarter'], [405, 'selected'], [465, 'murattal'], [540, nineAm],
-      [600, 'haramain'], [660, 'mutawatira'], [735, 'muallim'],
-      [855, 'selected'], [915, 'baqarah'], [975, weekday === 5 ? 'kahf' : 'mixed'], [1050, 'haramain'],
-      [1110, 'mujawwad'], [1230, weekday === 4 ? 'kahf' : 'rare'], [1290, 'murattal'], [1365, 'selected'],
+      [0, 'mixed'], [60, 'mujawwad_mixed'], [180, 'rare'], [240, 'juz'],
+      [300, 'quarter'], [390, 'selected'], [420, 'murattal'], [540, nineAm],
+      [600, 'haramain'], [660, 'mutawatira'], [780, 'muallim'],
+      [900, 'baqarah'], [960, weekday === 5 ? 'kahf' : 'mixed'], [1020, 'haramain'],
+      [1080, 'mujawwad'], [1200, weekday === 4 ? 'kahf' : 'rare'], [1260, 'murattal'], [1380, 'selected'],
     ];
   }
   function midnightMs(date) {
@@ -1677,7 +1677,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var dayNames = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
     // أعمدة من السبت إلى الجمعة (weekday: سبت=6، أحد=7، اثنين=1...)
     var cols = [6, 7, 1, 2, 3, 4, 5];
-    var periods = [255, 540, 735, 1110, 1290];
+    var periods = [240, 540, 780, 1080, 1260];
     var nowMins = now.getHours() * 60 + now.getMinutes();
     var html = '<div class="cell head"></div>';
     cols.forEach(function (wd, i) {
