@@ -79,6 +79,14 @@
   .slot-seg { color: #EDE7F6; font-size: 13.5px; line-height: 1.7; }
   .slot-seg b { color: #fff; }
   .slot-seg .seg-time { color: #EAC25E; font-variant-numeric: tabular-nums; }
+  .range-bar { margin: 8px auto 0; max-width: 520px; background: #3D2A63; border: 1.4px solid #C9A227; border-radius: 999px; padding: 7px 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .range-bar .rg-text { color: #fff; font-size: 15px; font-weight: 800; text-align: center; }
+  .seg-table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; font-size: 13px; }
+  .seg-table th { color: #EAC25E; font-weight: 900; font-size: 12.5px; padding: 5px 4px; border-bottom: 1.6px solid rgba(201,162,39,.7); text-align: center; }
+  .seg-table td { color: #EDE7F6; font-weight: 700; padding: 5px 4px; border-bottom: 1px solid rgba(215,173,87,.25); text-align: center; vertical-align: top; line-height: 1.6; }
+  .seg-table tbody tr:nth-child(even) td { background: rgba(255,255,255,.05); }
+  .seg-table td.t { color: #EAC25E; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .seg-table td.n { color: #fff; font-weight: 900; }
     display: flex; height: 50px; margin-top: 12px; overflow: hidden;
     border: 1.4px solid var(--gold); border-radius: 999px;
   }
@@ -236,6 +244,9 @@
     <div class="countdown-bar" id="countdownBar">
       <span class="cd-label" id="countdownLabel">المتبقي من التلاوة</span>
       <span class="cd-time" id="countdownTime">--:--</span>
+    </div>
+    <div class="range-bar hidden" id="rangeBar">
+      <span class="rg-text" id="rangeText"></span>
     </div>
 
     <div class="ayah-card" id="ayahCard">
@@ -1315,14 +1326,36 @@ function createBroadcastEngine(data, durations, rareDurations) {
       }
     }
     for (const seg of out) {
-      seg.rangeText = seg.parts.length
+      seg.partLines = seg.parts.length
         ? seg.parts.map(function (pt) {
-            return surahs[pt.surah - 1].name.replace(/[ٱٰ]/g, 'ا').replace(/[ً-ٰٟ]/g, '').replace(/^سورة\s*/, '') +
+            return surahs[pt.surah - 1].name.replace(/ٱ/g, 'ا').replace(/ٰ/g, '').replace(/[ً-ٰٟ]/g, '').replace(/^سورة\s*/, '') +
               ': من الآية ' + pt.from + ' إلى ' + pt.to;
-          }).join('، ثم ')
-        : seg.rareTitle;
+          })
+        : (seg.rareTitle ? [seg.rareTitle] : []);
+      seg.rangeText = seg.partLines.join('، ثم ');
     }
     return out;
+  }
+
+  // نطاق التلاوة الجارية لشاشة العرض (حسام ٢٠ ديسمبر
+  // ٢٠٢٦): «التوبة: من الآية 93 إلى الآية 122» — للختمات
+  // والتكملة المختارة والكهف والنادرة، فارغ في الفاصل.
+  function currentRangeText(pos) {
+    if (!pos) return '';
+    function nm(sn) {
+      return surahs[sn - 1].name.replace(/ٱ/g, 'ا').replace(/ٰ/g, '').replace(/[ً-ٰٟ]/g, '').replace(/^سورة\s*/, '');
+    }
+    if (pos.item) {
+      return nm(pos.item.surah) + ': من الآية ' + pos.item.fromAyah + ' إلى الآية ' + pos.item.toAyah;
+    }
+    if (pos.rareTrack) {
+      var parts = rareAyahSegments(pos.rareTrack.title);
+      if (!parts.length) return '';
+      return parts.map(function (pt) {
+        return nm(pt.surah) + ': من الآية ' + pt.from + ' إلى الآية ' + pt.to;
+      }).join('، ثم ');
+    }
+    return '';
   }
 
   // المتبقي من التلاوة الجارية بالمللي ثانية (نهاية المقطع
@@ -1337,7 +1370,7 @@ function createBroadcastEngine(data, durations, rareDurations) {
     khatmaPositionLabel, segmentKey, ayahStartFraction, ayahEndFraction,
     ayahAtFraction, juzOf, rubOf, dartWeekday, planFor,
     programIsMultiReciter, khatmaReciterNamesAt, slotFillInfo, khatmaDayOf, isKhatmaKind,
-    slotSegments, segmentRemainingMs,
+    slotSegments, segmentRemainingMs, currentRangeText,
   };
 }
 
@@ -1394,6 +1427,10 @@ if (typeof module !== 'undefined' && module.exports) {
     var pos = engine.broadcastPositionAt(nowMs);
     $('countdownLabel').textContent = pos.isFill ? 'التلاوة التالية بعد' : 'المتبقي من التلاوة';
     $('countdownTime').textContent = fmtSegmentCountdown(engine.segmentRemainingMs(pos, nowMs));
+    // نطاق التلاوة الجارية في شاشة العرض (حسام ٢٠ ديسمبر ٢٠٢٦).
+    var rg = engine.currentRangeText(pos);
+    $('rangeText').textContent = rg;
+    $('rangeBar').classList.toggle('hidden', !rg);
   }
 
   // ---------- مواقيت الصلاة (طريقة الهيئة المصرية، حساب محلي) ----------
@@ -1632,7 +1669,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   // ---------- العرض ----------
   function surahDisplayName(s) {
-    var n = engine.surahs[s - 1].name.replace(/[ٱٰ]/g, 'ا');
+    var n = engine.surahs[s - 1].name.replace(/ٱ/g, 'ا').replace(/ٰ/g, '');
     return 'سورة ' + n.replace(/^سورة\s*/, '');
   }
   // المستطيل الثلاثي: تصغير خط كل قسم على قد مكانه فلا يخرج نص.
@@ -1795,11 +1832,15 @@ if (typeof module !== 'undefined' && module.exports) {
         segs = engine.slotSegments({ program: prog, start: start, end: end });
       } catch (e) { segs = []; }
       if (segs.length) {
-        extra += '<span class="slot-segs">' + segs.map(function (sg) {
-          return '<span class="slot-seg"><span class="seg-time">' + fmtClock(sg.start) + '</span> <b>' +
-            (sg.isFill ? 'تلاوات مختارة — ' : '') + sg.reciterName + '</b>' +
-            (sg.rangeText ? ' — ' + sg.rangeText : '') + '</span><br>';
-        }).join('') + '</span>';
+        // جدول منظم: الوقت | القارئ | التلاوة — والتكملة
+        // المختارة باسم قارئها فقط بلا نطاق (حسام ٢٠
+        // ديسمبر ٢٠٢٦).
+        extra += '<table class="seg-table"><thead><tr><th>الوقت</th><th>القارئ</th><th>التلاوة</th></tr></thead><tbody>' +
+          segs.map(function (sg) {
+            return '<tr><td class="t">' + fmtClock(sg.start) + '</td>' +
+              '<td class="n">' + (sg.isFill ? 'تلاوات مختارة — ' : '') + sg.reciterName + '</td>' +
+              '<td>' + (sg.isFill ? '' : (sg.partLines || []).join('<br>')) + '</td></tr>';
+          }).join('') + '</tbody></table>';
       }
       html += '<div class="slot-row' + (isNow ? ' now' : '') + '">' +
         '<span class="time">' + fmtClock(start) + '<br>إلى ' + fmtClock(end) + '</span>' +
