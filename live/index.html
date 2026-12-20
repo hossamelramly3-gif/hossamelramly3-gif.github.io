@@ -412,14 +412,24 @@ function createBroadcastEngine(data, durations, rareDurations) {
   function dartWeekday(date) { return ((date.getDay() + 6) % 7) + 1; } // اثنين=1..أحد=7
   function isRareDay(wd) { return wd === 6 || wd === 1 || wd === 3; } // سبت/اثنين/أربعاء
   function daySlots(weekday) {
+    // الختمات في النهار (حسام ٢٠ ديسمبر ٢٠٢٦): كل الختمات
+    // بين ٦:٠٠ صباحًا و٩:٠٠ مساءً على رأس الساعة، والليل
+    // لبرامج غير ختمية.
     const nineAm = isRareDay(weekday) ? 'rare' : (weekday === 5 ? 'kahf' : 'mixed');
-    return [
-      [0, 'mixed'], [60, 'mujawwad_mixed'], [180, 'rare'], [240, 'juz'],
-      [300, 'quarter'], [390, 'selected'], [420, 'murattal'], [540, nineAm],
-      [600, 'haramain'], [660, 'mutawatira'], [780, 'muallim'],
-      [900, 'baqarah'], [960, weekday === 5 ? 'kahf' : 'mixed'], [1020, 'haramain'],
-      [1080, 'mujawwad'], [1200, weekday === 4 ? 'kahf' : 'rare'], [1260, 'murattal'], [1380, 'selected'],
-    ];
+    const night = [[0, 'rare'], [120, 'selected'], [240, 'haramain'], [300, 'baqarah']];
+    if (weekday === 5) return [...night,
+      [360, 'mujawwad_mixed'], [480, 'quarter'], [540, 'kahf'], [600, 'mixed'],
+      [660, 'mutawatira'], [780, 'muallim'], [900, 'juz'], [960, 'kahf'],
+      [1020, 'mujawwad'], [1140, 'murattal'], [1260, 'selected'], [1320, 'selected']];
+    if (weekday === 4) return [...night,
+      [360, 'mujawwad'], [480, 'quarter'], [540, nineAm], [600, 'juz'],
+      [660, 'mutawatira'], [780, 'muallim'], [900, 'mujawwad_mixed'],
+      [1020, 'murattal'], [1140, 'selected'], [1200, 'kahf'],
+      [1260, 'selected'], [1320, 'selected']];
+    return [...night,
+      [360, 'juz'], [420, 'quarter'], [540, nineAm], [600, 'mixed'],
+      [660, 'mutawatira'], [780, 'muallim'], [900, 'mujawwad_mixed'],
+      [1020, 'mujawwad'], [1140, 'murattal'], [1260, 'selected'], [1320, 'selected']];
   }
   function midnightMs(date) {
     return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
