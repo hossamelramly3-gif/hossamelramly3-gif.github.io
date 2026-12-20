@@ -1345,21 +1345,20 @@ function createBroadcastEngine(data, durations, rareDurations) {
   }
 
   // نطاق التلاوة الجارية لشاشة العرض (حسام ٢٠ ديسمبر
-  // ٢٠٢٦): «التوبة: من الآية 93 إلى الآية 122» — للختمات
-  // والتكملة المختارة والكهف والنادرة، فارغ في الفاصل.
+  // ٢٠٢٦، وتصحيحه في اليوم نفسه: بلا اسم السورة لأن
+  // اسمها ظاهر تحت في منطقة الآية): «من الآية 93 إلى
+  // الآية 122» — للختمات والتكملة المختارة والكهف
+  // والنادرة، فارغ في الفاصل.
   function currentRangeText(pos) {
     if (!pos) return '';
-    function nm(sn) {
-      return surahs[sn - 1].name.replace(/ٱ/g, 'ا').replace(/ٰ/g, '').replace(/[ً-ٰٟ]/g, '').replace(/^سورة\s*/, '');
-    }
     if (pos.item) {
-      return nm(pos.item.surah) + ': من الآية ' + pos.item.fromAyah + ' إلى الآية ' + pos.item.toAyah;
+      return 'من الآية ' + pos.item.fromAyah + ' إلى الآية ' + pos.item.toAyah;
     }
     if (pos.rareTrack) {
       var parts = rareAyahSegments(pos.rareTrack.title);
       if (!parts.length) return '';
       return parts.map(function (pt) {
-        return nm(pt.surah) + ': من الآية ' + pt.from + ' إلى الآية ' + pt.to;
+        return 'من الآية ' + pt.from + ' إلى الآية ' + pt.to;
       }).join('، ثم ');
     }
     return '';
