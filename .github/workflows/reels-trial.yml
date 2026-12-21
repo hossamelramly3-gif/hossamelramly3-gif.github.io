@@ -1,0 +1,31 @@
+name: reels-trial
+on:
+  repository_dispatch:
+    types: [reels-trial]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reels-trial-upload
+      - name: Verify MD5 and upload trial assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "4d1bccc8044c7f2d0e2b73cf340094b7  trial/1627334792054671.mp4" | md5sum -c -
+          echo "9e63216986f2d9bb2b7557b6d9ea1c48  trial/thumb-1627334792054671.jpg" | md5sum -c -
+          echo "d11dd8bc05c53ccfb14dab432d6c392b  trial/lite-1627334792054671.mp4" | md5sum -c -
+          echo "8a55f0280bf40eeafe6966357f37c8f6  trial/hd-1627334792054671.mp4" | md5sum -c -
+          echo "44738ca68275472bbab020c35f4a467d  trial/2273187186580566.mp4" | md5sum -c -
+          echo "8972d46960c74f73231a1c43a74f571c  trial/thumb-2273187186580566.jpg" | md5sum -c -
+          echo "2dfd7affde2f464be32bf0d5abdd5ee3  trial/lite-2273187186580566.mp4" | md5sum -c -
+          echo "3805b1a47fa207691b0e53e434fc4417  trial/hd-2273187186580566.mp4" | md5sum -c -
+          echo "444c63f2b8e7982b787ffd239cb2302c  trial/1020499070496751.mp4" | md5sum -c -
+          echo "02383dd74e693ee8daf7094e36dac3cf  trial/thumb-1020499070496751.jpg" | md5sum -c -
+          echo "d5d478208f3703ab5ecaa459f519541c  trial/lite-1020499070496751.mp4" | md5sum -c -
+          echo "0952a5eb334514906f368021a75db57b  trial/hd-1020499070496751.mp4" | md5sum -c -
+          gh release create reels-trial --title "Yaqeen reels hosting trial" --notes "3-reel hosting trial (no-card alternative)" || true
+          gh release upload reels-trial trial/* --clobber
