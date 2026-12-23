@@ -61,7 +61,7 @@
     <div class="riwaya" id="riwaya"></div>
     <button class="play" id="playBtn" aria-label="تشغيل">▶</button>
     <div class="bar"><div class="fill" id="fill"></div></div>
-    <div class="times"><span id="elapsed">٠:٠٠</span><span id="remaining">متبقي ٠:٠٠</span></div>
+    <div class="times"><span id="elapsed">0:00</span><span id="remaining">متبقي 0:00</span></div>
     <div class="next" id="next"></div>
     <button class="share" id="shareBtn">مشاركة البث</button>
     <div class="hint" id="hint">اضغط تشغيل لسماع البث في موضعه الحالي — بث متصل لا ينقطع</div>
@@ -71,20 +71,37 @@
 
 <script>
 (function(){
-  var EPOCH = Date.parse('2026-01-01T00:00:00+02:00');
-  var reciters = [], cycle = 0, curIdx = -1, retries = 0;
+  // نفس محرك التطبيق بالظبط (kahf_live.dart + kahf_player.dart):
+  // البداية منتصف ليل أول 2026 بتوقيت الجهاز، والترتيب ترتيب
+  // kahf_live.json نفسه (613 تلاوة) من غير فرز ولا حذف، فاللي
+  // يفتح الصفحة والتطبيق في نفس اللحظة يلاقي نفس القارئ ونفس
+  // الموضع، والمقسمة على ملفات (urls/durs) بتتحدد من مددها.
+  var EPOCH = new Date(2026, 0, 1).getTime();
+  var reciters = [], cycle = 0, curIdx = -1, curSeg = 0, retries = 0;
   var audio = document.createElement('audio');
   audio.preload = 'auto';
   audio.setAttribute('playsinline','');
   document.body.appendChild(audio);
   window.__kahfAudio = audio;
-  var playing = false, stallTimer = null;
+  var playing = false, stallTimer = null, recoverTimer = null;
   var $ = function(id){ return document.getElementById(id); };
-  var AR = '٠١٢٣٤٥٦٧٨٩';
-  function ar(n){ return String(n).replace(/[0-9]/g, function(c){ return AR[c]; }); }
-  function fmt(sec){ sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec/60), s = sec%60; return ar(m) + ':' + ar(String(s).padStart(2,'0')); }
+  function fmt(sec){ sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec/60), s = sec%60; return m + ':' + String(s).padStart(2,'0'); }
+  function nextLabel(r){ return r.riwaya ? r.name + ' — برواية ' + r.riwaya : r.name; }
+  function normalize(r){
+    var files = (r.urls && r.urls.length) ? r.urls.slice() : [r.url];
+    var durs = (r.durs && r.durs.length) ? r.durs.slice() : [r.dur];
+    var ok = files.length === durs.length, sum = 0, i;
+    for (i = 0; i < files.length && ok; i++){
+      if (!files[i] || !(durs[i] > 0)) ok = false; else sum += durs[i];
+    }
+    if (!ok || sum !== r.dur){ files = [r.url]; durs = [r.dur]; }
+    r._files = files; r._durs = durs; r._starts = [];
+    var acc = 0;
+    for (i = 0; i < durs.length; i++){ r._starts.push(acc); acc += durs[i]; }
+    return r;
+  }
   function positionAt(nowMs){
-    var t = Math.floor((nowMs - EPOCH)/1000) % cycle;
+    var t = Math.trunc((nowMs - EPOCH)/1000) % cycle;
     if (t < 0) t += cycle;
     for (var i=0;i<reciters.length;i++){
       var d = reciters[i].dur;
@@ -94,6 +111,19 @@
     }
     return {index:0, offset:0, remaining:0};
   }
+  // تحديد ملف التلاوة المقسمة وموضعه جواه — نفس _playAt في التطبيق.
+  function segmentAt(r, offset){
+    var segment = 0, segOffset = offset;
+    while (segment < r._durs.length - 1 && segOffset >= r._durs[segment]){
+      segOffset -= r._durs[segment];
+      segment++;
+    }
+    return {segment:segment, segOffset:segOffset};
+  }
+  function globalOffset(){
+    if (curIdx < 0 || !reciters[curIdx]) return 0;
+    return (reciters[curIdx]._starts[curSeg] || 0) + audio.currentTime;
+  }
   function status(msg){ $('hint').textContent = msg; }
   function render(){
     if (!reciters.length) return;
@@ -102,9 +132,10 @@
     var nxt = reciters[(pos.index+1) % reciters.length];
     $('reciter').textContent = 'بصوت ' + r.name;
     $('riwaya').textContent = r.riwaya || '';
-    $('count').textContent = '· ' + ar(reciters.length) + ' قارئ وراء بعضهم';
-    $('next').innerHTML = 'القارئ التالي: <b>' + nxt.name + '</b>';
-    var shown = (playing && audio.readyState >= 2 && !audio.paused) ? audio.currentTime : pos.offset;
+    $('count').textContent = '· ' + reciters.length + ' تلاوة وراء بعضها';
+    $('next').textContent = 'التالي: ' + nextLabel(nxt);
+    var shown = (playing && curIdx === pos.index && audio.readyState >= 2 && !audio.paused)
+      ? Math.min(globalOffset(), r.dur) : pos.offset;
     $('elapsed').textContent = fmt(shown);
     $('remaining').textContent = 'متبقي ' + fmt(Math.max(0, r.dur - shown));
     $('fill').style.width = (r.dur > 0 ? (shown / r.dur * 100) : 0) + '%';
@@ -117,27 +148,29 @@
     }, 9000);
   }
   function recover(){
-    if (!playing) return;
+    // البث مقفول على موضع الساعة: إعادة الاتصال ترجع لنفس
+    // الموضع الحالي، عمرها ما تخطي لقارئ تاني.
+    if (!playing || recoverTimer) return;
     retries++;
-    if (retries <= 2){
-      status('جارٍ إعادة الاتصال بالبث…');
-      loadCurrent();
-    } else {
-      retries = 0;
-      var pos = positionAt(Date.now());
-      curIdx = (pos.index + 1) % reciters.length;
-      status('تعذّر تحميل تلاوة القارئ الحالي — جارٍ الانتقال للي بعده');
-      loadAt(curIdx, 0);
-    }
+    status('جارٍ إعادة الاتصال بالبث…');
+    var delay = Math.min(1000 * Math.pow(2, retries - 1), 15000);
+    recoverTimer = setTimeout(function(){
+      recoverTimer = null;
+      if (playing) loadCurrent();
+    }, delay);
   }
   function loadAt(idx, offset){
     curIdx = idx;
     var r = reciters[curIdx];
-    var seekDone = false;
+    var seg = segmentAt(r, offset);
+    curSeg = seg.segment;
+    var myIdx = idx, mySeg = curSeg, seekDone = false;
     audio.onloadedmetadata = function(){
       if (!seekDone){
         seekDone = true;
-        try{ audio.currentTime = offset; }catch(e){}
+        var target = seg.segOffset;
+        if (isFinite(audio.duration)) target = Math.min(target, Math.max(0, audio.duration - 0.5));
+        try{ audio.currentTime = target; }catch(e){}
       }
     };
     audio.oncanplay = function(){
@@ -148,9 +181,15 @@
     };
     audio.onplaying = function(){ retries = 0; status('البث شغال — اللي يفتح الرابط يسمع نفس الموضع'); armStall(); };
     audio.onwaiting = function(){ status('جارٍ تحميل التلاوة…'); armStall(); };
-    audio.onended = function(){ if (playing) loadCurrent(); };
+    audio.onended = function(){
+      if (!playing) return;
+      // ملف من تلاوة مقسمة خلص: اللي بعده على طول، ولو
+      // التلاوة كلها خلصت الموضع بيتحسب من الساعة من جديد.
+      if (mySeg + 1 < r._files.length) loadAt(myIdx, r._starts[mySeg + 1]);
+      else loadCurrent();
+    };
     audio.onerror = function(){ if (playing) recover(); };
-    audio.src = r.url;
+    audio.src = r._files[curSeg];
     audio.load();
     armStall();
   }
@@ -162,8 +201,10 @@
     if (!playing || !reciters.length || audio.readyState < 2 || audio.paused) return;
     var pos = positionAt(Date.now());
     if (pos.index !== curIdx){ loadCurrent(pos); return; }
-    if (Math.abs(audio.currentTime - pos.offset) > 8){
-      try{ audio.currentTime = pos.offset; }catch(e){}
+    var seg = segmentAt(reciters[pos.index], pos.offset);
+    if (seg.segment !== curSeg){ loadAt(pos.index, pos.offset); return; }
+    if (Math.abs(audio.currentTime - seg.segOffset) > 8){
+      try{ audio.currentTime = seg.segOffset; }catch(e){}
     }
   }
   $('playBtn').addEventListener('click', function(){
@@ -183,7 +224,7 @@
   $('shareBtn').addEventListener('click', function(){
     var url = 'https://hossamelramly3-gif.github.io/kahf/';
     var r = reciters.length ? reciters[positionAt(Date.now()).index] : null;
-    var text = 'سورة الكهف مباشر — يقين' + (r ? '\nالآن بصوت ' + r.name : '') + '\nاستمع للبث المباشر: ' + url;
+    var text = 'سورة الكهف مباشر — يقين' + (r ? '\nالآن بصوت ' + nextLabel(r) : '') + '\nاستمع للبث المباشر: ' + url;
     if (navigator.share){
       navigator.share({title:'سورة الكهف مباشر — يقين', text:text, url:url}).catch(function(){});
     } else if (navigator.clipboard){
@@ -192,13 +233,23 @@
       });
     }
   });
-  fetch('kahf_live.json').then(function(r){ return r.json(); }).then(function(d){
-    reciters = (d.reciters || []).filter(function(r){ return r.url && r.dur > 0; });
+  fetch('kahf_live.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(d){
+    reciters = (d.reciters || []).filter(function(r){ return r.url && r.dur > 0; }).map(normalize);
     cycle = reciters.reduce(function(a,r){ return a + r.dur; }, 0);
     render();
   }).catch(function(){
     $('reciter').textContent = 'تعذّر تحميل البث — حدّث الصفحة';
   });
+  window.__kahfState = function(){
+    if (!reciters.length) return null;
+    var pos = positionAt(Date.now());
+    var r = reciters[pos.index];
+    var seg = segmentAt(r, pos.offset);
+    return {epoch:EPOCH, count:reciters.length, cycle:cycle, index:pos.index,
+      offset:pos.offset, remaining:pos.remaining, segment:seg.segment,
+      segOffset:seg.segOffset, files:r._files.length, name:r.name, riwaya:r.riwaya,
+      next:nextLabel(reciters[(pos.index+1) % reciters.length])};
+  };
   setInterval(render, 1000);
   setInterval(driftCheck, 15000);
 })();

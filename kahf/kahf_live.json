@@ -1625,6 +1625,2714 @@
    "riwaya": "ورش عن نافع - مرتل",
    "url": "https://server15.mp3quran.net/m-gharbi/Rewayat-Warsh-A-n-Nafi/018.mp3",
    "dur": 1757
+  },
+  {
+   "name": "يوسف نوح أحمد",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/Al-Quran_Qaloon_tilawat_Yousuf_Nooh_Ahmad/018.mp3",
+   "dur": 1521
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "قالون عن نافع - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-qalun/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qalun/Page_304.mp3"
+   ],
+   "durs": [
+    174,
+    171,
+    172,
+    176,
+    191,
+    209,
+    181,
+    165,
+    185,
+    203,
+    226,
+    219
+   ],
+   "dur": 2272
+  },
+  {
+   "name": "إبراهيم المغربي",
+   "riwaya": "قالون عن نافع - مرتل - قناة المجد",
+   "url": "https://archive.org/download/zz02_202402xxx/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 2020
+  },
+  {
+   "name": "محمد عمر الجنايني",
+   "riwaya": "قالون عن نافع - مرتل - قناة المجد",
+   "url": "https://archive.org/download/a2_202509aaassssa/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1625
+  },
+  {
+   "name": "أحمد المجيدي",
+   "riwaya": "قالون عن نافع - مرتل - قناة المجد",
+   "url": "https://archive.org/download/z2_202509zzzzaaa/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1840
+  },
+  {
+   "name": "عبد العزيز محمد سويلم",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-aziz-muhammad-suwailem_Qaloun/018.mp3",
+   "dur": 1944
+  },
+  {
+   "name": "عبد الحميد القريو",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-hamid-al-qariw/018.mp3",
+   "dur": 973
+  },
+  {
+   "name": "عبد الرحمن الناوي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-rahman-al-nawi/018.mp3",
+   "dur": 1843
+  },
+  {
+   "name": "عبد الرحمن ولد عبد القادر",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-rahman-ould-abdul-qadir/018.mp3",
+   "dur": 1276
+  },
+  {
+   "name": "أبو يوسف الخرخاشي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/abu-yousef-al-kharkhashi/018.mp3",
+   "dur": 1807
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/AhmadIssaAlMaasaraawi_Qaloun/018.mp3",
+   "dur": 2146
+  },
+  {
+   "name": "أحمد عبد الله القليب",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-abdullah-al-qulaib/018.mp3",
+   "dur": 1487
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-al-haddad_Qaloun/018.mp3",
+   "dur": 1354
+  },
+  {
+   "name": "أحمد الهادي العالم",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-al-hadi-al-alam/018.mp3",
+   "dur": 1842
+  },
+  {
+   "name": "أحمد عيسى الحبيب",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-issa-al-habib_Qaloun/018.mp3",
+   "dur": 1680
+  },
+  {
+   "name": "أحمد جلمام",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-jalmamQuran/018.mp3",
+   "dur": 1628
+  },
+  {
+   "name": "أحمد عثمان القريو",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-othman-al-qaryo/018.mp3",
+   "dur": 2398
+  },
+  {
+   "name": "أحمد صالح بن رجب",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-bin-saleh-rajab/018.mp3",
+   "dur": 1793
+  },
+  {
+   "name": "الهادي الفخفاخ",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/al-hadi-al-fakhfakh/018.mp3",
+   "dur": 1979
+  },
+  {
+   "name": "الناجي ولد بلال",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/al-naji-walad-bilal/018.mp3",
+   "dur": 1363
+  },
+  {
+   "name": "علي اليونسي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ali-al-yunsi/018.mp3",
+   "dur": 1831
+  },
+  {
+   "name": "علي الحذيفي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/alialhuthaifi_Qaloun/018.mp3",
+   "dur": 1788
+  },
+  {
+   "name": "علي دبارة",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ali-dabara/018.mp3",
+   "dur": 1548
+  },
+  {
+   "name": "عرفات الجميعي التونسي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/arafat-al-jami-al-tunisi/018.mp3",
+   "dur": 423
+  },
+  {
+   "name": "بلال بن محمود العشي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/bilal-bin-mahmoud-al-ashi/018.mp3",
+   "dur": 1555
+  },
+  {
+   "name": "عصام الرباعي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/essam-al-rubaie/018.mp3",
+   "dur": 2126
+  },
+  {
+   "name": "فوزي عبد الكريم البرني",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/fawzi-abdul-karim-al-barni/018.mp3",
+   "dur": 2163
+  },
+  {
+   "name": "حمزة محمد الحبشي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/hamzah-muhammad-elhabashy-qaloun/018.mp3",
+   "dur": 1328
+  },
+  {
+   "name": "الحسن ولد حبيب الله",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/hassan-wulad-habibullah/018.mp3",
+   "dur": 2811
+  },
+  {
+   "name": "عيسى الحجلاوي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/issa-al-hajlawi/018.mp3",
+   "dur": 1614
+  },
+  {
+   "name": "جوهر القردلي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/jawhar-al-qardali/018.mp3",
+   "dur": 1656
+  },
+  {
+   "name": "كمال المروش المغربي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/kamal-al-maroush-al-maghribi_Qaloun/018.mp3",
+   "dur": 2857
+  },
+  {
+   "name": "خالد التركي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/khaled-al-turki/018.mp3",
+   "dur": 1831
+  },
+  {
+   "name": "لخضر بن الحمدي لزرق",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/lakhdar-ben-hamdi-lazraq/018.mp3",
+   "dur": 1727
+  },
+  {
+   "name": "مهدي بن فقير التونسي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/mahdi-bin-faqir-al-tunisi_Qaloun/018.mp3",
+   "dur": 1721
+  },
+  {
+   "name": "محمد علي فضيل",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/mohamed-ali-fadil/018.mp3",
+   "dur": 1770
+  },
+  {
+   "name": "محمد عبد الكريم",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammadabdullkarem_Qaloun/018.mp3",
+   "dur": 1719
+  },
+  {
+   "name": "محمد الأطرش",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammed-al-atrash/018.mp3",
+   "dur": 1174
+  },
+  {
+   "name": "محمد الراضي إمليح",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammed-al-radi-imlih/018.mp3",
+   "dur": 1682
+  },
+  {
+   "name": "محمد أيوب الركباوي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammed-ayoub-al-rakbawi/018.mp3",
+   "dur": 1473
+  },
+  {
+   "name": "معاذ بن حامد",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/muadh-ben-hamid/018.mp3",
+   "dur": 2070
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/muftahalsaltany_qalon/018.mp3",
+   "dur": 1787
+  },
+  {
+   "name": "محمد عارف العسلي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-arif-al-asali_Qaloun/018.mp3",
+   "dur": 1912
+  },
+  {
+   "name": "محمد خليل الزروق",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-khalil-al-zarouq/018.mp3",
+   "dur": 2099
+  },
+  {
+   "name": "شايع التميمي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/shaye-al-tamimi_Qaloun/018.mp3",
+   "dur": 1957
+  },
+  {
+   "name": "طارق محمد المصري",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/tariq-muhammad-al-masri/018.mp3",
+   "dur": 2049
+  },
+  {
+   "name": "عبد العلي المعادي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-ali-al-maadi/018.mp3",
+   "dur": 2766
+  },
+  {
+   "name": "عبد العزيز خليفة الورغمي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/abdulaziz-khalifa/018.mp3",
+   "dur": 1391
+  },
+  {
+   "name": "أحمد خليل شاهين",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmadshaheen_Qaloun/018.mp3",
+   "dur": 1554
+  },
+  {
+   "name": "أنيس عمار",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/anis-ammar/018.mp3",
+   "dur": 2104
+  },
+  {
+   "name": "حسن عدلي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/hassan-adli_Qaloun/018.mp3",
+   "dur": 1670
+  },
+  {
+   "name": "هشام الزبيدي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/hisham-al-zubaidi_Qaloun/018.mp3",
+   "dur": 2203
+  },
+  {
+   "name": "كمال صميدة",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/kamal-samida/018.mp3",
+   "dur": 1572
+  },
+  {
+   "name": "خالد الراعي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/khaled-al-rai/018.mp3",
+   "dur": 2367
+  },
+  {
+   "name": "أبو عبد الله منير التونسي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/Abou_Abdalah_Mounir_Al-Modhafar_9aloun_uP_bY_mUSLEm/018-alkahf.mp3",
+   "dur": 2245
+  },
+  {
+   "name": "طه محمد عبد الرحمن الفهد",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/qaloonfahd/018.mp3",
+   "dur": 1671
+  },
+  {
+   "name": "أسامة محمد جمعة",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/002_20210611_20210611/018.mp3",
+   "dur": 1938
+  },
+  {
+   "name": "الهادي بن الطاهر الفخفاخ",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/Hedi_Bin_Tahar_Fakhfakh_9aloun_uP_bY_mUSLEm/018Al-kahf.mp3",
+   "dur": 1992
+  },
+  {
+   "name": "رياض عدنان الصعب",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/riyad-adnan-al-saab/018.mp3",
+   "dur": 1446
+  },
+  {
+   "name": "سالم ولد محمد الأمين الملقب الداهن",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/SalemWeldMoammed/018.mp3",
+   "dur": 1492
+  },
+  {
+   "name": "شيخنا ولد الحاج",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/7777777777777777777777777777777777777018_gmail_004_201806/018%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20-%20%D8%B4%D9%8A%D8%AE%D9%86%D8%A7%20%D9%88%D9%84%D8%AF%20%D8%B3%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D8%A7%D8%AC.mp3",
+   "dur": 1657
+  },
+  {
+   "name": "عبدالحميد القريو",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/Abdulhamid-El-Gariou-qaloon-an-nafie/018.mp3",
+   "dur": 1942
+  },
+  {
+   "name": "عبدالرحمن الناوي",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/Abdulrahman-Alnawy/018.mp3",
+   "dur": 1843
+  },
+  {
+   "name": "عبدالرحمن ولد عبدالقادر",
+   "riwaya": "قالون عن نافع - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy1433_gmail_01467764946961_201703/018%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1276
+  },
+  {
+   "name": "الحسن ولد حبيب الله",
+   "riwaya": "قالون عن نافع - مقسم أحزاب",
+   "url": "https://archive.org/download/zz56_20220615zzz/30.mp3",
+   "urls": [
+    "https://archive.org/download/zz56_20220615zzz/30.mp3",
+    "https://archive.org/download/zz56_20220615zzz/31.mp3"
+   ],
+   "durs": [
+    1474,
+    1550
+   ],
+   "dur": 3024
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "قالون عن نافع من طريق أبي نشيط - مرتل (الطيبة)",
+   "url": "https://archive.org/download/rabieaaa2017_yahoo_002_201504788888878/018.mp3",
+   "dur": 1564
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "قالون عن نافع من طريق أبي نشيط - مرتل (الشاطبية)",
+   "url": "https://archive.org/download/s-002-albakara-qaloun_202610/S%20018%20ALKAHEF%20Qaloon.mp3",
+   "dur": 1763
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "قالون عن نافع من طريق أبي نشيط - مرتل",
+   "url": "https://archive.org/download/s-002-albakara-qaloon-guna-gk_202609/S%20018%20ALKAHEF%20QALOON%20GUNA%20GK%20-01.mp3",
+   "dur": 1469
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "ورش عن نافع - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-warsh/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-warsh/Page_304.mp3"
+   ],
+   "durs": [
+    193,
+    208,
+    208,
+    214,
+    221,
+    260,
+    223,
+    215,
+    230,
+    215,
+    243,
+    254
+   ],
+   "dur": 2684
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "ورش عن نافع - مرتل - قناة المجد",
+   "url": "https://archive.org/download/z902_1634xxxxxxxz/17%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1466
+  },
+  {
+   "name": "عمرو الدريني",
+   "riwaya": "ورش عن نافع - مرتل - قناة المجد",
+   "url": "https://archive.org/download/xx_202406xxaa/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 2342
+  },
+  {
+   "name": "يحيى صدقي",
+   "riwaya": "ورش عن نافع - مرتل - قناة المجد",
+   "url": "https://archive.org/download/zzzzzzzzzzzzzzzzzzzzzzzzz0732/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20.mp3",
+   "dur": 2881
+  },
+  {
+   "name": "مشاري العفاسي",
+   "riwaya": "ورش عن نافع - مرتل - مصحف القراءات العشر (سور متاحة)",
+   "url": "https://archive.org/download/rabieaaa2017_yahoo_01866666/018.mp3",
+   "dur": 2429
+  },
+  {
+   "name": "عبد الرحيم عبد السلام نبولسي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abd-al-rahim-abd-al-salam-nabulsi/018.mp3",
+   "dur": 2313
+  },
+  {
+   "name": "عبد العزيز محمد سويلم",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-aziz-muhammad-suwailem/018.mp3",
+   "dur": 2294
+  },
+  {
+   "name": "عبد الحميد احساين",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-hamid-hassain/018.mp3",
+   "dur": 1320
+  },
+  {
+   "name": "عبد الرحيم إيران",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-rahim-iran/018.mp3",
+   "dur": 1973
+  },
+  {
+   "name": "عبد العظيم العمراني",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-azim-al-omrani/018.mp3",
+   "dur": 1991
+  },
+  {
+   "name": "عبد المؤمن التلمساني",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-mumin-al-tilmisani/018.mp3",
+   "dur": 2482
+  },
+  {
+   "name": "عبد الباسط عبد الصمد",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdulbasitabdulsamad_wersh/018.mp3",
+   "dur": 2393
+  },
+  {
+   "name": "عبد الله بن صالح العبيد",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdullah-bin-saleh-al-ubaid/018.mp3",
+   "dur": 1674
+  },
+  {
+   "name": "عبد الرحمن بن موسى",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/AbdulrahmanBenmoussa/018.mp3",
+   "dur": 2003
+  },
+  {
+   "name": "أبو عبد الله المظفر",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abu-abdullah-al-muzaffar/018.mp3",
+   "dur": 2245
+  },
+  {
+   "name": "أبو بكر علي أحمد الظبي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abu-bakr-ali-ahmed-al-dhabi_Wersh/018.mp3",
+   "dur": 2178
+  },
+  {
+   "name": "عدين شهزاد رحمن",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/adeen-shahzad-rahman/018.mp3",
+   "dur": 1904
+  },
+  {
+   "name": "أحمد أعافر",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-aafar/018.mp3",
+   "dur": 1261
+  },
+  {
+   "name": "أحمد الطرابلسي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmedal-trabulsi_wersh/018.mp3",
+   "dur": 2491
+  },
+  {
+   "name": "أحمد عيسى الحبيب",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-issa-al-habib_Wersh/018.mp3",
+   "dur": 2340
+  },
+  {
+   "name": "التازي محمد شهبون",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/al-tazi-mohammed-shahboun/018.mp3",
+   "dur": 1506
+  },
+  {
+   "name": "الطيب كحل العيون",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/al-tayeb-kohl-al-ayoun/018.mp3",
+   "dur": 2264
+  },
+  {
+   "name": "الراجل ولد عثمان",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/alraajil-weld-othman/018.mp3",
+   "dur": 1934
+  },
+  {
+   "name": "إلياس المهياوي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/elias-al-mahyawi/018.mp3",
+   "dur": 2303
+  },
+  {
+   "name": "إلياس حجري",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/EliasHijri/018.mp3",
+   "dur": 2052
+  },
+  {
+   "name": "حمزة الجزائري",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/HamzaAljazairi/018.mp3",
+   "dur": 1567
+  },
+  {
+   "name": "حسن صالح",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/hasansaleh_wersh/018.mp3",
+   "dur": 1944
+  },
+  {
+   "name": "حسن الفاضلي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/hassan-al-fadli/018.mp3",
+   "dur": 2210
+  },
+  {
+   "name": "حسن عيسى المعصراوي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/hassan-issa-al-masrawi/018.mp3",
+   "dur": 2020
+  },
+  {
+   "name": "هشام الهراز",
+   "riwaya": "ورش عن نافع - مرتل (ختمة كاملة)",
+   "url": "https://archive.org/download/HichamLharraz/018.mp3",
+   "dur": 2055
+  },
+  {
+   "name": "إسماعيل بن إبراهيم الزكي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/ismail-bin-ibrahim-al-zaki_Wersh/018.mp3",
+   "dur": 1857
+  },
+  {
+   "name": "كمال المروش المغربي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/kamal-al-maroush-al-maghribi/018.mp3",
+   "dur": 2025
+  },
+  {
+   "name": "كامل البيلي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/kamel-al-baili/018.mp3",
+   "dur": 2617
+  },
+  {
+   "name": "خليل ديدي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/khalil-didi/018.mp3",
+   "dur": 2140
+  },
+  {
+   "name": "منصور الوهراني الجزائري",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mansour-al-wahrani/018.mp3",
+   "dur": 1884
+  },
+  {
+   "name": "منصور بلحاج",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mansour-belhaj/018.mp3",
+   "dur": 1875
+  },
+  {
+   "name": "معاذ الخلطي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/moaz-al-khalti/018.mp3",
+   "dur": 2049
+  },
+  {
+   "name": "محمد الكنتاوي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/MohamedElkantawy/018.mp3",
+   "dur": 1534
+  },
+  {
+   "name": "محمد عبد الكريم",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammadabdullkarem_wersh/018.mp3",
+   "dur": 1782
+  },
+  {
+   "name": "محمد الأيراوي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammadal-airawyQuran/018.mp3",
+   "dur": 2186
+  },
+  {
+   "name": "محمد إرشاد مربعي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammed-irshad-murabi_wersh/018.mp3",
+   "dur": 2317
+  },
+  {
+   "name": "محمد لغظف",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammed-laghdaf/018.mp3",
+   "dur": 2074
+  },
+  {
+   "name": "محمد صفا",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammed-safa/018.mp3",
+   "dur": 1566
+  },
+  {
+   "name": "محمد بن عمر الجنايني",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammed-bin-omar-al-janaini_wersh/018.mp3",
+   "dur": 1637
+  },
+  {
+   "name": "موسى بلال",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mousabilal_wersh/018.mp3",
+   "dur": 2095
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/muftahalsaltany_wersh/018.mp3",
+   "dur": 1857
+  },
+  {
+   "name": "محمد آيت الحسن أوعلي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-ait-el-hassan-ouali/018.mp3",
+   "dur": 2071
+  },
+  {
+   "name": "محمد الطيب حمدان",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-al-tayeb-hamdan/018.mp3",
+   "dur": 2146
+  },
+  {
+   "name": "محمد العثماني",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-al-uthmani/018.mp3",
+   "dur": 2064
+  },
+  {
+   "name": "محمد عارف العسلي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-arif-al-asali_wersh/018.mp3",
+   "dur": 2341
+  },
+  {
+   "name": "محمد كريم راجح",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-karim-rajeh/018.mp3",
+   "dur": 1725
+  },
+  {
+   "name": "محمد مقاتلي الإبراهيمي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-muqatili-al-ibrahimi/018.mp3",
+   "dur": 2684
+  },
+  {
+   "name": "محمد الكريني الملوكي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-al-karini-al-mamluki/018.mp3",
+   "dur": 2924
+  },
+  {
+   "name": "سليمان ولد الرباني",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/sulayman-wled-alrabani/018.mp3",
+   "dur": 1865
+  },
+  {
+   "name": "توفيق الخزاعي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/tawfiq-al-khazai/018.mp3",
+   "dur": 2450
+  },
+  {
+   "name": "توفيق النوري",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/tawfiq-al-nouri/018.mp3",
+   "dur": 1890
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_wersh/018.mp3",
+   "dur": 1739
+  },
+  {
+   "name": "عبد الفتاح حميداتو",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdel-fattah-hemedato/018.mp3",
+   "dur": 1395
+  },
+  {
+   "name": "عبد الباري الكور",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-bari-al-kour/018.mp3",
+   "dur": 2790
+  },
+  {
+   "name": "عبد الحق فضلي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-haq-fadli_wersh/018.mp3",
+   "dur": 1212
+  },
+  {
+   "name": "عبد العزيز الكرعاني",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/AbdulazizAlkaraani/018.mp3",
+   "dur": 2647
+  },
+  {
+   "name": "آدم بوصخرة",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/adam-bousakhra/018.mp3",
+   "dur": 1162
+  },
+  {
+   "name": "أحمد بن قاسم",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/ahmed-bin-qassim/018.mp3",
+   "dur": 1421
+  },
+  {
+   "name": "عمار إحلام الجزائري",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/ammar-ihlam-al-jazairi/018.mp3",
+   "dur": 3039
+  },
+  {
+   "name": "أنس براق",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/AnasBurak/018.mp3",
+   "dur": 2213
+  },
+  {
+   "name": "أقدوس الحسين",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/aqdus-al-hussein/018.mp3",
+   "dur": 919
+  },
+  {
+   "name": "بلال عيناوي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/bilal-ainawi/018.mp3",
+   "dur": 2292
+  },
+  {
+   "name": "حمزة الطاقي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/hamza-al-taqi/018.mp3",
+   "dur": 295
+  },
+  {
+   "name": "جعفر السعدي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/jafar-al-saadi/018.mp3",
+   "dur": 1804
+  },
+  {
+   "name": "محمد العربي القصطالي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammed-al-arabi-al-qastali/018.mp3",
+   "dur": 2114
+  },
+  {
+   "name": "محمد قصطالي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/mohammed-qastali/018.mp3",
+   "dur": 2113
+  },
+  {
+   "name": "محمد كورج",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/muhammad-kurj_wersh/018.mp3",
+   "dur": 2395
+  },
+  {
+   "name": "يونس لوسكي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/younes-louski/018.mp3",
+   "dur": 3178
+  },
+  {
+   "name": "زكرياء مساعد",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/zakaria-mosaad/018.mp3",
+   "dur": 2125
+  },
+  {
+   "name": "مصطفى غربي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/mustapha-gharbi/r1/018.mp3",
+   "dur": 1757
+  },
+  {
+   "name": "طه بن عمر دادي واعمر",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/zz_202507aaaa/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1973
+  },
+  {
+   "name": "طه محمد",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/002_20200wetwqrretewewewte02003/018.mp3",
+   "dur": 2085
+  },
+  {
+   "name": "عبد العلي أعنون",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/abdul-ali-bin-taher-aanoun/018.mp3",
+   "dur": 2593
+  },
+  {
+   "name": "عبد الكبير الحديدي",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/ReciterAbdulKabirAlHadidiWarsh/018Al-kahf.mp3",
+   "dur": 1615
+  },
+  {
+   "name": "سمير بلعشية",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/1327621371324712347123732147/018.mp3",
+   "dur": 2373
+  },
+  {
+   "name": "رشيد بلعشية",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/Islamic_Tape-414_uP_bY_mUSLEm/018.mp3",
+   "dur": 1774
+  },
+  {
+   "name": "محمد شهبون",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/MohamadChahbounWarshUPBYMUSLEm/018.mp3",
+   "dur": 1506
+  },
+  {
+   "name": "أحمد ديبان",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/qurantvapp-ahmad-deban-warsh/018.mp3",
+   "dur": 2404
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/saberabdulhakm_wersh/018.mp3",
+   "dur": 2507
+  },
+  {
+   "name": "رياض محمد الجزائري",
+   "riwaya": "ورش عن نافع - مقسم أحزاب",
+   "url": "https://archive.org/download/nordarby_20151205_2037/030_uP_bY_mUSLEm.mp3",
+   "urls": [
+    "https://archive.org/download/nordarby_20151205_2037/030_uP_bY_mUSLEm.mp3",
+    "https://archive.org/download/nordarby_20151205_2037/031_uP_bY_mUSLEm.mp3"
+   ],
+   "durs": [
+    1780,
+    1809
+   ],
+   "dur": 3589
+  },
+  {
+   "name": "عبدالرحمن بن موسى",
+   "riwaya": "ورش عن نافع - مقسم أحزاب",
+   "url": "https://archive.org/download/41_20eeeeeeeeeeeeeeeeeeeeeee0407_202004/30.mp3",
+   "urls": [
+    "https://archive.org/download/41_20eeeeeeeeeeeeeeeeeeeeeee0407_202004/30.mp3",
+    "https://archive.org/download/41_20eeeeeeeeeeeeeeeeeeeeeee0407_202004/31.mp3"
+   ],
+   "durs": [
+    1730,
+    1822
+   ],
+   "dur": 3552
+  },
+  {
+   "name": "حسين بوسكسو",
+   "riwaya": "ورش عن نافع - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy1433_gmail_03568565368818_201706/018.mp3",
+   "dur": 1988
+  },
+  {
+   "name": "نور الدين حمزة المغربي",
+   "riwaya": "ورش عن نافع - مقسم أحزاب",
+   "url": "https://archive.org/download/alfirdwsiy356665656556563566535633_gmail_55/30.mp3",
+   "urls": [
+    "https://archive.org/download/alfirdwsiy356665656556563566535633_gmail_55/30.mp3",
+    "https://archive.org/download/alfirdwsiy356665656556563566535633_gmail_55/31.mp3"
+   ],
+   "durs": [
+    988,
+    1147
+   ],
+   "dur": 2135
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "ورش عن نافع من طريق الأزرق - مرتل",
+   "url": "https://archive.org/download/002_20220603cccc/018.mp3",
+   "dur": 918
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "ورش عن نافع من طريق أبي بكر الأصبهاني - مرتل",
+   "url": "https://archive.org/download/nnn002-l_202206/018L.mp3",
+   "dur": 905
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "البزي عن ابن كثير - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-bazzi/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-bazzi/Page_304.mp3"
+   ],
+   "durs": [
+    164,
+    146,
+    147,
+    151,
+    162,
+    174,
+    150,
+    145,
+    161,
+    161,
+    174,
+    181
+   ],
+   "dur": 1916
+  },
+  {
+   "name": "مشاري العفاسي",
+   "riwaya": "البزي عن ابن كثير - مرتل - مصحف القراءات العشر (سور متاحة)",
+   "url": "https://archive.org/download/alfirdwsi3568356835685685635368l_018/018.mp3",
+   "dur": 2184
+  },
+  {
+   "name": "هاني رضوان",
+   "riwaya": "البزي عن ابن كثير - مرتل - قناة المجد",
+   "url": "https://archive.org/download/a0s02609aaaaaaa/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 2240
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "البزي عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/32--kb---alsaltany--by---albezzy--an--ebn--katheer----mp3--full--mushaf--quran/ar_018_Moftah_Younis_Elsaltany_Al-Bazzi.mp3",
+   "dur": 1863
+  },
+  {
+   "name": "أبو بكر علي أحمد الظبي",
+   "riwaya": "البزي عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/abu-bakr-ali-ahmed-al-dhabi_elbezi/018.mp3",
+   "dur": 1429
+  },
+  {
+   "name": "أبو بكر عطية عبد المتعال حجاجي",
+   "riwaya": "البزي عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/abu-bakr-atiya-abdul-mutaal/018.mp3",
+   "dur": 1923
+  },
+  {
+   "name": "عدين شهزاد رحمن",
+   "riwaya": "البزي عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/adeen-shahzad-rahman_elbezzi/018.mp3",
+   "dur": 1727
+  },
+  {
+   "name": "حازم غريب",
+   "riwaya": "البزي عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/hazem-gharib/018.mp3",
+   "dur": 2004
+  },
+  {
+   "name": "رياض عدنان الصعب",
+   "riwaya": "البزي عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/riyad-adnan-al-saab_elbezzi/018.mp3",
+   "dur": 1593
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "قنبل عن ابن كثير - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-qunbul/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-qunbul/Page_304.mp3"
+   ],
+   "durs": [
+    164,
+    146,
+    147,
+    151,
+    162,
+    174,
+    149,
+    145,
+    161,
+    161,
+    174,
+    180
+   ],
+   "dur": 1914
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/alfir43235478090087943431334347989-907893243hgfmail_201801/%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1506
+  },
+  {
+   "name": "عادل حسين الأسيوطي",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/adel-alassiouti-qunbul/018.mp3",
+   "dur": 1735
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/muftahalsaltany_Qonbol/018.mp3",
+   "dur": 1858
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/xxxxx002_20220623/018.mp3",
+   "dur": 737
+  },
+  {
+   "name": "عبد العزيز باتل الجريشي الرشيدي",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/abdul-aziz-batel-al-jarishi-al-rashidi/018.mp3",
+   "dur": 1892
+  },
+  {
+   "name": "عادل الأسيوطي",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/adel-al-assiouti/018.mp3",
+   "dur": 1735
+  },
+  {
+   "name": "حازم غريب",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/hazem-gharib_qouboul/018.mp3",
+   "dur": 2006
+  },
+  {
+   "name": "محمد عبد الحكيم سعيد العبد الله",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/MohammadAl-Abdullah/018.mp3",
+   "dur": 2170
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "قنبل عن ابن كثير - مرتل (ختمة كاملة)",
+   "url": "https://archive.org/download/ahmed-al-haddad_qanbel/018.mp3",
+   "dur": 1506
+  },
+  {
+   "name": "حازم خليل غريب",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/z240203xxxxxxx/%D9%85%D8%B5%D8%AD%D9%81%20%20%D8%AD%D8%A7%D8%B2%D9%85%20%D8%AE%D9%84%D9%8A%D9%84%20%D8%BA%D8%B1%D9%8A%D8%A8%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%20%D9%82%D9%86%D8%A8%D9%84%20%20%D8%AD%D8%AF%D8%B1%20%D9%85%D8%B3%D8%B1%D8%B9%20%20%20%20%D8%B3%D9%88%D8%B1%D8%A9%20018%20%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1003
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/saberabdulhakm_Qonbol/018.mp3",
+   "dur": 1815
+  },
+  {
+   "name": "عادل حسين سعيد الأسيوطي",
+   "riwaya": "قنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy20bnnnnnnnnnnnnnnnnn002_201806/018.mp3",
+   "dur": 1735
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "البزي وقنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_elbezzi/018.mp3",
+   "dur": 1467
+  },
+  {
+   "name": "مشاري بن راشد العفاسي",
+   "riwaya": "البزي وقنبل عن ابن كثير - مرتل",
+   "url": "https://archive.org/download/356856568y1433_gmail_018/018.mp3",
+   "dur": 2184
+  },
+  {
+   "name": "عبد الرشيد صوفي",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/8iy2018_gmail_00801806/018.mp3",
+   "dur": 1648
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_eldouribnamrou/018.mp3",
+   "dur": 1274
+  },
+  {
+   "name": "عدين شهزاد رحمن",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/a4_20aaaaaaaa2609/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1771
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "الدوري عن أبي عمرو - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-abuamr/Page_304.mp3"
+   ],
+   "durs": [
+    174,
+    171,
+    170,
+    175,
+    189,
+    208,
+    180,
+    165,
+    184,
+    203,
+    211,
+    215
+   ],
+   "dur": 2245
+  },
+  {
+   "name": "عبد الله عواد الجهني",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/AbdullahAlJohany_Eldouri/018.mp3",
+   "dur": 2076
+  },
+  {
+   "name": "أحمد خليل شاهين",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/ahmadshaheen_Douri/018.mp3",
+   "dur": 1777
+  },
+  {
+   "name": "السعيد حسن غانم",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/al-said-hassan-ghanem_eldouri/018.mp3",
+   "dur": 1686
+  },
+  {
+   "name": "محمد بن عمر الجنايني",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/mohammed-bin-omar-al-janaini_Douri/018.mp3",
+   "dur": 1709
+  },
+  {
+   "name": "محمد عارف العسلي",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/muhammad-arif-al-asali_Eldouri/018.mp3",
+   "dur": 2104
+  },
+  {
+   "name": "محمد حسني قطب يوسف داود",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/muhammad-husni-qutb-youssef-dawoud/018.mp3",
+   "dur": 2142
+  },
+  {
+   "name": "محمد كريم راجح",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/muhammad-karim-rajeh_Douriabiamrou/018.mp3",
+   "dur": 2641
+  },
+  {
+   "name": "صالح بن محمد هواش المالكي",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/saleh-bin-mohammed-hawash-al-maliki/018.mp3",
+   "dur": 1869
+  },
+  {
+   "name": "موسى بلال",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/mousabilal_douri/018.mp3",
+   "dur": 1758
+  },
+  {
+   "name": "صالح أحمد صالح",
+   "riwaya": "الدوري عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/6479976794679664969dwsiy1433_gmail_002_201706/018.mp3",
+   "dur": 1758
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "السوسي عن أبي عمرو - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-susi/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-susi/Page_304.mp3"
+   ],
+   "durs": [
+    173,
+    173,
+    171,
+    177,
+    191,
+    212,
+    182,
+    167,
+    188,
+    207,
+    214,
+    224
+   ],
+   "dur": 2279
+  },
+  {
+   "name": "مشاري العفاسي",
+   "riwaya": "السوسي عن أبي عمرو - مرتل - مصحف القراءات العشر (سور متاحة)",
+   "url": "https://archive.org/download/rabiea3247835683468356835683568/018.mp3",
+   "dur": 2206
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/ahmed-al-haddad_Alsoussi/018.mp3",
+   "dur": 1583
+  },
+  {
+   "name": "إبراهيم جمال القرجاوي",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/ibrahim-jamal-al-qarjawi/018.mp3",
+   "dur": 2031
+  },
+  {
+   "name": "حسن محمد صالح",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/hassan-saleh-alsosy/018.mp3",
+   "dur": 1455
+  },
+  {
+   "name": "حسين أحمد سيد علي",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/hussein-ahmed-ali/018.mp3",
+   "dur": 1525
+  },
+  {
+   "name": "حسين خطاب",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy2018_gmail_2011111111111111/%20%D8%A7%D9%84%D9%83%D9%87%D9%81%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AD%D8%B3%D9%8A%D9%86%20%D8%AE%D8%B7%D8%A7%D8%A8.mp3",
+   "dur": 1944
+  },
+  {
+   "name": "طارق محمد المصري",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/tariq-al-masry-al-sousi/018.mp3",
+   "dur": 1577
+  },
+  {
+   "name": "عثمان الصديقي",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/Othman-Alsiddiqy/018.mp3",
+   "dur": 2073
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_elsoussi/018.mp3",
+   "dur": 1339
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/rabieaaa2017_yahoo_002_2015040689998/018.mp3",
+   "dur": 1581
+  },
+  {
+   "name": "عبد الرشيد صوفي",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/AbdulrasheedSoufi_soussi/018.mp3",
+   "dur": 1544
+  },
+  {
+   "name": "أحمد الطرابلسي",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/ahmedal-trabulsi_soussi/018.mp3",
+   "dur": 2221
+  },
+  {
+   "name": "عمرو طه",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/amr-taha/018.mp3",
+   "dur": 1488
+  },
+  {
+   "name": "حسن صالح",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/hasansaleh_elsoussi/018.mp3",
+   "dur": 1462
+  },
+  {
+   "name": "حسين أحمد السيد",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/hussein-ahmed-al-sayed/018.mp3",
+   "dur": 1525
+  },
+  {
+   "name": "محمد كريم راجح",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/muhammad-karim-rajeh_Soussi/018.mp3",
+   "dur": 1786
+  },
+  {
+   "name": "صابر عبد الحكم",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/saberabdulhakm_elsoussi/018.mp3",
+   "dur": 2087
+  },
+  {
+   "name": "حسين أحمد السيد علي",
+   "riwaya": "السوسي عن أبي عمرو - مرتل",
+   "url": "https://archive.org/download/002_2ffffff0220511ffff/018.mp3",
+   "dur": 763
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "السوسي عن أبي عمرو - مرتل (ختمة كاملة)",
+   "url": "https://archive.org/download/s-002-albakara-assosy-guna-gk-05/S%20018%20ALKAHEF%20ASSOSY%20GUNA.mp3",
+   "dur": 1468
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "هشام عن ابن عامر - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-hisham/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hisham/Page_304.mp3"
+   ],
+   "durs": [
+    194,
+    177,
+    174,
+    186,
+    199,
+    225,
+    193,
+    178,
+    195,
+    200,
+    211,
+    225
+   ],
+   "dur": 2357
+  },
+  {
+   "name": "محمد يحيى طاهر",
+   "riwaya": "هشام عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/muhammad-yahya-ahmad-tahir_hichem/018.mp3",
+   "dur": 1824
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "هشام عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/320---kb---alsaltany--by---hesham--an--ebn--amer--mp3--full--mushaf--quran--11/ar_018_Moftah_Younis_Elsaltany_Hisham.mp3",
+   "dur": 1764
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "هشام عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/002vvvvv0220621/018.mp3",
+   "dur": 791
+  },
+  {
+   "name": "أحمد شعبان غزال",
+   "riwaya": "هشام عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/ahmed-shaaban-ghazal/018.mp3",
+   "dur": 2140
+  },
+  {
+   "name": "أمين إدريس فلاتة",
+   "riwaya": "هشام عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/amin-idris-falatah/018.mp3",
+   "dur": 2140
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "هشام عن ابن عامر - مرتل (الشاطبية)",
+   "url": "https://archive.org/download/s-002-albakara-hisham_202610/S%20018%20ALKAHEF%20%20Hisham.mp3",
+   "dur": 1764
+  },
+  {
+   "name": "أمين بن إدريس فلاته",
+   "riwaya": "هشام عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/002-001zzzzzzzz/018-.mp3",
+   "dur": 2140
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "ابن ذكوان عن ابن عامر - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibndhakwan/Page_304.mp3"
+   ],
+   "durs": [
+    192,
+    177,
+    174,
+    186,
+    197,
+    224,
+    194,
+    180,
+    194,
+    200,
+    212,
+    225
+   ],
+   "dur": 2355
+  },
+  {
+   "name": "مشاري العفاسي",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل - مقسم أجزاء",
+   "url": "https://archive.org/download/t1125ttttttttttttttttttttt/15.mp3",
+   "urls": [
+    "https://archive.org/download/t1125ttttttttttttttttttttt/15.mp3",
+    "https://archive.org/download/t1125ttttttttttttttttttttt/16.mp3"
+   ],
+   "durs": [
+    3822,
+    3936
+   ],
+   "dur": 7758
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "ابن ذكوان عن ابن عامر - مقسم أجزاء",
+   "url": "https://archive.org/download/z250905xxxxxxxx/15.mp3",
+   "urls": [
+    "https://archive.org/download/z250905xxxxxxxx/15.mp3",
+    "https://archive.org/download/z250905xxxxxxxx/16.mp3"
+   ],
+   "durs": [
+    2645,
+    2618
+   ],
+   "dur": 5263
+  },
+  {
+   "name": "جمال سيد الأسيوطي",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy20wetywtwrtyerqwtryejh8_gmail_002_201806/018.mp3",
+   "dur": 1930
+  },
+  {
+   "name": "عبد الرشيد صوفي",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/Alsufi-IbnZakwan-IbnAmer/018.mp3",
+   "dur": 1648
+  },
+  {
+   "name": "مجدي البلتاجي",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/Magdy-Elbeltagy-Zakwan/018.mp3",
+   "dur": 2133
+  },
+  {
+   "name": "محمد يحيى طاهر",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/cc250915caaa/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1782
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_ibndhekwan/018.mp3",
+   "dur": 1551
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/ahmed-al-haddad_ibndhakwan/018.mp3",
+   "dur": 1539
+  },
+  {
+   "name": "محمد كريم راجح",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/muhammad-karim-rajeh_Ibndhekwan/018.mp3",
+   "dur": 1880
+  },
+  {
+   "name": "محمد سعيد شرباش",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/mohammed-saad-sharabash_ibndhkwan/018.mp3",
+   "dur": 1753
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل (الشاطبية)",
+   "url": "https://archive.org/download/s-002-albakara-ebn-thakwan_202610/S%20018%20ALKAHEF%20%20Ebn%20Thakwan%20%20%20.mp3",
+   "dur": 1767
+  },
+  {
+   "name": "كمال المروش",
+   "riwaya": "جمع هشام وابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/002_bbbb20220608/018.mp3",
+   "dur": 891
+  },
+  {
+   "name": "عبد الرشيد صوفي",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/alfirdwsiybv544686997875332v2bnbbb_201806/018.mp3",
+   "dur": 1682
+  },
+  {
+   "name": "فؤاد الخامري",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/Al-Quran_Shoaba_tilawat_Foad_Al-Khamere/018.mp3",
+   "dur": 1503
+  },
+  {
+   "name": "ياسر القرشي",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/Yasser_AlQurashy_Shouba/018.mp3",
+   "dur": 1974
+  },
+  {
+   "name": "عبد الحكيم عبد اللطيف",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/Islamic_Tape-39_uP_bY_mUSLEm/018_uP_bY_mUSLEm.Ettounssi.mp3",
+   "dur": 2117
+  },
+  {
+   "name": "عمر علي عزالدين",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/2_20210718_20210718/18-%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1873
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "شعبة عن عاصم - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-shuba/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-shuba/Page_304.mp3"
+   ],
+   "durs": [
+    182,
+    173,
+    174,
+    185,
+    199,
+    225,
+    192,
+    177,
+    192,
+    197,
+    211,
+    226
+   ],
+   "dur": 2333
+  },
+  {
+   "name": "مشاري العفاسي",
+   "riwaya": "شعبة عن عاصم - مرتل - مصحف القراءات العشر (سور متاحة)",
+   "url": "https://archive.org/download/e61105_eeeeeeeaa/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 2253
+  },
+  {
+   "name": "مشاري العفاسي",
+   "riwaya": "شعبة عن عاصم - مرتل - إصدار قديم",
+   "url": "https://archive.org/download/s1106dddddddddd/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 1477
+  },
+  {
+   "name": "عبد الباسط عبد الله أبو العزم",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/abdul-basit-abdullah-abu-al-azm/018.mp3",
+   "dur": 1778
+  },
+  {
+   "name": "عدين شهزاد رحمن",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/adeen-shahzad-rahman_chouaaba/018.mp3",
+   "dur": 1785
+  },
+  {
+   "name": "عادل الكلباني",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/AdelAl-Khalbany_Chouaaba/018.mp3",
+   "dur": 1647
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/ahmed-al-haddad_Chouaba/018.mp3",
+   "dur": 1531
+  },
+  {
+   "name": "علي الحذيفي",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/alialhuthaifi_chouaaba/018.mp3",
+   "dur": 1894
+  },
+  {
+   "name": "محمود الشيمي",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/MahmoodAlSheimy_chouaaba/018.mp3",
+   "dur": 2415
+  },
+  {
+   "name": "محمد عزوز العقلاوي",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/muhammad-azzouz-al-aqlawi_Chouaaba/018.mp3",
+   "dur": 1890
+  },
+  {
+   "name": "أحمد بن سمير",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/ahmed-bin-samir/018.mp3",
+   "dur": 1726
+  },
+  {
+   "name": "إياد عبد الحليم النجار",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/iyad-abdul-halim-al-najjar/018.mp3",
+   "dur": 2678
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/muftahalsaltany_Chouaaba/018.mp3",
+   "dur": 1766
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "شعبة عن عاصم - مرتل (الشاطبية)",
+   "url": "https://archive.org/download/s-002-albakara-sho-3bah_202610/S%20018%20ALKAHEF%20Sho3bah.mp3",
+   "dur": 1752
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_chouaaba/018.mp3",
+   "dur": 1483
+  },
+  {
+   "name": "طارق محمد المصري",
+   "riwaya": "شعبة عن عاصم - مرتل",
+   "url": "https://archive.org/download/cccccccc2_2024cc/%D8%B7%D8%A7%D8%B1%D9%82%20%D9%85%D8%AD%D9%85%D8%AF%20%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%B4%D8%B9%D8%A8%D8%A9%20%D8%AD%D8%AF%D8%B1%20%D9%85%D8%B3%D8%B1%D8%B9%20%D8%B3%D9%88%D8%B1%D8%A9%20018%20%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 967
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "حفص عن عاصم - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-hafs/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-hafs/Page_304.mp3"
+   ],
+   "durs": [
+    182,
+    173,
+    175,
+    185,
+    199,
+    225,
+    193,
+    178,
+    194,
+    198,
+    215,
+    227
+   ],
+   "dur": 2344
+  },
+  {
+   "name": "محمود خليل الحصري",
+   "riwaya": "حفص عن عاصم - المصحف المعلم",
+   "url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r6/018.mp3",
+   "dur": 3423
+  },
+  {
+   "name": "أنس المالك",
+   "riwaya": "حفص عن عاصم - مرتل",
+   "url": "https://cdn.mp3quran.net/audio/anas-almalik/r1/018.mp3",
+   "dur": 1458
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "خلف عن حمزة - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-khalaf/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khalaf/Page_304.mp3"
+   ],
+   "durs": [
+    210,
+    219,
+    235,
+    231,
+    249,
+    278,
+    237,
+    219,
+    244,
+    257,
+    299,
+    309
+   ],
+   "dur": 2987
+  },
+  {
+   "name": "بابا ماجاجي",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/002_20201004_202010/018.mp3",
+   "dur": 3437
+  },
+  {
+   "name": "محمد كريم سعيد راجح",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy205365658765634654567618_gmail_002_201804/018.mp3",
+   "dur": 2428
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/Al-Quran_riwayat_Khalaf_tilawat_Yousuf_Ahmad/018.mp3",
+   "dur": 1508
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "خلف عن حمزة - مرتل (الشاطبية)",
+   "url": "https://archive.org/download/128--kb---alsaltany--by--khalaf--an--hamza----by--alshatebeyyah--mp3--full--mu/ar_018_Moftah_Younis_Elsaltany_Khalaf.mp3",
+   "dur": 1921
+  },
+  {
+   "name": "عبد الله بن صالح العبيد",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/abdullah-bin-saleh-al-ubaid_khlef/018.mp3",
+   "dur": 1710
+  },
+  {
+   "name": "عبد الرشيد صوفي",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/AbdulrasheedSoufi/018.mp3",
+   "dur": 1936
+  },
+  {
+   "name": "عدين شهزاد رحمن",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/adeen-shahzad-rahman_khlef/018.mp3",
+   "dur": 2313
+  },
+  {
+   "name": "أحمد بن مهيوب المجيدي",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/ahmed-bin-mahyoub-al-majidi_khelf/018.mp3",
+   "dur": 1930
+  },
+  {
+   "name": "محمد عبد الموجود ثابت حسانين",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/mohammed-abdel-mawgoud-thabet-hassanein/018.mp3",
+   "dur": 2326
+  },
+  {
+   "name": "محمد عقبة الأزهري",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/mohammed-uqba-al-azhari/018.mp3",
+   "dur": 2326
+  },
+  {
+   "name": "محمد كريم راجح",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/muhammad-karim-rajeh_khlef/018.mp3",
+   "dur": 2428
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/ahmed-al-haddad_khelef/018.mp3",
+   "dur": 1674
+  },
+  {
+   "name": "بلال السيد السنهوري",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/bilal-al-sayed-al-sanhuri_khelef/018.mp3",
+   "dur": 1853
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "خلف عن حمزة - مرتل",
+   "url": "https://archive.org/download/muftahalsaltany_khlef/018.mp3",
+   "dur": 1921
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "خلف عن حمزة - مرتل (ختمة كاملة)",
+   "url": "https://archive.org/download/s-002-albakarah-kalaf-hamza-taweeh-1440-h/S%20018%20ALKAHIF%20KALAF%20TRAWEEH%201440%20H.mp3",
+   "dur": 1758
+  },
+  {
+   "name": "كمال المروش",
+   "riwaya": "خلاد عن حمزة بجمع الأوجه - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy14355555555555555555555444/018%D8%A7%D9%84%D9%83%D9%87%D9%81%20%D8%A8%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%AE%D9%84%D8%A7%D8%AF%20%D8%B9%D9%86%20%D8%AD%D9%85%D8%B2%D8%A9%20%D8%A8%D8%AC%D9%85%D8%B9%20%D8%A7%D9%84%D8%A3%D9%88%D8%AC%D9%87%20%D8%A8%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%83%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B4.mp3",
+   "dur": 2097
+  },
+  {
+   "name": "يوسف نوح أحمد",
+   "riwaya": "خلاد عن حمزة - مرتل",
+   "url": "https://archive.org/download/002_20220623aaa/018%20Al-Kahf.mp3",
+   "dur": 807
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "خلاد عن حمزة - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-khallad/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-khallad/Page_304.mp3"
+   ],
+   "durs": [
+    211,
+    218,
+    235,
+    233,
+    253,
+    282,
+    239,
+    220,
+    244,
+    261,
+    299,
+    310
+   ],
+   "dur": 3005
+  },
+  {
+   "name": "رمضان نبيه عبد الجواد",
+   "riwaya": "خلاد عن حمزة - مرتل (الطيبة)",
+   "url": "https://archive.org/download/ramadan-nabih/018.mp3",
+   "dur": 2219
+  },
+  {
+   "name": "محمد كريم سعيد راجح",
+   "riwaya": "خلاد عن حمزة - مرتل",
+   "url": "https://archive.org/download/ttt18_gmail_002_201812/018.mp3",
+   "dur": 2276
+  },
+  {
+   "name": "عدين شهزاد رحمن",
+   "riwaya": "خلاد عن حمزة - مرتل",
+   "url": "https://archive.org/download/adeen-shahzad-rahman_khelad/018.mp3",
+   "dur": 1905
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "خلاد عن حمزة - مرتل (ختمة كاملة)",
+   "url": "https://archive.org/download/muftahalsaltany_khelad/018.mp3",
+   "dur": 1906
+  },
+  {
+   "name": "محمد كريم راجح",
+   "riwaya": "خلاد عن حمزة - مرتل",
+   "url": "https://archive.org/download/muhammad-karim-rajeh_khalad/018.mp3",
+   "dur": 2276
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "خلاد عن حمزة - مرتل (ختمة كاملة)",
+   "url": "https://archive.org/download/s-002-albakarah-kalad-hamza-taweeh-1440-h-1/S%20018%20ALKAHIF%20KHALAD%20%201440%20H%20_1.mp3",
+   "dur": 1769
+  },
+  {
+   "name": "رمضان نبيه عبدالجواد",
+   "riwaya": "خلاد عن حمزة - مقسم أجزاء",
+   "url": "https://archive.org/download/alfirdwsiy2dfffffffffffffffffffffffffffffffjeryreureuruemail_29/15.mp3",
+   "urls": [
+    "https://archive.org/download/alfirdwsiy2dfffffffffffffffffffffffffffffffjeryreureuruemail_29/15.mp3",
+    "https://archive.org/download/alfirdwsiy2dfffffffffffffffffffffffffffffffjeryreureuruemail_29/16.mp3"
+   ],
+   "durs": [
+    3773,
+    3577
+   ],
+   "dur": 7350
+  },
+  {
+   "name": "عبد الرشيد صوفي",
+   "riwaya": "أبو الحارث عن الكسائي - مرتل",
+   "url": "https://archive.org/download/alfi77777777777777777777777777777777777777777gmail_002_201806/018.mp3",
+   "dur": 1751
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "أبو الحارث عن الكسائي - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-abulharith/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-abulharith/Page_304.mp3"
+   ],
+   "durs": [
+    184,
+    175,
+    174,
+    185,
+    199,
+    221,
+    192,
+    178,
+    193,
+    200,
+    218,
+    228
+   ],
+   "dur": 2347
+  },
+  {
+   "name": "هاني رضوان",
+   "riwaya": "أبو الحارث عن الكسائي - مرتل - قناة المجد",
+   "url": "https://archive.org/download/f202506ffff/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 2375
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "أبو الحارث عن الكسائي - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_AbouElhareth/018.mp3",
+   "dur": 1498
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "أبو الحارث عن الكسائي - مرتل",
+   "url": "https://archive.org/download/quran-mp3-recitation-by-alsaltany-by-reading-abo-alhareth-alkesaey/018.mp3",
+   "dur": 1823
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "أبو الحارث عن الكسائي - مرتل",
+   "url": "https://archive.org/download/ahmed-al-haddad_Abihareth/018.mp3",
+   "dur": 1679
+  },
+  {
+   "name": "محمد كريم راجح",
+   "riwaya": "أبو الحارث عن الكسائي - مرتل",
+   "url": "https://archive.org/download/muhammad-karim-rajeh_abihareth/018.mp3",
+   "dur": 1931
+  },
+  {
+   "name": "عبد الرشيد صوفي",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy2018_gmail_052_201806/018.mp3",
+   "dur": 1681
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "الدوري عن الكسائي - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-douri-kisai/Page_304.mp3"
+   ],
+   "durs": [
+    185,
+    174,
+    174,
+    185,
+    199,
+    221,
+    192,
+    178,
+    193,
+    200,
+    218,
+    227
+   ],
+   "dur": 2346
+  },
+  {
+   "name": "مشاري العفاسي",
+   "riwaya": "الدوري عن الكسائي - مرتل - مصحف القراءات العشر",
+   "url": "https://archive.org/download/s02509sssssssssss/018%20-%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3",
+   "dur": 2258
+  },
+  {
+   "name": "أحمد نصر الله",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://archive.org/download/ahmed-nasrallah_Douri/018.mp3",
+   "dur": 1664
+  },
+  {
+   "name": "محمد عبد الحكيم سعيد العبد الله",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://archive.org/download/MohammadAl-Abdullah_eldouri/018.mp3",
+   "dur": 2479
+  },
+  {
+   "name": "محمد عوض زايد الحرباوي",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://archive.org/download/muhammad-awad-zayed-al-harbawi_Douri/018.mp3",
+   "dur": 1639
+  },
+  {
+   "name": "محمد كريم راجح",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://archive.org/download/muhammad-karim-rajeh_Dourikasaai/018.mp3",
+   "dur": 1916
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "الدوري عن الكسائي - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_eldouri/018.mp3",
+   "dur": 1491
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "ابن وردان عن أبي جعفر - مرتل (تراويح)",
+   "url": "https://archive.org/download/ibnwrdansaltani/018.mp3",
+   "dur": 1288
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "ابن وردان عن أبي جعفر - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnwardan/Page_304.mp3"
+   ],
+   "durs": [
+    161,
+    146,
+    144,
+    150,
+    164,
+    177,
+    149,
+    143,
+    157,
+    158,
+    173,
+    180
+   ],
+   "dur": 1902
+  },
+  {
+   "name": "إسلام عاطف",
+   "riwaya": "ابن وردان عن أبي جعفر - مرتل - قناة المجد - مقسم أجزاء",
+   "url": "https://archive.org/download/2a2608sssssss30/15.mp3",
+   "urls": [
+    "https://archive.org/download/2a2608sssssss30/15.mp3",
+    "https://archive.org/download/2a2608sssssss30/16.mp3"
+   ],
+   "durs": [
+    3253,
+    3350
+   ],
+   "dur": 6603
+  },
+  {
+   "name": "صبحي سعيد",
+   "riwaya": "ابن وردان عن أبي جعفر - مرتل - قناة المجد - مقسم أجزاء",
+   "url": "https://archive.org/download/a28s0261003dddddddddd/15.mp3",
+   "urls": [
+    "https://archive.org/download/a28s0261003dddddddddd/15.mp3",
+    "https://archive.org/download/a28s0261003dddddddddd/16.mp3"
+   ],
+   "durs": [
+    3757,
+    3580
+   ],
+   "dur": 7337
+  },
+  {
+   "name": "أحمد خليل شاهين",
+   "riwaya": "ابن وردان عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/ahmadshaheen_ibnwerdan/018.mp3",
+   "dur": 1964
+  },
+  {
+   "name": "إبراهيم جمال القرجاوي",
+   "riwaya": "ابن وردان عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/ibrahim-jamal-al-qarjawi_ibnwerdan/018.mp3",
+   "dur": 1813
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "ابن وردان عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_ibnwerdan/018.mp3",
+   "dur": 1446
+  },
+  {
+   "name": "محمد مصطفى الزيات",
+   "riwaya": "ابن وردان عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/rabieaaa2017_yahoo_0187777777798/018.mp3",
+   "dur": 1768
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "ابن جماز عن أبي جعفر - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ibnjammaz/Page_304.mp3"
+   ],
+   "durs": [
+    161,
+    146,
+    144,
+    150,
+    164,
+    177,
+    149,
+    143,
+    157,
+    158,
+    173,
+    180
+   ],
+   "dur": 1902
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "ابن جماز عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/002_2zzzzz0220602/018.mp3",
+   "dur": 644
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "ابن جماز عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_ibnjemmaz/018.mp3",
+   "dur": 1446
+  },
+  {
+   "name": "أحمد الحداد",
+   "riwaya": "ابن جماز عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/ahmed-al-haddad_AbuJaaferelmadani/018.mp3",
+   "dur": 1669
+  },
+  {
+   "name": "إبراهيم جمال القرجاوي",
+   "riwaya": "ابن جماز عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/ibrahim-jamal-al-qarjawi_ibnjemaz/018.mp3",
+   "dur": 1814
+  },
+  {
+   "name": "أحمد محمد يونس",
+   "riwaya": "ابن جماز عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/ahmed-mohammed-younes/018.mp3",
+   "dur": 1859
+  },
+  {
+   "name": "شايع بن عبدالكريم التميمي",
+   "riwaya": "ابن جماز عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/shaye-al-tamimi_ibnjemaz/018.mp3",
+   "dur": 2095
+  },
+  {
+   "name": "محمد مصطفى الزيات",
+   "riwaya": "ابن جماز عن أبي جعفر - مرتل",
+   "url": "https://archive.org/download/rabieaaa2017_yahoo_018808080/018.mp3",
+   "dur": 1767
+  },
+  {
+   "name": "محمود عطا الصياد",
+   "riwaya": "جمع ابن جماز وابن وردان عن أبي جعفر - مقسم أجزاء",
+   "url": "https://archive.org/download/ebngmazwebnwerdananabygaafer/download_0815A_abu_Jaafar_part_15.mp3_198.mp3",
+   "urls": [
+    "https://archive.org/download/ebngmazwebnwerdananabygaafer/download_0815A_abu_Jaafar_part_15.mp3_198.mp3",
+    "https://archive.org/download/ebngmazwebnwerdananabygaafer/download_0816A_abu_Jaafar_part_16.mp3_200.mp3"
+   ],
+   "durs": [
+    2934,
+    3287
+   ],
+   "dur": 6221
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "رويس عن يعقوب - مرتل",
+   "url": "https://archive.org/download/meftah-med-sultan-roways-ya3qob_up-by-ayoub-islam/018.mp3",
+   "dur": 1883
+  },
+  {
+   "name": "يوسف نوح أحمد",
+   "riwaya": "رويس عن يعقوب - مرتل",
+   "url": "https://archive.org/download/sss002_20220623/018%20Al-Kahf.mp3",
+   "dur": 614
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "رويس عن يعقوب - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-ruways/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-ruways/Page_304.mp3"
+   ],
+   "durs": [
+    173,
+    171,
+    177,
+    184,
+    202,
+    211,
+    182,
+    181,
+    196,
+    192,
+    215,
+    223
+   ],
+   "dur": 2307
+  },
+  {
+   "name": "أيمن فايز المازني",
+   "riwaya": "رويس عن يعقوب - مرتل",
+   "url": "https://archive.org/download/alfirdwsiy1433_gmail_52555555555555555555555555555555321_201709/018.mp3",
+   "dur": 1310
+  },
+  {
+   "name": "إبراهيم جمال القرجاوي",
+   "riwaya": "رويس عن يعقوب - مرتل",
+   "url": "https://archive.org/download/rrrsiy2018_gmail_002_201809/018.mp3",
+   "dur": 1784
+  },
+  {
+   "name": "أيمن المازني",
+   "riwaya": "رويس عن يعقوب - مرتل",
+   "url": "https://archive.org/download/ayman-al-mazni/018.mp3",
+   "dur": 1311
+  },
+  {
+   "name": "أيمن فايز محمود المازني",
+   "riwaya": "رويس عن يعقوب - مرتل",
+   "url": "https://archive.org/download/3333333333333333333333333333333222222222222222222222222211433_gmail_002_201709/018.mp3",
+   "dur": 1311
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "روح عن يعقوب - مرتل",
+   "url": "https://archive.org/download/UploadWay2sona_20160511/018.mp3",
+   "dur": 1895
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "روح عن يعقوب - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-rawh/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-rawh/Page_304.mp3"
+   ],
+   "durs": [
+    174,
+    171,
+    177,
+    184,
+    202,
+    211,
+    182,
+    181,
+    196,
+    192,
+    216,
+    222
+   ],
+   "dur": 2308
+  },
+  {
+   "name": "كريم راجح",
+   "riwaya": "روح عن يعقوب - مقسم أجزاء",
+   "url": "https://archive.org/download/z022zzzzzzzzzzzzz0217z1523z/%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%2015%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%B1%D8%A7%D8%AC%D8%AD%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%B1%D9%88%D8%AD%20%D8%B9%D9%86%20%D9%8A%D8%B9%D9%82%D9%88%D8%A8%20%D8%AD%D8%AF%D8%B1%20%D8%B3%D8%B1%D9%8A%D8%B9.mp3",
+   "urls": [
+    "https://archive.org/download/z022zzzzzzzzzzzzz0217z1523z/%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%2015%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%B1%D8%A7%D8%AC%D8%AD%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%B1%D9%88%D8%AD%20%D8%B9%D9%86%20%D9%8A%D8%B9%D9%82%D9%88%D8%A8%20%D8%AD%D8%AF%D8%B1%20%D8%B3%D8%B1%D9%8A%D8%B9.mp3",
+    "https://archive.org/download/z022zzzzzzzzzzzzz0217z1523z/%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%2016%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%B1%D8%A7%D8%AC%D8%AD%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%B1%D9%88%D8%AD%20%D8%B9%D9%86%20%D9%8A%D8%B9%D9%82%D9%88%D8%A8%20%D8%AD%D8%AF%D8%B1%20%D8%B3%D8%B1%D9%8A%D8%B9.mp3"
+   ],
+   "durs": [
+    1552,
+    1702
+   ],
+   "dur": 3254
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "روح عن يعقوب - مرتل",
+   "url": "https://archive.org/download/aaa002_20220623/018%20Al-Kahf.mp3",
+   "dur": 642
+  },
+  {
+   "name": "السعيد حسن غانم",
+   "riwaya": "روح عن يعقوب - مرتل",
+   "url": "https://archive.org/download/al-said-hassan-ghanem_rouis/018.mp3",
+   "dur": 1706
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "روح عن يعقوب - مرتل (ختمة كاملة)",
+   "url": "https://archive.org/download/s-002-albakara-rooh-guna-gk/S%20018%20ALKAHIF%20ROOH%20GUNA%20GK.mp3",
+   "dur": 1505
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "روح عن يعقوب - مرتل (ختمة كاملة)",
+   "url": "https://archive.org/download/s-002-albakara-rooh-guna-haa-gk_202610/S%20018%20ALKAHEF%20ROOH%20%20GUNA%20GK%20HAA.mp3",
+   "dur": 1513
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "إسحاق عن خلف البزار - مرتل",
+   "url": "https://archive.org/download/Idrees-an-khalf-narration-moftah-elsaltany/018-al-kahfTheCaveisaaqNarration18.mp3",
+   "dur": 1813
+  },
+  {
+   "name": "محمد سعيد شرباش",
+   "riwaya": "إسحاق عن خلف البزار - مقسم أجزاء",
+   "url": "https://archive.org/download/zzzzzzzzzzzzzzzzzzz07_20200924_202009/%D9%85%D8%B5%D8%AD%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A8%D8%A7%D8%B4%20%20%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A5%D8%B3%D8%AD%D8%A7%D9%82%20%D8%B9%D9%86%20%D8%AE%D9%84%D9%81%20%20%D9%85%D9%82%D8%B3%D9%85%20%D8%A7%D8%AC%D8%B2%D8%A7%D8%A1%20%D8%AC%D8%B2%D8%A1%20%D8%B1%D9%82%D9%85%2015.mp3",
+   "urls": [
+    "https://archive.org/download/zzzzzzzzzzzzzzzzzzz07_20200924_202009/%D9%85%D8%B5%D8%AD%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A8%D8%A7%D8%B4%20%20%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A5%D8%B3%D8%AD%D8%A7%D9%82%20%D8%B9%D9%86%20%D8%AE%D9%84%D9%81%20%20%D9%85%D9%82%D8%B3%D9%85%20%D8%A7%D8%AC%D8%B2%D8%A7%D8%A1%20%D8%AC%D8%B2%D8%A1%20%D8%B1%D9%82%D9%85%2015.mp3",
+    "https://archive.org/download/zzzzzzzzzzzzzzzzzzz07_20200924_202009/%D9%85%D8%B5%D8%AD%D9%81%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B3%D8%B9%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A8%D8%A7%D8%B4%20%20%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9%20%D8%A5%D8%B3%D8%AD%D8%A7%D9%82%20%D8%B9%D9%86%20%D8%AE%D9%84%D9%81%20%20%D9%85%D9%82%D8%B3%D9%85%20%D8%A7%D8%AC%D8%B2%D8%A7%D8%A1%20%D8%AC%D8%B2%D8%A1%20%D8%B1%D9%82%D9%85%2016.mp3"
+   ],
+   "durs": [
+    3051,
+    3015
+   ],
+   "dur": 6066
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "إسحاق عن خلف البزار - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_ishaq/018.mp3",
+   "dur": 1516
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "riwaya": "إدريس عن خلف البزار - الجمع الصوتي",
+   "url": "https://archive.org/download/almasrawi-qiraat-idris/Page_293.mp3",
+   "urls": [
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_293.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_294.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_295.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_296.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_297.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_298.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_299.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_300.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_301.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_302.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_303.mp3",
+    "https://archive.org/download/almasrawi-qiraat-idris/Page_304.mp3"
+   ],
+   "durs": [
+    185,
+    175,
+    175,
+    185,
+    198,
+    222,
+    192,
+    180,
+    193,
+    200,
+    217,
+    228
+   ],
+   "dur": 2350
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "إدريس عن خلف البزار - مرتل - مقسم صفحات",
+   "url": "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/293.mp3",
+   "urls": [
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/293.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/294.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/295.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/296.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/297.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/298.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/299.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/300.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/301.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/302.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/303.mp3",
+    "https://archive.org/download/mofta7-alsaltany--rewayt--idrees-an-khalaf-albazzar-----604-part-full-quran-60/304.mp3"
+   ],
+   "durs": [
+    173,
+    154,
+    154,
+    158,
+    171,
+    201,
+    150,
+    158,
+    169,
+    175,
+    193,
+    197
+   ],
+   "dur": 2053
+  },
+  {
+   "name": "مفتاح السلطني",
+   "riwaya": "إدريس عن خلف البزار - مرتل",
+   "url": "https://archive.org/download/128--kb---alsaltany--by--idrees--alhadad--an--khalaf--albazzar---mp3--full--mu/ar_018_Moftah_Younis_Elsaltany_Idris.mp3",
+   "dur": 1813
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "riwaya": "إدريس عن خلف البزار - مرتل",
+   "url": "https://archive.org/download/YousefBinNoahAhmad_idris/018.mp3",
+   "dur": 1516
+  },
+  {
+   "name": "مشاري العفاسي",
+   "riwaya": "خلف العاشر - مرتل - مصحف القراءات العشر",
+   "url": "https://archive.org/download/alafasy-2024/018.mp3",
+   "dur": 2243
+  },
+  {
+   "name": "حسن صالح",
+   "riwaya": "حفص عن عاصم - المصحف المجود",
+   "url": "https://archive.org/download/hassan-saleh_202205/018.mp3",
+   "dur": 2045
   }
  ]
 }
