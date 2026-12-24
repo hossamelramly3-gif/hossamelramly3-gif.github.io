@@ -3234,17 +3234,9 @@
   },
   {
    "name": "مشاري العفاسي",
-   "riwaya": "ابن ذكوان عن ابن عامر - مرتل - مقسم أجزاء",
-   "url": "https://archive.org/download/t1125ttttttttttttttttttttt/15.mp3",
-   "urls": [
-    "https://archive.org/download/t1125ttttttttttttttttttttt/15.mp3",
-    "https://archive.org/download/t1125ttttttttttttttttttttt/16.mp3"
-   ],
-   "durs": [
-    3822,
-    3936
-   ],
-   "dur": 7758
+   "riwaya": "ابن ذكوان عن ابن عامر - مرتل",
+   "url": "https://archive.org/download/misharyalafasi_ibndhekwan/018.mp3",
+   "dur": 2255
   },
   {
    "name": "أحمد الحداد",
