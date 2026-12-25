@@ -16,5 +16,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat tmp387/part1.bin tmp387/part2.bin tmp387/part3.bin tmp387/part4.bin > yaqeen_387.apk
-          echo "41bd9f4598023352428b57436c57b99a  yaqeen_387.apk" | md5sum -c -
+          echo "a07e84b7a4daa5843c7c70e417953299  yaqeen_387.apk" | md5sum -c -
           gh release upload yaqeen-builds yaqeen_387.apk --clobber
