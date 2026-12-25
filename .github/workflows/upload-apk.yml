@@ -10,11 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: apk-upload-385
+          ref: apk-upload-386
       - name: Join parts and upload release asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cat tmp385/part1.bin tmp385/part2.bin tmp385/part3.bin tmp385/part4.bin > yaqeen_385.apk
-          echo "a3d2db3464b3ea1379ade3b87f63d519  yaqeen_385.apk" | md5sum -c -
-          gh release upload yaqeen-builds yaqeen_385.apk --clobber
+          cat tmp386/part1.bin tmp386/part2.bin tmp386/part3.bin tmp386/part4.bin > yaqeen_386.apk
+          echo "e5b1236d2f953c9edb2423ac45bd833c  yaqeen_386.apk" | md5sum -c -
+          gh release upload yaqeen-builds yaqeen_386.apk --clobber
