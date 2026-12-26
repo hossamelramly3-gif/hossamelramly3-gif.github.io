@@ -1,0 +1,56 @@
+name: reels-migrate
+on:
+  repository_dispatch:
+    types: [reels-migrate]
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Download batch from Pages and upload to Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.client_payload.tag }}
+          START: ${{ github.event.client_payload.start }}
+          COUNT: ${{ github.event.client_payload.count }}
+        run: |
+          cat > /tmp/mig.py <<'PY'
+          import json, os, subprocess, sys, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          tag=os.environ['TAG']; start=int(os.environ['START']); count=int(os.environ['COUNT'])
+          cat=json.load(urllib.request.urlopen('https://hossamelramly3-gif.github.io/reels/catalog.json?v=9'))
+          reels=cat['reels'][start:start+count]
+          os.makedirs('assets',exist_ok=True)
+          jobs=[]
+          for e in reels:
+              i=e['id']
+              jobs += [(e['url'].split('?')[0],f'assets/{i}.mp4'),
+                       (e['thumb'].split('?')[0],f'assets/thumb-{i}.jpg'),
+                       (e['lite'].split('?')[0],f'assets/lite-{i}.mp4'),
+                       (e['hd'].split('?')[0],f'assets/hd-{i}.mp4')]
+          print('reels',len(reels),'files',len(jobs),flush=True)
+          def dl(j):
+              url,dst=j
+              for a in range(5):
+                  r=subprocess.run(['curl','-sfL','--retry','3','-o',dst,url])
+                  if r.returncode==0 and os.path.getsize(dst)>1000: return dst
+              return None
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              res=list(ex.map(dl,jobs))
+          bad=[j for j,r in zip(jobs,res) if not r]
+          print('downloaded',len(res)-len(bad),'bad',bad[:10],flush=True)
+          if bad: sys.exit(1)
+          subprocess.run(['gh','release','create',tag,'--title',f'Yaqeen reels {tag}','--notes','Yaqeen Islamic reels hosting (free)'],check=False)
+          files=sorted(os.listdir('assets'))
+          for k in range(0,len(files),100):
+              chunk=['assets/'+f for f in files[k:k+100]]
+              for a in range(4):
+                  r=subprocess.run(['gh','release','upload',tag]+chunk+['--clobber'])
+                  if r.returncode==0: break
+              else: sys.exit(1)
+              print('uploaded',k+len(chunk),'/',len(files),flush=True)
+          print('DONE',tag,len(files))
+          PY
+          python3 /tmp/mig.py
