@@ -1,0 +1,24 @@
+name: reels-cleanup-pages
+on:
+  repository_dispatch:
+    types: [reels-cleanup-pages]
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Remove reel media from Pages (now on Releases), keep catalog
+        run: |
+          git config user.name "yaqeen-reels"
+          git config user.email "yaqeen@users.noreply.github.com"
+          ls reels/catalog.json
+          git rm -r -q --ignore-unmatch reels/lite reels/hd
+          git rm -q --ignore-unmatch reels/*.mp4 reels/*.jpg
+          git status --porcelain | wc -l
+          git commit -m "reels: media moved to GitHub Releases, catalog only on Pages"
+          git push
