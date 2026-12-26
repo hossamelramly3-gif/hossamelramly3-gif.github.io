@@ -12,6 +12,7 @@ jobs:
       - name: Download batch from Pages and upload to Release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ github.event.client_payload.tag }}
           START: ${{ github.event.client_payload.start }}
           COUNT: ${{ github.event.client_payload.count }}
