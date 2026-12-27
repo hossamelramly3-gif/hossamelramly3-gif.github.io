@@ -1,0 +1,24 @@
+name: upload-reels-v12
+on:
+  repository_dispatch:
+    types: [upload-reels-v12]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reels-upload-v12
+      - name: Join parts and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: hossamelramly3-gif/hossamelramly3-gif.github.io
+        run: |
+          cat up/reels-6-parts/part001.bin up/reels-6-parts/part002.bin up/reels-6-parts/part003.bin up/reels-6-parts/part004.bin up/reels-6-parts/part005.bin up/reels-6-parts/part006.bin up/reels-6-parts/part007.bin up/reels-6-parts/part008.bin up/reels-6-parts/part009.bin up/reels-6-parts/part010.bin up/reels-6-parts/part011.bin up/reels-6-parts/part012.bin up/reels-6-parts/part013.bin up/reels-6-parts/part014.bin up/reels-6-parts/part015.bin up/reels-6-parts/part016.bin up/reels-6-parts/part017.bin up/reels-6-parts/part018.bin up/reels-6-parts/part019.bin up/reels-6-parts/part020.bin up/reels-6-parts/part021.bin up/reels-6-parts/part022.bin up/reels-6-parts/part023.bin up/reels-6-parts/part024.bin up/reels-6-parts/part025.bin up/reels-6-parts/part026.bin up/reels-6-parts/part027.bin > reels-6.tar
+          echo "2f32b938049f392f5d8cc2e68aaf9bc4  reels-6.tar" | md5sum -c -
+          tar -xf reels-6.tar
+          gh release create reels-6 --title "Yaqeen reels reels-6" --notes "Yaqeen reels batch reels-6" || true
+          gh release upload reels-6 reels-6/* --clobber
+          gh release view reels-6 --json assets --jq '.assets | length'
