@@ -566,7 +566,9 @@ function createBroadcastEngine(data, durations, rareDurations) {
     for (let i = 0; i < names.length; i++) {
       const name = names[(((seed + i) % names.length) + names.length) % names.length];
       for (const m of pool.mushafs[name]) {
-        if (m.surahs.includes(surah)) return { name, mushaf: m };
+        // لا يدخل البث مصحف بلا مدد خاصة به (444) — مدد مصحف
+        // آخر تعرض غير المسموع. مرآة pickFromPool في التطبيق.
+        if (m.surahs.includes(surah) && hasSurah(m.key, surah)) return { name, mushaf: m };
       }
     }
     const first = names[0];
