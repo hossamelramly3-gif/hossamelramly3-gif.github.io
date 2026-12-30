@@ -1,0 +1,20 @@
+name: copy-yaqeen-apk
+on:
+  repository_dispatch:
+    types: [copy-yaqeen-apk]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy release asset to yaqeen.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: hossamelramly3-gif/hossamelramly3-gif.github.io
+        run: |
+          gh release download yaqeen-builds --pattern yaqeen_440.apk --dir .
+          cp yaqeen_440.apk yaqeen.apk
+          test "$(stat -c%s yaqeen.apk)" = "158382143"
+          echo "7458857673984d0b6dc04fd62726e27e  yaqeen.apk" | md5sum -c -
+          gh release upload yaqeen-builds yaqeen.apk --clobber
