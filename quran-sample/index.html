@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يقين — عينة تقسيمة القرآن الكريم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(180deg,#f7f3fc,#efe7f8);color:#281b39;min-height:100vh}
+.phone{max-width:430px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.back{width:42px;height:42px;border-radius:50%;border:1.5px solid #e3d8f2;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);font-size:24px;color:#281b39;cursor:pointer;box-shadow:0 4px 14px rgba(40,27,57,.12);visibility:hidden}
+h1{flex:1;text-align:center;font-size:23px;font-weight:900}
+h1 .pill{background:rgba(255,255,255,.8);padding:2px 20px;border-radius:16px;box-shadow:0 2px 10px rgba(40,27,57,.08)}
+.sub{text-align:center;color:#6b5b85;font-size:14px;font-weight:700;margin:8px 0 20px}
+.big{display:block;width:100%;text-align:right;border:1px solid rgba(255,255,255,.65);cursor:pointer;font-family:inherit;
+ border-radius:26px;padding:26px 22px;margin-bottom:18px;color:#fff;position:relative;overflow:hidden;
+ box-shadow:0 14px 34px rgba(40,27,57,.28);transition:transform .15s}
+.big:active{transform:scale(.98)}
+.big.sci{background:linear-gradient(135deg,#3a2560,#281b39 60%,#1d1230)}
+.big.rec{background:linear-gradient(135deg,#14532d,#0e3d21 60%,#082b16)}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 45%)}
+.big .ic{width:74px;height:74px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(234,194,94,.55);
+ display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;z-index:1}
+.big .ic svg{width:42px;height:42px;fill:#eac25e}
+.big h2{font-size:27px;font-weight:900;position:relative;z-index:1}
+.big p{font-size:14.5px;font-weight:700;color:rgba(255,255,255,.88);line-height:1.9;position:relative;z-index:1;margin-top:6px}
+.big .count{position:absolute;top:20px;left:20px;z-index:1;background:rgba(234,194,94,.92);color:#281b39;
+ font-weight:900;font-size:13px;border-radius:999px;padding:3px 13px}
+.big .go{position:relative;z-index:1;display:inline-block;margin-top:14px;background:#eac25e;color:#281b39;
+ font-weight:900;font-size:14px;border-radius:999px;padding:6px 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{aspect-ratio:1;border-radius:20px;border:1px solid rgba(255,255,255,.7);cursor:pointer;font-family:inherit;
+ background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.45));backdrop-filter:blur(10px);
+ box-shadow:0 8px 20px rgba(40,27,57,.13),inset 0 1px 0 #fff;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:7px;padding:8px 4px;position:relative;transition:transform .15s}
+.tile:active{transform:scale(.96)}
+.tile svg{width:34px;height:34px;fill:#3a2560}
+.tile span{font-size:12.5px;font-weight:800;line-height:1.45;text-align:center;color:#281b39}
+.wifi{position:absolute;top:7px;left:8px;width:17px;height:17px}
+.wifi svg{width:17px;height:17px}
+.note{margin-top:22px;background:rgba(255,255,255,.7);border:1px solid #e3d8f2;border-radius:18px;
+ padding:14px 16px;font-size:13.5px;font-weight:700;line-height:2;color:#4a3a66}
+.hidden{display:none}
+.toast{position:fixed;bottom:26px;right:50%;transform:translateX(50%) translateY(20px);background:#281b39;color:#fff;
+ font-weight:800;font-size:14px;border-radius:999px;padding:10px 24px;opacity:0;pointer-events:none;transition:.25s;z-index:9;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <button class="back" id="back" onclick="goHome()">›</button>
+    <h1><span class="pill" id="title">القرآن الكريم</span></h1>
+    <div style="width:42px"></div>
+  </div>
+  <div class="sub" id="sub">عينة التقسيمة الجديدة — اضغط أي بلاطة</div>
+
+  <div id="home">
+    <button class="big sci" onclick="openSec('sci')">
+      <span class="count">15 قسمًا</span>
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v6l-1-.75L9 10V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg></span>
+      <h2>القرآن الكريم وعلومه</h2>
+      <p>المصحفان المقروءان، وكل ما يختص بالقرآن: التجويد والمتشابهات والتفسير وأقوام وأعلام وعلوم القرآن كلها</p>
+      <span class="go">افتح القسم ‹</span>
+    </button>
+    <button class="big rec" onclick="openSec('rec')">
+      <span class="count">12 قسمًا</span>
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h3a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/></svg></span>
+      <h2>قرّاء وإذاعات</h2>
+      <p>كل القرّاء والتلاوات والإذاعات: المصحف المعلم والمجود والقراءات العشر والتلاوات النادرة وورد الاستماع</p>
+      <span class="go">افتح القسم ‹</span>
+    </button>
+    <div class="note">كل أقسام القرآن الحالية الـ27 موزعة على البلاطتين: 15 في «القرآن الكريم وعلومه» و12 في «قرّاء وإذاعات»، من غير حذف ولا تكرار. اضغط كل بلاطة وشوف محتواها.</div>
+  </div>
+
+  <div id="sec" class="hidden">
+    <div class="grid" id="grid"></div>
+    <div class="note" id="secnote"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const I={
+book:'M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v6l-1-.75L9 10V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z',
+books:'M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H8V4h12v12zM10 9l5 3-5 3V9z',
+school:'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z',
+head:'M12 3a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h3a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z',
+mic:'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z',
+radio:'M12 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0-4a6 6 0 0 0-6 6h2a4 4 0 0 1 8 0h2a6 6 0 0 0-6-6zm0-4a10 10 0 0 0-10 10h2a8 8 0 0 1 16 0h2A10 10 0 0 0 12 3z',
+wave:'M3 10v4h2v-4H3zm4-3v10h2V7H7zm4-4v18h2V3h-2zm4 6v6h2V9h-2zm4-3v12h2V6h-2z',
+person:'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z',
+list:'M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z',
+check:'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',
+style:'M12 2l2.4 4.9L20 8l-4 3.9.9 5.6L12 14.9 7.1 17.5 8 11.9 4 8l5.6-1.1L12 2z',
+hist:'M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 7 7v2a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z',
+diff:'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z',
+groups:'M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05A4.22 4.22 0 0 1 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+topic:'M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7V9zm6 4H7v-2h6v2z',
+tree:'M22 11h-4.17A3 3 0 0 0 15 8V5h3V3h-6v2h3v3a3 3 0 0 0-3 3H9a3 3 0 0 1-3-3V5h3V3H3v2h3v3a3 3 0 0 0 2.83 3H5v2h4.17A3 3 0 0 0 12 16v3H9v2h6v-2h-3v-3a3 3 0 0 0 2.83-3H19v-2h3v-2z',
+spell:'M12 3L2 21h20L12 3zm0 4.3L18.2 19H5.8L12 7.3zM11 11v5h2v-5h-2zm0 6v2h2v-2h-2z',
+gear:'M19.14 12.94a7.5 7.5 0 0 0 0-1.88l2.03-1.58-2-3.46-2.4 1a7.4 7.4 0 0 0-1.62-.94L14.78 3h-4l-.36 2.6a7.4 7.4 0 0 0-1.62.94l-2.4-1-2 3.46 2.03 1.58a7.5 7.5 0 0 0 0 1.88L2.4 14.5l2 3.46 2.4-1a7.4 7.4 0 0 0 1.62.94l.36 2.6h4l.36-2.6a7.4 7.4 0 0 0 1.62-.94l2.4 1 2-3.46-2.03-1.56zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z',
+spark:'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zm7 11l.9 3.1L23 17l-3.1.9L19 21l-.9-3.1L15 17l3.1-.9L19 13zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z',
+hl:'M3 17h18v2H3v-2zm0-6h18v2H3v-2zm0-6h12v2H3V5z'};
+const wifiOn='<span class="wifi"><svg viewBox="0 0 24 24" fill="#2e9e4f"><path d="M12 18.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM12 13c-2 0-3.8.8-5.1 2.1l1.8 1.8A4.7 4.7 0 0 1 12 15.5c1.3 0 2.5.5 3.3 1.4l1.8-1.8A7.2 7.2 0 0 0 12 13zm0-5.5c-3.4 0-6.6 1.3-9 3.7l1.8 1.8A10.4 10.4 0 0 1 12 10c2.8 0 5.4 1.1 7.2 3l1.8-1.8A13 13 0 0 0 12 7.5z"/></svg></span>';
+const wifiOff='<span class="wifi"><svg viewBox="0 0 24 24" fill="#d33"><path d="M12 18.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM6.9 15.1l1.8 1.8A4.7 4.7 0 0 1 12 15.5c1.3 0 2.5.5 3.3 1.4l1.8-1.8A7.2 7.2 0 0 0 12 13c-2 0-3.8.8-5.1 2.1zM3 11.2l1.8 1.8A10.4 10.4 0 0 1 12 10c2.8 0 5.4 1.1 7.2 3l1.8-1.8A13 13 0 0 0 12 7.5c-3.4 0-6.6 1.3-9 3.7zM2 3l20 20-1.4 1.4L.6 4.4 2 3z"/></svg></span>';
+// [الاسم, الأيقونة, بإنترنت؟] — الأسماء الحقيقية من كود التطبيق
+const SCI=[
+['المصحف المقروء','book',0],['القرآن والتجويد','book',1],['المصاحف','books',1],
+['قرآننا','books',0],['تفسير','books',0],['أسباب النزول','hist',0],
+['المتشابهات','diff',0],['أقوام وأعلام القرآن','groups',0],['مواضيع القرآن','topic',0],
+['إعراب وصرف','tree',0],['إعراب الآيات','spell',0],['إعجاز القرآن','spark',0],
+['ختمات القرآن','check',0],['صانع البطاقات','style',0],['إعدادات القرآن','gear',0]];
+const REC=[
+['القراء','mic',1],['استمع وتابع','head',1],['المصحف المعلم','school',1],
+['القراءات العشر','books',1],['المصحف المجود','books',1],['تلاوات نادرة','wave',1],
+['مقاطع أيقونية','wave',1],['الجيل الذهبي','person',1],['مصحف الحدر','head',1],
+['الإذاعات','radio',1],['ورد الاستماع','list',1],['تظليل كلمة كلمة','hl',1]];
+function tile(t){return `<button class="tile" onclick="toast('${t[0]}')">${t[2]?wifiOn:wifiOff}<svg viewBox="0 0 24 24"><path d="${I[t[1]]}"/></svg><span>${t[0]}</span></button>`}
+function openSec(k){
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('sec').classList.remove('hidden');
+ document.getElementById('back').style.visibility='visible';
+ const sci=k==='sci';
+ document.getElementById('title').textContent=sci?'القرآن الكريم وعلومه':'قرّاء وإذاعات';
+ document.getElementById('sub').textContent=sci?'المصحفان المقروءان وعلوم القرآن — 15 قسمًا':'كل القرّاء والتلاوات والإذاعات — 12 قسمًا';
+ document.getElementById('grid').innerHTML=(sci?SCI:REC).map(tile).join('');
+ document.getElementById('secnote').textContent=sci?
+  '«المصحف المقروء» يفتح المصحفين: مصحف المدينة النصي بخط مجمّع الملك فهد، والمصحف النصي دون إنترنت. الشارة الخضراء يعني القسم يحتاج اتصالًا، والحمراء يعني يعمل دون اتصال.':
+  'كل أقسام الاستماع الحالية هنا: القرّاء والمصحف المعلم والمجود والقراءات العشر والتلاوات النادرة والإذاعات وورد الاستماع.';
+ window.scrollTo(0,0);
+}
+function goHome(){
+ document.getElementById('sec').classList.add('hidden');
+ document.getElementById('home').classList.remove('hidden');
+ document.getElementById('back').style.visibility='hidden';
+ document.getElementById('title').textContent='القرآن الكريم';
+ document.getElementById('sub').textContent='عينة التقسيمة الجديدة — اضغط أي بلاطة';
+}
+let tt;function toast(n){const e=document.getElementById('toast');e.textContent='قسم «'+n+'» — يفتح شاشته الحالية في التطبيق';e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2200)}
+</script>
+</body>
+</html>
