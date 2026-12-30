@@ -1,0 +1,24 @@
+name: upload-reels-v14
+on:
+  repository_dispatch:
+    types: [upload-reels-v14]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reels-upload-v14
+      - name: Join parts and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: hossamelramly3-gif/hossamelramly3-gif.github.io
+        run: |
+          cat up/reels-8-parts/part001.bin up/reels-8-parts/part002.bin up/reels-8-parts/part003.bin up/reels-8-parts/part004.bin up/reels-8-parts/part005.bin up/reels-8-parts/part006.bin up/reels-8-parts/part007.bin up/reels-8-parts/part008.bin up/reels-8-parts/part009.bin up/reels-8-parts/part010.bin up/reels-8-parts/part011.bin up/reels-8-parts/part012.bin up/reels-8-parts/part013.bin > reels-8.tar
+          echo "ba7c6bb55999f380659ef7daa2e8b126  reels-8.tar" | md5sum -c -
+          tar -xf reels-8.tar
+          gh release create reels-8 --title "Yaqeen reels reels-8" --notes "Yaqeen reels batch reels-8" || true
+          gh release upload reels-8 reels-8/* --clobber
+          gh release view reels-8 --json assets --jq '.assets | length'
