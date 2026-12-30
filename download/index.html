@@ -1,31 +1,449 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حمّل تطبيق يقين</title>
-<meta property="og:title" content="تطبيق يقين — رفيق المسلم في يومه">
-<meta property="og:description" content="تطبيق إسلامي شامل مجاني بلا إعلانات — صدقة جارية">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>يقين — رفيق المسلم في يومه | تنزيل التطبيق</title>
+<meta name="description" content="يقين: قرآن ومواقيت صلاة وأذكار ودروس، مجاني وبلا إعلانات ولا حساب. نزّل التطبيق الآن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#0A0A0B;color:#fff;
-       display:flex;min-height:100vh;align-items:center;justify-content:center}
-  .card{max-width:420px;width:92%;background:#14101F;border:1.5px solid #EAC25E;border-radius:22px;
-        padding:28px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-  h1{color:#EAC25E;font-size:30px;margin:6px 0 4px}
-  .sub{color:#CFC4E8;font-size:16px;line-height:1.8;margin:8px 0}
-  .btn{display:block;margin:14px auto;padding:15px 18px;border-radius:14px;font-size:18px;font-weight:900;
-       text-decoration:none;max-width:320px;background:#EAC25E;color:#281B39}
-  .note{color:#9B8FBF;font-size:13px;line-height:1.7;margin-top:14px}
-  .foot{color:#6E6390;font-size:12px;margin-top:18px}
+  :root{
+    --purple-950:#1b0f38;
+    --purple-900:#241243;
+    --purple-800:#2e1a57;
+    --purple-700:#3d2470;
+    --gold:#d9a441;
+    --gold-soft:#e8bc63;
+    --gold-ink:#2a1a05;
+    --bg:#f6f3fb;
+    --surface:#ffffff;
+    --ink:#221640;
+    --ink-soft:#55497a;
+    --line:#e4dcf2;
+    --shadow:0 10px 30px rgba(36,18,67,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#150c2b;
+      --surface:#20123f;
+      --ink:#f2ecfd;
+      --ink-soft:#c3b6e4;
+      --line:#38245f;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    background:var(--bg);color:var(--ink);
+    line-height:1.75;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(720px 420px at 85% -10%, rgba(217,164,65,.22), transparent 60%),
+      radial-gradient(640px 520px at 8% 110%, rgba(99,62,180,.5), transparent 62%),
+      linear-gradient(160deg,var(--purple-800),var(--purple-950) 72%);
+    padding:38px 0 44px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.10;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8bc63' stroke-width='1'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:72px 72px;
+  }
+  .hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .app-icon{
+    width:118px;height:118px;border-radius:28px;overflow:hidden;
+    box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(232,188,99,.45);
+  }
+  .app-icon img{width:100%;height:100%;object-fit:cover}
+  h1{font-size:clamp(2.6rem,9vw,4rem);font-weight:900;line-height:1.25;margin-top:16px}
+  .tagline{font-size:clamp(1.15rem,4.6vw,1.6rem);font-weight:800;color:var(--gold-soft);margin-top:2px}
+  .hero-desc{max-width:560px;color:#e6def7;font-size:1.02rem;margin-top:12px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .badge{
+    border:1.5px solid rgba(232,188,99,.75);color:#f6e3b4;border-radius:999px;
+    padding:2px 16px;font-weight:700;font-size:.92rem;background:rgba(36,18,67,.35);
+  }
+  .download-btn{
+    display:inline-flex;align-items:center;gap:12px;margin-top:26px;
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+    color:var(--gold-ink);font-weight:900;font-size:1.3rem;
+    padding:14px 44px;border-radius:999px;min-height:60px;
+    box-shadow:0 14px 34px rgba(217,164,65,.38),inset 0 1px 0 rgba(255,255,255,.55);
+    transition:transform .15s ease;
+  }
+  .download-btn:active{transform:scale(.97)}
+  .download-btn svg{width:26px;height:26px;flex:none}
+  .meta-line{margin-top:14px;color:#cfc2ee;font-size:.95rem;font-weight:600}
+  .meta-line b{color:#fff}
+  .hero-note{margin-top:4px;color:#a793d6;font-size:.88rem}
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0 8px}
+  h2{font-size:clamp(1.5rem,5.4vw,2rem);font-weight:900;text-align:center}
+  .sec-sub{text-align:center;color:var(--ink-soft);margin-top:4px;font-size:.98rem}
+  .rule{width:64px;height:4px;border-radius:4px;background:var(--gold);margin:14px auto 26px}
+
+  /* Screenshots */
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .shot{background:none;border:0;cursor:pointer;font-family:inherit;padding:0;text-align:center}
+  .shot .frame{
+    display:block;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:var(--shadow);background:var(--surface);
+    transition:transform .15s ease;
+  }
+  .shot:active .frame{transform:scale(.98)}
+  .shot img{width:100%;aspect-ratio:1/2;object-fit:cover;object-position:top}
+  .shot figcaption{margin-top:8px;font-weight:800;font-size:.95rem;color:var(--ink)}
+  .shots-hint{text-align:center;color:var(--ink-soft);font-size:.88rem;margin-top:16px}
+
+  /* Features */
+  .features{display:grid;grid-template-columns:1fr;gap:12px}
+  .feature{
+    display:flex;gap:14px;align-items:flex-start;background:var(--surface);
+    border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);
+  }
+  .feature .ic{
+    flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--purple-700),var(--purple-900));color:var(--gold-soft);
+  }
+  .feature .ic svg{width:26px;height:26px}
+  .feature h3{font-size:1.08rem;font-weight:900;line-height:1.5}
+  .feature p{color:var(--ink-soft);font-size:.95rem;line-height:1.8}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:1fr;gap:12px}
+  .step{
+    display:flex;gap:16px;align-items:flex-start;background:var(--surface);
+    border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);
+  }
+  .step .num{
+    flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:var(--gold-ink);
+    font-weight:900;font-size:1.25rem;box-shadow:0 6px 16px rgba(217,164,65,.35);
+  }
+  .step h3{font-size:1.08rem;font-weight:900;line-height:1.5}
+  .step p{color:var(--ink-soft);font-size:.95rem;line-height:1.85}
+  .step p b{color:var(--ink)}
+  .install-cta{text-align:center;margin-top:28px}
+  .install-cta .download-btn{margin-top:0}
+  .install-cta .meta-line{color:var(--ink-soft)}
+
+  /* Footer */
+  footer{
+    margin-top:52px;color:#e9e1fb;text-align:center;
+    background:linear-gradient(180deg,var(--purple-800),var(--purple-950));
+    padding:38px 18px calc(38px + env(safe-area-inset-bottom,0px));
+  }
+  footer .sadaqah{font-size:1.12rem;font-weight:800;color:var(--gold-soft);line-height:1.9;max-width:620px;margin:0 auto}
+  footer .dev{margin-top:14px;color:#cfc2ee;font-weight:700}
+  footer .free{margin-top:4px;color:#a793d6;font-size:.9rem}
+
+  /* Sticky download bar */
+  .sticky-bar{
+    position:fixed;inset-inline:0;bottom:0;z-index:40;
+    transform:translateY(120%);transition:transform .25s ease;
+    background:rgba(27,15,56,.94);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid rgba(232,188,99,.4);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .sticky-bar.show{transform:translateY(0)}
+  .sticky-inner{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .sticky-inner img{width:44px;height:44px;border-radius:11px;flex:none}
+  .sticky-txt{flex:1;min-width:0;color:#fff;line-height:1.45}
+  .sticky-txt b{display:block;font-size:1.02rem;font-weight:900}
+  .sticky-txt span{color:#cfc2ee;font-size:.82rem;font-weight:600}
+  .sticky-btn{
+    flex:none;display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:var(--gold-ink);
+    font-weight:900;font-size:1.05rem;padding:10px 26px;border-radius:999px;min-height:48px;
+  }
+  .sticky-btn svg{width:20px;height:20px}
+
+  /* Toast */
+  .toast{
+    position:fixed;inset-inline:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    z-index:60;max-width:520px;margin:0 auto;
+    background:var(--purple-900);color:#fff;border:1px solid rgba(232,188,99,.55);
+    border-radius:16px;padding:14px 18px;text-align:center;font-weight:700;line-height:1.8;
+    box-shadow:0 18px 44px rgba(0,0,0,.4);
+    opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease;
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+  .toast b{color:var(--gold-soft)}
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;inset:0;z-index:80;background:rgba(15,7,34,.94);
+    display:none;flex-direction:column;align-items:center;justify-content:center;
+    padding:18px;gap:14px;
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{
+    max-height:76vh;max-width:min(92vw,420px);border-radius:20px;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);
+  }
+  .lb-cap{color:#fff;font-weight:800;font-size:1.05rem;text-align:center}
+  .lb-nav{display:flex;gap:12px;align-items:center}
+  .lb-btn{
+    width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(232,188,99,.7);
+    background:rgba(36,18,67,.6);color:var(--gold-soft);cursor:pointer;
+    display:grid;place-items:center;font-family:inherit;
+  }
+  .lb-btn svg{width:24px;height:24px}
+  .lb-count{color:#cfc2ee;font-weight:700;min-width:64px;text-align:center;direction:ltr}
+  .lb-close{position:absolute;top:14px;inset-inline-end:14px}
+
+  @media (min-width:720px){
+    .shots{grid-template-columns:repeat(4,1fr);gap:20px}
+    .features{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .hero{padding:54px 0 58px}
+    .app-icon{width:136px;height:136px;border-radius:32px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>تطبيق يقين</h1>
-  <p class="sub">رفيق المسلم في يومه<br>تطبيق إسلامي شامل — مجاني دائمًا وبلا إعلانات<br>صدقة جارية عن جميع أموات المسلمين</p>
-  <a class="btn" href="https://www.swisstransfer.com/dl/01a28f5f-a8ed-79a5-b6e1-380d30909eee">حمّل التطبيق (أندرويد)</a>
-  <p class="note">بعد التحميل والتثبيت، اضغط رابط البطاقة اللي وصلك تاني<br>هتفتح البطاقة في التطبيق على طول.</p>
-  <p class="foot">برمجة وتطوير: حسام الرملي</p>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="app-icon"><img src="assets/icon.png" alt="شعار تطبيق يقين"></div>
+    <h1>يقين</h1>
+    <p class="tagline">رفيق المسلم في يومه</p>
+    <p class="hero-desc">تطبيق إسلامي عربي يجمع القرآن الكريم ومواقيت الصلاة والأذكار والدروس والمحاضرات في مكان واحد.</p>
+    <div class="badges">
+      <span class="badge">مجاني دائمًا</span>
+      <span class="badge">بلا إعلانات</span>
+      <span class="badge">لا يحتاج حسابًا</span>
+    </div>
+    <a class="download-btn" id="heroDownload" href="https://github.com/hossamelramly3-gif/hossamelramly3-gif.github.io/releases/download/yaqeen-builds/yaqeen_440.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+      تنزيل التطبيق
+    </a>
+    <p class="meta-line">الإصدار <b>1.0.0</b> &nbsp;•&nbsp; الحجم حوالي <b>151 ميجا</b> &nbsp;•&nbsp; لأجهزة <b>أندرويد</b></p>
+    <p class="hero-note">بعد اكتمال التنزيل افتح الملف وثبّته — الخطوات بالأسفل</p>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="shotsTitle">
+    <div class="wrap">
+      <h2 id="shotsTitle">من داخل التطبيق</h2>
+      <p class="sec-sub">لقطات حقيقية من شاشات يقين</p>
+      <div class="rule"></div>
+      <div class="shots" id="shots"></div>
+      <p class="shots-hint">اضغط أي لقطة لتكبيرها</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="featTitle">
+    <div class="wrap">
+      <h2 id="featTitle">أهم المزايا</h2>
+      <p class="sec-sub">كل ما يحتاجه المسلم في يومه، في تطبيق واحد</p>
+      <div class="rule"></div>
+      <div class="features">
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div><h3>القرآن الكريم</h3><p>مصحف كامل للقراءة مع التفسير ومعاني الكلمات، وقرّاء كثيرون بمصاحف كاملة وروايات متعددة، وختمات لمتابعة تقدّمك حتى إتمام المصحف.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <div><h3>مواقيت الصلاة والأذان</h3><p>مواقيت دقيقة من الجداول الرسمية للهيئة المصرية العامة للمساحة، وأذان كامل بمؤذنين متعددين، واتجاه القبلة والمساجد القريبة منك.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+          <div><h3>الأذكار والأدعية</h3><p>أذكار الصباح والمساء وأدعية مأثورة مع عدّادات وتذكيرات صوتية، ومسبحة إلكترونية، و«ولك بالمثل» للدعاء المتبادل بين المستخدمين.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="m10 9 5 2.5-5 2.5z"/></svg></div>
+          <div><h3>قناة يقين للقرآن الكريم</h3><p>بث مباشر على مدار الساعة بنظام ختمات يومي — كل الختمات في الجزء الموافق لليوم الهجري، مع جدول برامج وعدّاد للتلاوة الجارية.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></div>
+          <div><h3>الحفظ والمراجعة</h3><p>أدوات حفظ ومراجعة وتسميع بالصوت، ومصحف معلّم بتظليل الكلمات متزامنًا مع التلاوة لتعليم القراءة الصحيحة.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+          <div><h3>دروس ومحاضرات وصوتيات</h3><p>دروس وخطب وبودكاست وإذاعات قرآنية وكتب صوتية، ومكتبة صوتية للتنزيل والاستماع دون إنترنت من حيث توقفت.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+          <div><h3>المساعد الشرعي</h3><p>اسأل بالكتابة أو الصوت أو صورة، واحصل على إجابة موثقة بالأدلة من القرآن والسنة وأقوال العلماء والمذاهب، مع التحقق من صحة الأحاديث.</p></div>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
+          <div><h3>أقسام للعائلة كلها</h3><p>شجرة الأنبياء التفاعلية، ومكتبة طفل إسلامية، وإعجاز القرآن، وحاسبات الزكاة والمواريث، ورحلة رمضان، وتحدي الأصدقاء.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="stepsTitle" id="install">
+    <div class="wrap">
+      <h2 id="stepsTitle">خطوات التثبيت</h2>
+      <p class="sec-sub">أربع خطوات بسيطة ويكون يقين على موبايلك</p>
+      <div class="rule"></div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div><h3>نزّل التطبيق</h3><p>اضغط زر <b>«تنزيل التطبيق»</b> وانتظر حتى يكتمل تنزيل الملف (حوالي 151 ميجا).</p></div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div><h3>افتح الملف</h3><p>بعد اكتمال التنزيل اضغط على إشعار التنزيل، أو افتح ملف <b>yaqeen_440.apk</b> من مجلد التنزيلات.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div><h3>اسمح بالتثبيت إن طُلب منك</h3><p>قد يطلب الموبايل السماح بالتثبيت من المتصفح: اضغط <b>«الإعدادات»</b> ثم فعّل <b>«السماح من هذا المصدر»</b> وارجع للملف. هذا إجراء معتاد لأي تطبيق خارج المتجر.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div><h3>ثبّت وافتح يقين</h3><p>اضغط <b>«تثبيت»</b>، وبعد انتهائه اضغط <b>«فتح»</b> — وبارك الله لك في يومك.</p></div>
+        </div>
+      </div>
+      <div class="install-cta">
+        <a class="download-btn" href="https://github.com/hossamelramly3-gif/hossamelramly3-gif.github.io/releases/download/yaqeen-builds/yaqeen_440.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+          تنزيل التطبيق
+        </a>
+        <p class="meta-line">الإصدار 1.0.0 &nbsp;•&nbsp; حوالي 151 ميجا &nbsp;•&nbsp; أندرويد</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="sadaqah">صُنع هذا التطبيق صدقة جارية عن والد المطوّر رحمه الله، وعن جميع أموات المسلمين — نسأل الله أن يتقبّله وأن ينفع به.</p>
+  <p class="dev">برمجة وتطوير: حسام الرملي</p>
+  <p class="free">يقين مجاني دائمًا، بلا إعلانات، ولا يطلب إنشاء حساب.</p>
+</footer>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-inner">
+    <img src="assets/icon.png" alt="">
+    <div class="sticky-txt"><b>يقين — رفيق المسلم في يومه</b><span>الإصدار 1.0.0 • حوالي 151 ميجا</span></div>
+    <a class="sticky-btn" href="https://github.com/hossamelramly3-gif/hossamelramly3-gif.github.io/releases/download/yaqeen-builds/yaqeen_440.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+      تنزيل
+    </a>
+  </div>
 </div>
+
+<div class="toast" id="toast" role="status">بدأ تنزيل <b>يقين</b>… بعد اكتمال التنزيل افتح الملف وثبّته، وإن طلب الموبايل السماح بالتثبيت من المتصفح فعّله ثم ارجع للملف.</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="لقطة مكبّرة من التطبيق">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="إغلاق">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img id="lbImg" src="assets/shots/01-home.jpg" alt="لقطة من تطبيق يقين: الشاشة الرئيسية">
+  <p class="lb-cap" id="lbCap"></p>
+  <div class="lb-nav">
+    <button class="lb-btn" id="lbPrev" aria-label="اللقطة السابقة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-btn" id="lbNext" aria-label="اللقطة التالية">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SHOTS = [
+    {src:"assets/shots/01-home.jpg",        cap:"الشاشة الرئيسية"},
+    {src:"assets/shots/02-mushaf.jpg",      cap:"المصحف الشريف"},
+    {src:"assets/shots/03-prayer-times.jpg",cap:"مواقيت الصلاة"},
+    {src:"assets/shots/04-tv.jpg",          cap:"قناة يقين للقرآن الكريم"},
+    {src:"assets/shots/06-duas-adhkar.jpg", cap:"الأدعية والأذكار"},
+    {src:"assets/shots/09-podcast-khutab.jpg", cap:"الدروس والخطب والبودكاست"},
+    {src:"assets/shots/10-prophets-tree.jpg",  cap:"شجرة الأنبياء"},
+    {src:"assets/shots/12-tasbeeh.jpg",     cap:"المسبحة الإلكترونية"}
+  ];
+
+  var grid = document.getElementById("shots");
+  SHOTS.forEach(function(s, i){
+    var b = document.createElement("button");
+    b.className = "shot";
+    b.type = "button";
+    b.setAttribute("aria-label", "تكبير لقطة: " + s.cap);
+    b.innerHTML = '<figure><span class="frame"><img loading="lazy" src="' + s.src + '" alt="لقطة من تطبيق يقين: ' + s.cap + '"></span><figcaption>' + s.cap + "</figcaption></figure>";
+    b.addEventListener("click", function(){ openLb(i); });
+    grid.appendChild(b);
+  });
+
+  var lb = document.getElementById("lightbox"),
+      lbImg = document.getElementById("lbImg"),
+      lbCap = document.getElementById("lbCap"),
+      lbCount = document.getElementById("lbCount"),
+      cur = 0;
+
+  function show(i){
+    cur = (i + SHOTS.length) % SHOTS.length;
+    lbImg.src = SHOTS[cur].src;
+    lbImg.alt = "لقطة من تطبيق يقين: " + SHOTS[cur].cap;
+    lbCap.textContent = SHOTS[cur].cap;
+    lbCount.textContent = (cur + 1) + " / " + SHOTS.length;
+  }
+  function openLb(i){ show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+  function closeLb(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", function(){ show(cur - 1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ show(cur + 1); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowRight") show(cur - 1);
+    if (e.key === "ArrowLeft") show(cur + 1);
+  });
+  var touchX = null;
+  lb.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) show(dx > 0 ? cur - 1 : cur + 1);
+    touchX = null;
+  }, {passive:true});
+
+  /* Sticky bar appears once the hero download button scrolls away */
+  var bar = document.getElementById("stickyBar"),
+      heroBtn = document.getElementById("heroDownload");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(entries){
+      bar.classList.toggle("show", !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0);
+    }, {threshold: 0}).observe(heroBtn);
+  }
+
+  /* Friendly confirmation when a download starts */
+  var toast = document.getElementById("toast"), toastTimer = null;
+  document.querySelectorAll('a[href$=".apk"]').forEach(function(a){
+    a.addEventListener("click", function(){
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 7000);
+    });
+  });
+})();
+</script>
+<div id="nextBanner" hidden style="position:fixed;inset:auto 12px 76px 12px;z-index:60;background:#1B7A43;color:#fff;border-radius:16px;padding:14px 16px;text-align:center;font-weight:800;line-height:1.8;box-shadow:0 10px 30px rgba(0,0,0,.45)">حمّل يقين وثبّته، وبعدين اضغط زر «افتح وجهتك» هنا أو افتح رابط الدعوة تاني وهتدخل على طول.<br><a id="nextLink" href="#" style="display:inline-block;margin-top:8px;background:#fff;color:#14532d;padding:8px 22px;border-radius:999px;text-decoration:none">افتح وجهتك بعد التثبيت</a></div>
+<script>(function(){var n=new URLSearchParams(location.search).get('next')||'';try{var u=new URL(n);var ok=(u.hostname==='hossamelramly3-gif.github.io'&&u.pathname.indexOf('/walaka/')===0)||(u.hostname==='yaqeen-publisher.hossam-elramly2.workers.dev'&&u.pathname.indexOf('/challenge/')===0);if(ok){document.getElementById('nextLink').href=u.href;document.getElementById('nextBanner').hidden=false;}}catch(e){}})();</script>
 </body>
 </html>
