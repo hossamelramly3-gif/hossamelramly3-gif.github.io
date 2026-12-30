@@ -103,7 +103,12 @@
   .pb-mid { background: #413064; color: #fff; }
   .pb-gold { background: var(--gold); color: #281B39; }
   .ayah-card {
-    margin-top: 8px; background: var(--panel); border: 1.4px solid var(--gold);
+    margin-top: 8px; border: 1.4px solid var(--gold);
+    /* خلفية التلفاز ظاهرة بشكل خفيف شفاف (أمر حسام 446):
+       حجاب 35% فقط فوق الصورة، ولوحة داكنة خلف نص الآية. */
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.45)),
+      url('tv_bg.webp') center/cover no-repeat, var(--panel);
     border-radius: 22px; padding: 16px 16px 14px; text-align: center;
     box-shadow: 0 14px 40px rgba(0,0,0,.45);
   }
@@ -115,6 +120,7 @@
     position: relative;
   }
   .ayah-text {
+    background: rgba(0,0,0,.55); border-radius: 18px; padding: 10px 14px;
     font-family: 'Amiri Quran', 'Scheherazade New', serif; font-size: clamp(26px, 6.4vw, 38px);
     line-height: 2.1; text-align: center; will-change: transform;
     transition: transform .3s linear;
