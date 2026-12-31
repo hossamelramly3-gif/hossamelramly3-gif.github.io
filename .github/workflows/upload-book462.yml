@@ -1,0 +1,35 @@
+name: upload-book462
+on:
+  repository_dispatch:
+    types: [upload-book462]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: book-upload-462
+      - name: Upload book chapters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd tmpbook462
+          cat > /tmp/sums.txt <<'EOF'
+2126d61a5e6c2d0cb43ba7eab4af3e1e  liannaka-allah-01.mp3
+3b6b317276919bcb23aaefb9c01216cc  liannaka-allah-02.mp3
+db9dab268ae541fb797be7168cd44661  liannaka-allah-03.mp3
+9399ef0d8bb1267e3288e625cf034d42  liannaka-allah-04.mp3
+af39db1d6fea5334588b58fa59e8d777  liannaka-allah-05.mp3
+2dfba01e5e7b382881815278d28d67ac  liannaka-allah-06.mp3
+b4c0009f017e28df1e4def9b50e14e85  liannaka-allah-07.mp3
+292cc4738d6351867c9d0d50bf018415  liannaka-allah-08.mp3
+3d8ba50ddead7b288702942b67ad99c5  liannaka-allah-09.mp3
+bec9333be6ef1bc179f8805eb81ef05e  liannaka-allah-10.mp3
+621d00b6495aebf4d287c167cca267f8  liannaka-allah-11.mp3
+8cdcb930a50e55b87881a432c17b4bdb  liannaka-allah-12.mp3
+          EOF
+          md5sum -c /tmp/sums.txt
+          gh release view audiobooks --repo hossamelramly3-gif/hossamelramly3-gif.github.io >/dev/null 2>&1 || gh release create audiobooks --repo hossamelramly3-gif/hossamelramly3-gif.github.io --title "كتب صوتية" --notes "ملفات الكتب المسموعة لتطبيق يقين"
+          gh release upload audiobooks --repo hossamelramly3-gif/hossamelramly3-gif.github.io liannaka-allah-*.mp3 --clobber
