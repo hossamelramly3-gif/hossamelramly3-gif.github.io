@@ -1,0 +1,30 @@
+name: upload-reels-v15
+on:
+  repository_dispatch:
+    types: [upload-reels-v15]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reels-upload-v15
+      - name: Join parts and upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: hossamelramly3-gif/hossamelramly3-gif.github.io
+        run: |
+          cat up/reels-9-parts/part001.bin up/reels-9-parts/part002.bin up/reels-9-parts/part003.bin up/reels-9-parts/part004.bin up/reels-9-parts/part005.bin up/reels-9-parts/part006.bin up/reels-9-parts/part007.bin up/reels-9-parts/part008.bin up/reels-9-parts/part009.bin up/reels-9-parts/part010.bin up/reels-9-parts/part011.bin up/reels-9-parts/part012.bin up/reels-9-parts/part013.bin up/reels-9-parts/part014.bin up/reels-9-parts/part015.bin up/reels-9-parts/part016.bin up/reels-9-parts/part017.bin up/reels-9-parts/part018.bin up/reels-9-parts/part019.bin up/reels-9-parts/part020.bin up/reels-9-parts/part021.bin up/reels-9-parts/part022.bin up/reels-9-parts/part023.bin up/reels-9-parts/part024.bin up/reels-9-parts/part025.bin up/reels-9-parts/part026.bin up/reels-9-parts/part027.bin up/reels-9-parts/part028.bin up/reels-9-parts/part029.bin up/reels-9-parts/part030.bin up/reels-9-parts/part031.bin up/reels-9-parts/part032.bin up/reels-9-parts/part033.bin up/reels-9-parts/part034.bin up/reels-9-parts/part035.bin up/reels-9-parts/part036.bin up/reels-9-parts/part037.bin up/reels-9-parts/part038.bin up/reels-9-parts/part039.bin up/reels-9-parts/part040.bin up/reels-9-parts/part041.bin up/reels-9-parts/part042.bin up/reels-9-parts/part043.bin up/reels-9-parts/part044.bin up/reels-9-parts/part045.bin up/reels-9-parts/part046.bin up/reels-9-parts/part047.bin up/reels-9-parts/part048.bin up/reels-9-parts/part049.bin up/reels-9-parts/part050.bin up/reels-9-parts/part051.bin up/reels-9-parts/part052.bin up/reels-9-parts/part053.bin up/reels-9-parts/part054.bin up/reels-9-parts/part055.bin up/reels-9-parts/part056.bin up/reels-9-parts/part057.bin up/reels-9-parts/part058.bin up/reels-9-parts/part059.bin up/reels-9-parts/part060.bin up/reels-9-parts/part061.bin up/reels-9-parts/part062.bin up/reels-9-parts/part063.bin up/reels-9-parts/part064.bin up/reels-9-parts/part065.bin up/reels-9-parts/part066.bin up/reels-9-parts/part067.bin > reels-9.tar
+          echo "d121840e268c773ebb368a86ee8b9cce  reels-9.tar" | md5sum -c -
+          tar -xf reels-9.tar
+          gh release create reels-9 --title "Yaqeen reels reels-9" --notes "Yaqeen reels batch reels-9" || true
+          gh release upload reels-9 reels-9/* --clobber
+          gh release view reels-9 --json assets --jq '.assets | length'
+          cat up/reels-10-parts/part001.bin up/reels-10-parts/part002.bin up/reels-10-parts/part003.bin up/reels-10-parts/part004.bin up/reels-10-parts/part005.bin up/reels-10-parts/part006.bin up/reels-10-parts/part007.bin up/reels-10-parts/part008.bin up/reels-10-parts/part009.bin up/reels-10-parts/part010.bin up/reels-10-parts/part011.bin up/reels-10-parts/part012.bin up/reels-10-parts/part013.bin up/reels-10-parts/part014.bin up/reels-10-parts/part015.bin up/reels-10-parts/part016.bin up/reels-10-parts/part017.bin up/reels-10-parts/part018.bin up/reels-10-parts/part019.bin up/reels-10-parts/part020.bin up/reels-10-parts/part021.bin up/reels-10-parts/part022.bin up/reels-10-parts/part023.bin up/reels-10-parts/part024.bin up/reels-10-parts/part025.bin up/reels-10-parts/part026.bin up/reels-10-parts/part027.bin up/reels-10-parts/part028.bin > reels-10.tar
+          echo "9411e82fdd1fc65c5eafced2a3fd0c3f  reels-10.tar" | md5sum -c -
+          tar -xf reels-10.tar
+          gh release create reels-10 --title "Yaqeen reels reels-10" --notes "Yaqeen reels batch reels-10" || true
+          gh release upload reels-10 reels-10/* --clobber
+          gh release view reels-10 --json assets --jq '.assets | length'
