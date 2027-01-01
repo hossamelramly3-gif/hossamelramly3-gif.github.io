@@ -1,0 +1,21 @@
+name: upload-naba
+on:
+  repository_dispatch:
+    types: [upload-naba]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: book-upload-naba
+      - name: Upload book chapters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd tmpnaba
+          ls -l
+          md5sum al-naba-al-azim-*.mp3
+          gh release upload audiobooks --repo hossamelramly3-gif/hossamelramly3-gif.github.io al-naba-al-azim-*.mp3 --clobber
