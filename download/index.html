@@ -108,6 +108,12 @@
   }
   .download-btn:active{transform:scale(.97)}
   .download-btn svg{width:26px;height:26px;flex:none}
+
+  .download-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+  .download-row .download-btn{margin-top:0;flex-direction:column;gap:2px;padding:14px 34px;text-align:center}
+  .download-row .download-btn small{font-size:.82rem;font-weight:800;opacity:.85}
+  .download-btn.weak{background:linear-gradient(180deg,#fff,#e9e1fb);color:#3b1d6e;box-shadow:0 14px 34px rgba(59,29,110,.28),inset 0 0 0 2px rgba(232,188,99,.8)}
+  .install-cta .download-row{margin-top:0}
   .meta-line{margin-top:14px;color:#cfc2ee;font-size:.95rem;font-weight:600}
   .meta-line b{color:#fff}
   .hero-note{margin-top:4px;color:#a793d6;font-size:.88rem}
@@ -242,12 +248,20 @@
       <span class="badge">بلا إعلانات</span>
       <span class="badge">لا يحتاج حسابًا</span>
     </div>
-    <a class="download-btn" id="heroDownload" href="https://github.com/hossamelramly3-gif/hossamelramly3-gif.github.io/releases/download/yaqeen-builds/yaqeen.apk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-      تنزيل التطبيق
-    </a>
-    <p class="meta-line">الإصدار <b>1.0.0</b> &nbsp;•&nbsp; الحجم حوالي <b>151 ميجا</b> &nbsp;•&nbsp; لأجهزة <b>أندرويد</b></p>
-    <p class="hero-note">هذا هو الرابط الرسمي المؤقت لتنزيل يقين لحين اكتمال موافقة المتاجر — بعد اكتمال التنزيل افتح الملف وثبّته، وخطوات التثبيت وتنبيه الإذن بالأسفل</p>
+    <div class="download-row">
+      <a class="download-btn" id="heroDownload" href="https://github.com/hossamelramly3-gif/hossamelramly3-gif.github.io/releases/download/yaqeen-builds/yaqeen.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        <span>تنزيل للموبايلات الحديثة</span>
+        <small>أغلب الموبايلات • حوالي 165 ميجا</small>
+      </a>
+      <a class="download-btn weak" href="https://github.com/hossamelramly3-gif/hossamelramly3-gif.github.io/releases/download/yaqeen-builds/yaqeen-v7a.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        <span>تنزيل للموبايلات الضعيفة</span>
+        <small>القديمة والاقتصادية • حوالي 162 ميجا</small>
+      </a>
+    </div>
+    <p class="meta-line">الإصدار <b>1.0.0</b> &nbsp;•&nbsp; الحجم حوالي <b>165 ميجا</b> للحديثة و<b>162 ميجا</b> للضعيفة &nbsp;•&nbsp; لأجهزة <b>أندرويد</b></p>
+    <p class="hero-note">اختر زر موبايلك: الحديثة لأغلب الموبايلات، والضعيفة للموبايلات القديمة والاقتصادية — ولو ظهرت رسالة «التطبيق ليس مثبتًا» مع النسخة الحديثة فجرّب نسخة الموبايلات الضعيفة. بعد اكتمال التنزيل افتح الملف وثبّته، وخطوات التثبيت بالأسفل</p>
   </div>
 </header>
 
@@ -316,14 +330,14 @@
           <li>عند ظهور الرسالة اضغط <b>«الإعدادات»</b>.</li>
           <li>فعّل خيار <b>«السماح بالتثبيت من هذا المصدر»</b> (قد يسمى «السماح من هذا المصدر» أو «تثبيت التطبيقات غير المعروفة»).</li>
           <li>ارجع بزر الرجوع إلى ملف التطبيق، واضغط <b>«تثبيت»</b>.</li>
-          <li>إن ظهرت رسالة «التطبيق ليس مثبتًا» فاحذف الملف الناقص من التنزيلات وأعد التنزيل حتى يكتمل.</li>
+          <li>إن ظهرت رسالة «التطبيق ليس مثبتًا» فاحذف الملف الناقص من التنزيلات وأعد التنزيل حتى يكتمل، وإن تكررت مع النسخة الحديثة فجرّب نسخة «الموبايلات الضعيفة».</li>
         </ol>
         <p>تحتاج هذا الإذن <b>مرة واحدة فقط</b> عند أول تثبيت، وبعدها يعمل يقين وتحديثاته بشكل طبيعي.</p>
       </div>
       <div class="steps">
         <div class="step">
           <div class="num">1</div>
-          <div><h3>نزّل التطبيق</h3><p>اضغط زر <b>«تنزيل التطبيق»</b> وانتظر حتى يكتمل تنزيل الملف (حوالي 151 ميجا).</p></div>
+          <div><h3>نزّل التطبيق</h3><p>اضغط زر <b>«تنزيل للموبايلات الحديثة»</b>، وإن كان موبايلك قديمًا أو اقتصاديًا اضغط <b>«تنزيل للموبايلات الضعيفة»</b>، وانتظر حتى يكتمل تنزيل الملف.</p></div>
         </div>
         <div class="step">
           <div class="num">2</div>
@@ -339,11 +353,19 @@
         </div>
       </div>
       <div class="install-cta">
-        <a class="download-btn" href="https://github.com/hossamelramly3-gif/hossamelramly3-gif.github.io/releases/download/yaqeen-builds/yaqeen.apk">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-          تنزيل التطبيق
-        </a>
-        <p class="meta-line">الإصدار 1.0.0 &nbsp;•&nbsp; حوالي 151 ميجا &nbsp;•&nbsp; أندرويد</p>
+        <div class="download-row">
+      <a class="download-btn" href="https://github.com/hossamelramly3-gif/hossamelramly3-gif.github.io/releases/download/yaqeen-builds/yaqeen.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        <span>تنزيل للموبايلات الحديثة</span>
+        <small>أغلب الموبايلات • حوالي 165 ميجا</small>
+      </a>
+      <a class="download-btn weak" href="https://github.com/hossamelramly3-gif/hossamelramly3-gif.github.io/releases/download/yaqeen-builds/yaqeen-v7a.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        <span>تنزيل للموبايلات الضعيفة</span>
+        <small>القديمة والاقتصادية • حوالي 162 ميجا</small>
+      </a>
+    </div>
+        <p class="meta-line">الإصدار 1.0.0 &nbsp;•&nbsp; الحديثة حوالي 165 ميجا &nbsp;•&nbsp; الضعيفة حوالي 162 ميجا &nbsp;•&nbsp; أندرويد</p>
       </div>
     </div>
   </section>
