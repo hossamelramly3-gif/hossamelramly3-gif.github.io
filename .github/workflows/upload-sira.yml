@@ -1,0 +1,21 @@
+name: upload-sira
+on:
+  repository_dispatch:
+    types: [upload-sira]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: book-upload-sira
+      - name: Upload book chapters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd tmpsira
+          ls -l
+          md5sum sira-nawm-*.mp3
+          gh release upload audiobooks --repo hossamelramly3-gif/hossamelramly3-gif.github.io sira-nawm-*.mp3 --clobber
